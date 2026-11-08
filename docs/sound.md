@@ -460,6 +460,10 @@ Per frame the game sends one batch (cmd 0x4D) of: 4c SMPD fn 1a (x2), 42, 4c SMP
 - DSP (unchanged from the former model, PCSX2 / psx-spx algorithms): ADPCM decode, pitch with linear interpolation,
   ADSR, dry mix per voice, master volume; NAX reported inside the playing block like PCSX2's NextA (989snd's polled
   streams abort when NAX leaves the ring halves: that was the 2026-10-09 music-restart bug).
+- Envelope and mix arithmetic (kx1, from KIexster's `spu2-envolvente`, docs/credits.md): an exponential decreasing
+  step is `(step * envelope) >> 15` (arithmetic shift, as the hardware: at least -1), so a release / decay reaches 0 and
+  the voice is freed (the division stopped near 0x0FFF with shift >= 11); the master mix multiplies in 64 bits and
+  clamps to int32 before clamp16 (24 full-scale voices times MVOL overflowed int32).
 - Core input stream (BlockTrans, "ADMA"): 1 KB blocks of 256 left + 256 right 16-bit samples read from the IOP ring at
   48 kHz, mixed at BVOL while MMIX's sound-input bits (0xC0) are set; mode 0x13 loops, mode 2 stops. 989snd clears its
   transfer handler before starting it and polls the position. (Not implemented in the former model.)

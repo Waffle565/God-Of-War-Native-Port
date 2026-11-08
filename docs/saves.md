@@ -23,6 +23,14 @@
   so and saving fails with the game's card error message instead of writing anywhere else.
 - Write errors: the card image stays whole in memory; a failed open or write of the file is logged
   (`[SIO2] cannot open the memory card ... / write ... failed`), the file keeps its previous bytes for those pages.
+- Crash safety (from update_dips41, kx1, after KIexster's `memcard-segura`; docs/credits.md):
+  - the card file is created by writing the whole image to `play.mcd.tmp` and renaming it over `play.mcd` (the Switch's
+    rename does not replace a file, so an existing target is removed first), so a crash during creation leaves no
+    truncated card; a card file shorter than 8 MB (an interrupted copy) is rewritten whole the same way at the first write;
+  - before the first change of each session, an existing complete card is copied to **`play.mcd.bak`** in the same
+    account folder (from a snapshot, on a background thread, so the save does not stall the IOP): the previous session's
+    saves survive a save that goes wrong. A new account's first save makes no `.bak` (there was no card yet). To restore,
+    copy `play.mcd.bak` over `play.mcd` with the game closed.
 
 ## Save slots inside the card (read from the cards; tools/mcd_slots.py)
 - Directory `BASCUS-97399GodOfWar/` (every language uses the USA name, docs/settings.md): `data0.bin` .. `data4.bin`

@@ -1206,3 +1206,11 @@ Run: `python -I tools/zones.py --slots 1,2,3,4` (scale: `PS2X_GS_HW_SCALE`); sav
   into docs or committed logs. No game data, secrets or blob > 10 MB in the range.
 - KIexster (ref/other-recomp-git fetched, origin/main d1d11ec 2026-11-06, 385 commits since our 947ebdd): his port
   now builds on our runtime (patches/ps2recomp-waffle-runtime.patch + ~50 topic patches). Windows/Linux x64 only, no Switch.
+
+## KIexster fixes ported to the Switch tree (kx1, 2026-11-08, offline)
+- port/switch/kx1.patch on /root/src-mlang (7 of his patches: SPR chain STR, interrupt stacks above the runtime pools,
+  SPU2 envelope + 64-bit mix, sceCdStop, pending GS interrupt + FINISH re-queue, MPEG program end, memory card
+  temp + rename + .bak); package update_dips41 (= dips40s + kx1, exefs md5 f51d683f) built, NOT installed (console
+  unavailable). Console default unchanged: update_dips40s. Per candidate taken / skipped and why: docs/performance.md
+  "Fixes and optimizations from KIexster's port (kx1)"; credits: docs/credits.md. Next: console check of dips41,
+  then early GS FINISH (kx2).

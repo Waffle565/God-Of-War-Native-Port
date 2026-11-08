@@ -46,6 +46,7 @@ The user wants the game **totally playable**; work continues until then. Game da
 | [switch-sweep.md](switch-sweep.md) | Console sweep (tools/switch_sweep.py): every movie, level (one warp per boot) and boss fight run on the Switch with scripted input; how items are judged (crash, hang, black/frozen, fps, game speed, errors), the boot options it uses, results of the runs. |
 | [switch-env-setup.md](switch-env-setup.md) | Recreating the Switch cross-build environment (WSL Ubuntu + devkitPro, Cloudflare workaround, sync/build/package commands, compiler flags of the Switch build (no -fPIC on the static libraries, VU1 sources at -O3), backup with `wsl --export`); what the 2026-10-23 loss of the distro cost. |
 | [storage.md](storage.md) | What is kept in the repo folder vs the HDD archive `D:\Claude Archive\GoW-Archive` (game archives, ISOs, regional discs, old runs/logs/packages) and the cleanup policy. |
+| [credits.md](credits.md) | Code taken from other ports (KIexster/god-of-war-recomp): which of his patches, what they fix, where they went. |
 | [gemini-helper.md](gemini-helper.md) | Read-only helper agent (`agy`/Gemini) to offload log/dump analysis: when and how to call it. |
 
 ## Project layout

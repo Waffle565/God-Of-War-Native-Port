@@ -27,6 +27,11 @@ continues at once) to keep the runs short.
   asked for one more block before the tail was demuxed, it spun on end-of-file reads (0 bytes) forever: A01MP01 (the
   ship movie after the second Hydra fight) froze after its last picture while 989snd kept looping the last 16 KB of
   its IOP sound ring (user report "audio totally broken"). Reproduced and fixed with tools/movies.py.
+- **Program end not consumed** (kx1, from KIexster's `mpeg-fin-programa`, docs/credits.md): like libmpeg's
+  sceMpegDemuxPss, `appendPssBytes` returns the bytes up to the program end code; the code and what follows in that
+  block are not reported as consumed, and an input that starts with it returns 0. The game's sceMpegCbNodata
+  (0x18AAA8) only returns when demuxing returns 0 or 0x2000 video bytes are pending, so with the whole last block
+  counted some movies (P04MP05.PSW in his runs) asked for data forever at their end.
 - Languages: the speaking movies play the European disc's language tracks through dub files that ps2xIOP's
   disc_source decodes into the movie's PCM packets as they are read; the intro's text card is re-encoded per
   language (docs/settings.md "Movies in other languages").

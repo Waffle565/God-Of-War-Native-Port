@@ -1699,3 +1699,46 @@ Mean < 50 and min < 40: ATHN06C, ATHN01D, PAND02B, fight_ATHN01D. Game speed 0.9
   Minimums equal or better; the lower ATHN01D / PAND02B means are inside the run-to-run spread seen in sw-dips18
   (dips37c ATHN01D means 40.7-44.3, PAND02B 50.9-56.7) with a single round. No regression from the saves change.
 - Default restored at the end (tools/switch_default.sh), exefs md5 a9bd347c read back from the console.
+
+## Fixes and optimizations from KIexster's port (kx1, 2026-11-08, offline)
+- Reviewed KIexster/god-of-war-recomp d1d11ec (ref/other-recomp-git; he builds on our runtime) candidate by candidate
+  against /root/src-mlang (= dips40s). Taken ones: port/switch/kx1.patch (applied to src-mlang by port/switch/tools_kx1/kx1_apply.py +
+  kx1_memcard.py), list and reasons in
+  docs/credits.md. Package **update_dips41 = dips40s + kx1** built (tools/vu1_nat/dips_sb.sh dips41; exefs md5 f51d683f, every other package file identical to
+  update_dips40s), **not installed**
+  (no console use; the console default stays update_dips40s).
+- Taken (correctness, small): SPR chain CHCR.STR cleared (`spr-cadena-str`); interrupt stacks above the runtime pools
+  (`pilas-sobre-reservas`; his runs use 2 stacks of ~51 that fit, so a safety fix); SPU2 exponential envelope reaching
+  0 + 64-bit master mix (`spu2-envolvente`; a released voice stuck near 0x0FFF also kept costing SoundMix time);
+  sceCdStop (`cd-stop`); pending GS interrupt + FINISH re-queue after 100 ms (`gs-irq-pendiente`); MPEG program end
+  not consumed (`mpeg-fin-programa`); memory card temp + rename creation, short-file rewrite, `.bak` once per session
+  (`memcard-segura`, adapted: Switch rename fallback, backup from a snapshot on a background thread; docs/saves.md).
+- Already in our tree (he took these from us or we had an equivalent): dropped audio at video start
+  (`mpeg-audio-pendiente`: our `dropPendingAudio`), PTS clock after a long stall (`mpeg-pts-paron`: our
+  `kPresentationResyncQ32`), frames in flight (`gs-cuadros-en-vuelo`: our `GOW_DK_FRAMES`, sw-stall), merged shadow
+  batches (`gs-sombras-tramos`: our wrap groups draw mixed-colour COLCLAMP=0 batches in a few constant-amount groups),
+  jump-free CLIP (`vu1-clip-sinsaltos`: our aarch64 `clipValv` is two vector compares + ADDV already; the scalar
+  `clipVal` is unused), clamp after VU1 FMAC (`vu1-madd-saturado`: our fused madd + clampv), faster EE checkpoint
+  bookkeeping (`ee-via-rapida`: our quiet-cycles fast path, sw-dips14).
+- Not taken now:
+  - Early GS FINISH (`gs-finish-anticipado`, ~550 lines): the EE gets FINISH when the VIF1 job is queued (counted
+    A+D writes to FINISH in DIRECT payloads) instead of when the GS stage reaches it, so the EE prepares frame N+1
+    while the VU1 thread draws frame N. Probably the largest gain for the VU1-bound zones (the VU1 thread still idles
+    ~1 ms per frame waiting for the next kick, sw-k8), but it conflicts with our VIF1 chain streaming (the job is
+    queued after the first 64 KB, before the FINISH write is copied, so the count must move to the stream's end) and
+    with our display-register sync; needs a console A/B. Candidate for a kx2 behind an env switch.
+  - Z-as-colour reads on the GPU (`gs-z-como-color`): changes the reinterpret shader (deko3d shaders are uam-prebuilt)
+    and the picture of the fog / DOF strips; needs a visual check against PCSX2 on the console.
+  - EE catch-up with the host clock every 2048 checkpoints (`ee-ponerse-al-dia`, audio dry at movie ends): pacing
+    change; our checkpoints mostly take the quiet fast path so the counter would run at another rate, and nat-spd
+    pacing is tuned on the console. Only with console measurement.
+  - clang PGO (`pgo`, `clang`): the Switch build uses devkitA64 GCC.
+  - Ultrawide aspect, keyboard + controller, rumble thread: PC features (the Switch output is fixed 16:9; BT rumble was
+    skipped by the user, todo decisions 2026-10-13).
+- Exactness: no VU1 or shader file changes (ps2_vu1_hle.inl, ps2_vu1_native.h, the nat inl files and the deko3d
+  shaders are untouched), so the natcheck / forced-decline / forced-exact harnesses have nothing to compare (they build
+  from the hle.inl only). Memory card: an x86 unit check (port/switch/tools_kx1/memcard_check.cpp against memory_card.cpp: new card created whole
+  with no .tmp / .bak left, a second session writes .bak with the pre-session content, a truncated card is rewritten
+  whole) passes.
+- **Handoff (kx1)**: update_dips41 waits for a console check (SEMO01 + a movie that ends a level, title boots, one
+  save in a test account then the card + .bak md5, levels ATHN01D / PAND02B vs dips40s); then early FINISH as kx2.

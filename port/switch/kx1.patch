@@ -1,0 +1,430 @@
+--- a/ps2xIOP/src/emulator/core/memory_card.cpp
++++ b/ps2xIOP/src/emulator/core/memory_card.cpp
+@@ -1,8 +1,11 @@
+ #include "memory_card.h"
+ 
+ #include <algorithm>
++#include <cstdio>
+ #include <fstream>
+ #include <iostream>
++#include <memory>
++#include <thread>
+ 
+ namespace ps2x::iop::detail
+ {
+@@ -12,6 +15,8 @@
+         m_present = true;
+         m_loaded = false;
+         m_fileExists = false;
++        m_fileComplete = false;
++        m_backedUp = false;
+         m_image.clear();
+         m_address = 0;
+     }
+@@ -36,6 +41,65 @@
+             return;
+         m_fileExists = true;
+         file.read(reinterpret_cast<char *>(m_image.data()), static_cast<std::streamsize>(m_image.size()));
++        // GOW-Port (kx1): a shorter file (interrupted copy, half-created card) is rewritten whole at the first write
++        m_fileComplete = file.gcount() == static_cast<std::streamsize>(m_image.size());
++        if (!m_fileComplete)
++            std::cerr << "[SIO2] the memory card " << m_path << " has " << file.gcount() << " of " << m_image.size()
++                      << " bytes: it is rewritten whole at the first write" << std::endl;
++    }
++
++    namespace
++    {
++        // GOW-Port (kx1): writes `bytes` to <target>.tmp and renames it over <target>, so an interruption never leaves a
++        // truncated target. The Switch's fsdev rename fails when the target exists: it is removed first then.
++        bool writeFileReplacing(const std::string &target, const uint8_t *bytes, size_t size)
++        {
++            const std::string temporary = target + ".tmp";
++            {
++                std::ofstream file(temporary, std::ios::binary | std::ios::trunc);
++                if (file)
++                    file.write(reinterpret_cast<const char *>(bytes), static_cast<std::streamsize>(size));
++                if (file)
++                    file.flush();
++                if (!file)
++                {
++                    file.close();
++                    std::remove(temporary.c_str());
++                    return false;
++                }
++            }
++            if (std::rename(temporary.c_str(), target.c_str()) == 0)
++                return true;
++            std::remove(target.c_str());
++            if (std::rename(temporary.c_str(), target.c_str()) == 0)
++                return true;
++            std::remove(temporary.c_str());
++            return false;
++        }
++    }
++
++    void MemoryCard::backupOnce()
++    {
++        // GOW-Port (kx1, after KIexster ps2recomp-memcard-segura): before the first change of each session the card as it
++        // was goes to <path>.bak (a save that goes wrong, or a runtime failure, does not take the previous one with it).
++        // Called before m_image changes, so the image is still the file's content; written from a copy on a background
++        // thread (8 MB to the SD card would stall the IOP in the middle of the save).
++        if (m_backedUp || !m_fileExists || !m_fileComplete)
++            return;
++        m_backedUp = true;
++        auto snapshot = std::make_shared<std::vector<uint8_t>>(m_image);
++        const std::string backup = m_path + ".bak";
++        try
++        {
++            std::thread([snapshot, backup] {
++                if (!writeFileReplacing(backup, snapshot->data(), snapshot->size()))
++                    std::cerr << "[SIO2] could not write the memory card backup " << backup << std::endl;
++            }).detach();
++        }
++        catch (const std::exception &)
++        {
++            std::cerr << "[SIO2] could not start the memory card backup " << backup << std::endl;
++        }
+     }
+ 
+     const std::vector<uint8_t> &MemoryCard::image()
+@@ -48,18 +112,19 @@
+     {
+         if (m_path.empty() || size == 0u)
+             return;
+-        if (!m_fileExists)
++        if (!m_fileExists || !m_fileComplete)
+         {
+-            // Primera escritura: se crea el archivo con la imagen entera
+-            std::ofstream file(m_path, std::ios::binary | std::ios::trunc);
+-            if (!file)
++            // First write without a complete file: the whole image goes to <path>.tmp, renamed over <path> (kx1: a
++            // crash or power loss in the middle no longer leaves a truncated card)
++            if (!writeFileReplacing(m_path, m_image.data(), m_image.size()))
+             {
+                 std::cerr << "[SIO2] no se puede crear la memory card " << m_path << std::endl;
+                 return;
+             }
+-            file.write(reinterpret_cast<const char *>(m_image.data()), static_cast<std::streamsize>(m_image.size()));
+-            m_fileExists = static_cast<bool>(file);
+-            std::cerr << "[SIO2] memory card creada en " << m_path << std::endl;
++            if (!m_fileExists)
++                std::cerr << "[SIO2] memory card creada en " << m_path << std::endl;
++            m_fileExists = true;
++            m_fileComplete = true;
+             return;
+         }
+         std::fstream file(m_path, std::ios::binary | std::ios::in | std::ios::out);
+@@ -97,6 +162,7 @@
+             return;
+         }
+         const size_t count = std::min<size_t>(size, ImageSize - start);
++        backupOnce();
+         for (size_t i = 0; i < count; ++i)
+             m_image[start + i] &= source[i];
+         persist(start, count);
+@@ -110,6 +176,7 @@
+         if (start >= ImageSize)
+             return;
+         const size_t count = std::min<size_t>(RawPageSize * PagesPerBlock, ImageSize - start);
++        backupOnce();
+         std::fill_n(m_image.begin() + start, count, uint8_t{0xFFu});
+         persist(start, count);
+     }
+--- a/ps2xIOP/src/emulator/core/memory_card.h
++++ b/ps2xIOP/src/emulator/core/memory_card.h
+@@ -40,11 +40,14 @@
+     private:
+         void load();
+         void persist(uint32_t offset, size_t size);
++        void backupOnce(); // GOW-Port (kx1): <path>.bak once per session, before the first change
+ 
+         std::string m_path;
+         bool m_present = false;
+         bool m_loaded = false;
+         bool m_fileExists = false;
++        bool m_fileComplete = false; // GOW-Port (kx1): the file has ImageSize bytes (written page by page from then on)
++        bool m_backedUp = false;     // GOW-Port (kx1): this session's <path>.bak is done
+         std::vector<uint8_t> m_image;
+         uint32_t m_address = 0;
+     };
+--- a/ps2xIOP/src/emulator/core/sound_engine.cpp
++++ b/ps2xIOP/src/emulator/core/sound_engine.cpp
+@@ -2,6 +2,8 @@
+ 
+ #include <algorithm>
+ #include <chrono>
++#include <climits>
++#include <cstdint>
+ #include <cmath>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -685,8 +687,11 @@
+         step <<= std::max(0, 11 - shiftValue);
+         if (exponential && increase && v.envelope > 0x6000)
+             cycles *= 4u;
++        // GOW-Port (kx1, from KIexster ps2recomp-spu2-envolvente): arithmetic shift as the hardware does: a negative step
++        // always moves at least 1. The division truncated small steps to 0 and an exponential release / decay stopped
++        // above 0 (near 0x0FFF with shift 11 or more): the released voice never fell silent nor became free.
+         if (exponential && !increase)
+-            step = step * v.envelope / 0x8000;
++            step = (step * v.envelope) >> 15;
+ 
+         if (++v.envelopeCounter >= cycles)
+         {
+@@ -777,8 +782,12 @@
+                                       {volumeOf(m_cores[1].mvolL), volumeOf(m_cores[1].mvolR)}};
+         for (uint32_t side = 0; side < 2u; ++side)
+         {
+-            const int32_t core0 = (coreOut[0][side] * master[0][side]) >> 14;
+-            m_mixed.push_back(clamp16(((core0 + coreOut[1][side]) * master[1][side]) >> 14));
++            // GOW-Port (kx1, from KIexster ps2recomp-spu2-envolvente): 64-bit products. 24 full-scale voices sum to ~690000
++            // and times the master volume (up to 0x3FFF) overflowed int32 (undefined behaviour; the wrapped sign made
++            // the final saturation clip to the opposite extreme).
++            const int64_t core0 = (static_cast<int64_t>(coreOut[0][side]) * master[0][side]) >> 14;
++            m_mixed.push_back(clamp16(static_cast<int32_t>(
++                std::clamp<int64_t>(((core0 + coreOut[1][side]) * master[1][side]) >> 14, INT32_MIN, INT32_MAX))));
+         }
+         // GOW_SND_VOICEDUMP=1: while a core input stream (a movie) plays, once per second for its first 10 seconds, every
+         // voice that is still sounding (active, pitch and envelope non-zero) with its volumes and sample addresses
+--- a/ps2xIOP/src/emulator/imports/iop_cdvd.cpp
++++ b/ps2xIOP/src/emulator/imports/iop_cdvd.cpp
+@@ -37,6 +37,7 @@
+         constexpr uint32_t kCdvdInitExit = 5u;
+         constexpr uint32_t kCdvdCallbackRead = 1u;
+         constexpr uint32_t kCdvdCallbackSeek = 4u;
++        constexpr uint32_t kCdvdCallbackStop = 6u; // GOW-Port: SCECdFuncStop
+         constexpr uint32_t kCdvdInterruptReadyBits = 0x29u;
+         constexpr uint32_t kEventFlagMulti = 2u;
+         constexpr uint32_t kCdvdStreamTimeout = 5000u;
+@@ -283,6 +284,22 @@
+                 cpu.gpr[2] = 0u;
+                 return true;
+ 
++            case 15: // GOW-Port (kx1, from KIexster ps2recomp-cd-stop): sceCdStop. Without a drive there is nothing to
++                     // stop: it completes at once (the callback, if any, runs like sceCdSeek's). Unhandled, the IOP thread
++                     // waiting for it spun forever.
++                lastError = kCdvdErrorNone;
++                signalCommandComplete();
++                if (callback.address != 0u)
++                {
++                    completionCallback = CompletionCallback{
++                        callback.address,
++                        callback.gp,
++                        kCdvdCallbackStop,
++                    };
++                }
++                cpu.gpr[2] = 1u;
++                return true;
++
+             case 12: // sceCdGetDiskType
+                 cpu.gpr[2] = kCdvdTypePs2Dvd;
+                 return true;
+--- a/ps2xRuntime/src/lib/Kernel/EeScheduler.cpp
++++ b/ps2xRuntime/src/lib/Kernel/EeScheduler.cpp
+@@ -1953,6 +1953,13 @@
+     // GOW-Port: estado del flanco de la interrupcion del GS (solo se usa en el hilo ejecutor). Se guarda
+     // aqui y no en EeScheduler para no cambiar el tamano de la clase.
+     uint32_t g_gsIrqLatched = 0u;
++    // GOW-Port (kx1, from KIexster ps2recomp-gs-irq-pendiente): when the last GS interrupt was queued and whether one
++    // waits for INTC 0 to be able to take it.
++    std::chrono::steady_clock::time_point g_gsIrqDispatchedAt{};
++    bool g_gsIrqWaitingForIntc = false;
++    unsigned g_gsIrqReports = 0u;
++    // A FINISH the handler has not acknowledged this long after its interrupt was queued is queued again.
++    constexpr std::chrono::milliseconds kGsFinishRetry{100};
+ }
+ 
+ void EeScheduler::pollGsInterrupt()
+@@ -1969,7 +1976,54 @@
+     g_gsIrqLatched = active;
+     if (rising != 0u)
+     {
++        // GOW-Port (kx1): the edge counted as handled even when it could not be delivered. With INTC cause 0 disabled
++        // (the game enables and disables it) or no enabled handler at that moment, dispatchIrq queued nothing, the bit
++        // stayed 1 and no new edge came: the game waited for its "GS done" flag forever. The real INTC keeps the
++        // request pending until it can be delivered: the edge is only latched once there is someone to deliver it to.
++        bool deliverable = (m_enabledIntcMask & 1u) != 0u;
++        if (deliverable)
++            deliverable = std::any_of(m_intcHandlers.begin(), m_intcHandlers.end(), [this](const auto &entry)
++                                      { const EeIrqHandler &h = entry.second;
++                                        return h.enabled && h.cause == 0u && h.handler != 0u && m_runtime.hasFunction(h.handler); });
++        if (!deliverable)
++        {
++            g_gsIrqLatched = active & ~rising;
++            if (!g_gsIrqWaitingForIntc && g_gsIrqReports < 20u)
++            {
++                ++g_gsIrqReports;
++                std::fprintf(stderr, "[gow-gs-irq] GS interrupt (csr=%x) while INTC 0 cannot take it (mask=%x, handlers=%zu): "
++                                     "kept pending\n", csr, m_enabledIntcMask, m_intcHandlers.size());
++            }
++            g_gsIrqWaitingForIntc = true;
++            return;
++        }
++        if (g_gsIrqWaitingForIntc && g_gsIrqReports < 20u)
++        {
++            ++g_gsIrqReports;
++            std::fprintf(stderr, "[gow-gs-irq] the pending GS interrupt is delivered now (csr=%x)\n", csr);
++        }
++        g_gsIrqWaitingForIntc = false;
++        g_gsIrqDispatchedAt = std::chrono::steady_clock::now();
+         dispatchIrq(false, 0u);
++        return;
++    }
++    // GOW-Port (kx1): a FINISH still set long after its interrupt was queued means the handler did not run or did not
++    // acknowledge it. The game's handler only acts on a pending FINISH and acknowledges it, so queueing it again (at
++    // most every kGsFinishRetry) unblocks the game instead of leaving it waiting for the flag.
++    if ((active & 0x2u) != 0u)
++    {
++        const auto now = std::chrono::steady_clock::now();
++        if (now - g_gsIrqDispatchedAt >= kGsFinishRetry)
++        {
++            if (g_gsIrqReports < 20u)
++            {
++                ++g_gsIrqReports;
++                std::fprintf(stderr, "[gow-gs-irq] CSR.FINISH still set %lld ms after its interrupt (csr=%x): queued again\n",
++                             static_cast<long long>(std::chrono::duration_cast<std::chrono::milliseconds>(now - g_gsIrqDispatchedAt).count()), csr);
++            }
++            g_gsIrqDispatchedAt = now;
++            dispatchIrq(false, 0u);
++        }
+     }
+ }
+ 
+--- a/ps2xRuntime/src/lib/Kernel/Stubs/MPEG.cpp
++++ b/ps2xRuntime/src/lib/Kernel/Stubs/MPEG.cpp
+@@ -614,6 +614,9 @@
+             uint64_t ptsPresentationBaseTickQ32 = 0u;
+             // GOW-Port: bytes aceptados por sceMpegDemuxPssRing, para saber si sceMpegCbNodata aporto datos.
+             uint64_t demuxedBytes = 0u;
++            // GOW-Port (kx1, from KIexster ps2recomp-mpeg-fin-programa): bytes from the program end code (0x1B9) to the
++            // end of what was received; they do not count as consumed (see appendPssBytes).
++            size_t bytesFromProgramEnd = 0u;
+         };
+ 
+         struct MpegStreamCallbackEvent
+@@ -1370,6 +1373,7 @@
+ 
+                 if (streamId == kMpegProgramEnd)
+                 {
++                    playback.bytesFromProgramEnd = buffer.size();
+                     playback.streamEnded = true;
+                     playback.cdStreamGeneration = g_mpeg_stub_state.cdStreamGeneration;
+                     flushDecoderIfEnded(playback);
+@@ -1591,16 +1595,22 @@
+             }
+         }
+ 
+-        void appendPssBytes(uint32_t mpegAddr,
+-                            MpegPlaybackState &playback,
+-                            const uint8_t *data,
+-                            size_t size,
+-                            uint32_t guestAddr,
+-                            std::vector<MpegStreamCallbackEvent> &callbackEvents)
++        // GOW-Port (kx1, from KIexster ps2recomp-mpeg-fin-programa): returns the bytes consumed. Like libmpeg's
++        // sceMpegDemuxPss, demuxing stops at the program end code (0x1B9): neither it nor what follows counts as consumed,
++        // and an input that starts with it returns 0. God of War reads the PSS in 0x4000-byte blocks and the last one
++        // (the 0x1B9 and the rest of the block with old ring data) counted as consumed whole: its sceMpegCbNodata
++        // callback (0x18AAA8) only returns when demuxing returns 0 or 0x2000 bytes of video are pending, so at the end
++        // of some movies (P04MP05.PSW) it asked for data forever.
++        size_t appendPssBytes(uint32_t mpegAddr,
++                              MpegPlaybackState &playback,
++                              const uint8_t *data,
++                              size_t size,
++                              uint32_t guestAddr,
++                              std::vector<MpegStreamCallbackEvent> &callbackEvents)
+         {
+             if (!data || size == 0)
+             {
+-                return;
++                return 0u;
+             }
+ 
+             if (playback.sawInput && playback.cdStreamGeneration != g_mpeg_stub_state.cdStreamGeneration)
+@@ -1614,7 +1624,9 @@
+                 if (playback.cdStreamGeneration == g_mpeg_stub_state.cdStreamGeneration)
+                 {
+                     playback.sawInput = true;
+-                    return;
++                    const bool startsWithProgramEnd = size >= 4u && data[0] == 0x00u && data[1] == 0x00u &&
++                                                      data[2] == 0x01u && data[3] == kMpegProgramEnd;
++                    return startsWithProgramEnd ? 0u : size;
+                 }
+ 
+                 playback = makeFreshPlaybackState();
+@@ -1633,7 +1645,9 @@
+             {
+                 playback.pssGuestAddrs.push_back(guestAddr + static_cast<uint32_t>(i));
+             }
++            playback.bytesFromProgramEnd = 0u;
+             processPssBuffer(mpegAddr, playback, callbackEvents);
++            return size - std::min(size, playback.bytesFromProgramEnd);
+         }
+ 
+         size_t appendGuestBytes(uint32_t mpegAddr,
+@@ -1660,14 +1674,18 @@
+                     break;
+                 }
+ 
+-                appendPssBytes(
++                const size_t accepted = appendPssBytes(
+                     mpegAddr,
+                     playback,
+                     src,
+                     chunk,
+                     curAddr,
+                     callbackEvents);
+-                copied += chunk;
++                copied += accepted;
++                if (accepted < chunk)
++                {
++                    break;
++                }
+             }
+             return copied;
+         }
+--- a/ps2xRuntime/src/lib/ps2_memory.cpp
++++ b/ps2xRuntime/src/lib/ps2_memory.cpp
+@@ -1807,7 +1807,10 @@
+         chcr = (chcr & ~(0x3u << 4u)) | ((asp & 0x3u) << 4u);
+     }
+ 
+-    m_ioRegisters[channelBase + 0x00u] = (chcr & 0x0000FFFFu) | (lastTagUpper << 16u);
++    // GOW-Port (kx1, from KIexster ps2recomp-spr-cadena-str): 0xFEFF keeps the configuration (mode, direction, ASP,
++    // TTE/TIE) but not STR (bit 8). The CHCR store already cleared STR in what it latched (the transfer is done when the
++    // store returns), but the original CHCR arrives here and set it again: a loop polling STR would never leave.
++    m_ioRegisters[channelBase + 0x00u] = (chcr & 0x0000FEFFu) | (lastTagUpper << 16u);
+     m_ioRegisters[channelBase + 0x10u] = madr & 0x7FFFFFF0u;
+     m_ioRegisters[channelBase + 0x20u] = 0u;
+     m_ioRegisters[channelBase + 0x80u] = sadr & 0x3FF0u;
+--- a/ps2xRuntime/src/lib/ps2_runtime.cpp
++++ b/ps2xRuntime/src/lib/ps2_runtime.cpp
+@@ -250,6 +250,11 @@
+     constexpr uint32_t kGuestHeapDefaultAlignment = 16u;
+     constexpr uint32_t kGuestHeapSafetyPad = 0x1000u;
+     constexpr uint32_t kGuestHeapHardLimit = 0x01F00000u;
++    // GOW-Port (kx1, from KIexster ps2recomp-pilas-sobre-reservas): end of the runtime's own pools above the heap (RPC
++    // packets and servers, TLS, boot mode: 0x01F00000-0x01F31000, Kernel/Syscalls/Helpers/State.h). The interrupt and
++    // callback stacks grow down from the top of RAM (16 KB each, never freed) and only stopped at 0x01F00000: past ~51
++    // they would overwrite those pools silently. They now stop above them; running out is an explicit error.
++    constexpr uint32_t kRuntimePoolsEnd = 0x01F31000u;
+ 
+     constexpr uint32_t COP0_CAUSE_EXCCODE_MASK = 0x0000007Cu;
+     constexpr uint32_t COP0_CAUSE_BD = 0x80000000u;
+@@ -580,7 +585,7 @@
+     m_guestHeapLimit = std::min(kGuestHeapHardLimit, PS2_RAM_SIZE);
+     m_guestHeapSuggestedBase = kGuestHeapDefaultBase;
+     m_guestHeapConfigured = false;
+-    m_asyncCallbackStackFloor = std::min(kGuestHeapHardLimit, PS2_RAM_SIZE);
++    m_asyncCallbackStackFloor = std::min(kRuntimePoolsEnd, PS2_RAM_SIZE);
+     m_asyncCallbackStackTop = PS2_RAM_SIZE;
+ }
+ 
+@@ -1303,7 +1308,7 @@
+     {
+         std::lock_guard<std::mutex> lock(m_asyncCallbackStackMutex);
+         const uint32_t hardLimit = std::min(kGuestHeapHardLimit, PS2_RAM_SIZE);
+-        m_asyncCallbackStackFloor = std::min(std::max(hardLimit, suggestedHeapBase), PS2_RAM_SIZE);
++        m_asyncCallbackStackFloor = std::min(std::max({hardLimit, suggestedHeapBase, kRuntimePoolsEnd}), PS2_RAM_SIZE);
+         m_asyncCallbackStackTop = PS2_RAM_SIZE;
+     }
+ 
