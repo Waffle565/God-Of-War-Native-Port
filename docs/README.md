@@ -47,6 +47,7 @@ The user wants the game **totally playable**; work continues until then. Game da
 | [switch-env-setup.md](switch-env-setup.md) | Recreating the Switch cross-build environment (WSL Ubuntu + devkitPro, Cloudflare workaround, sync/build/package commands, compiler flags of the Switch build (no -fPIC on the static libraries, VU1 sources at -O3), backup with `wsl --export`); what the 2026-10-23 loss of the distro cost. |
 | [storage.md](storage.md) | What is kept in the repo folder vs the HDD archive `D:\Claude Archive\GoW-Archive` (game archives, ISOs, regional discs, old runs/logs/packages) and the cleanup policy. |
 | [credits.md](credits.md) | Code taken from other ports (KIexster/god-of-war-recomp): which of his patches, what they fix, where they went. |
+| [prior-work-web.md](prior-work-web.md) | ps2-web-recomp (snuri00, GoW II in the browser) compared fix by fix with our runtime: what we lack, what applies to GoW1. |
 | [gemini-helper.md](gemini-helper.md) | Read-only helper agent (`agy`/Gemini) to offload log/dump analysis: when and how to call it. |
 
 ## Project layout
