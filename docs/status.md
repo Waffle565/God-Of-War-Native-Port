@@ -1214,3 +1214,19 @@ Run: `python -I tools/zones.py --slots 1,2,3,4` (scale: `PS2X_GS_HW_SCALE`); sav
   unavailable). Console default unchanged: update_dips40s. Per candidate taken / skipped and why: docs/performance.md
   "Fixes and optimizations from KIexster's port (kx1)"; credits: docs/credits.md. Next: console check of dips41,
   then early GS FINISH (kx2).
+
+## ps2-web-recomp fixes (ntx, 2026-11-09) - handoff
+Details: docs/prior-work-web.md (rows 1 and 2), docs/fmv.md "The darker last row at 2x", docs/credits.md.
+- **JR / JALR read the current VI**: nothing to change. gow-usa-kl, gow1-switch / /root/src-mlang and GoW II's trees
+  already do it (KIexster's ps2recomp-vu-jump.patch, ext ce69fd7, with tests); the review had looked at the old PAL
+  tree ext/PS2Recomp. No VU1 code changed, so no GOW_VU1_NATIVE_OFF A/B was needed.
+- **Upscaled sprites sample the native texel** (their 98d3626 / 2ac268e): `uNativeTexel` + `nativeTexelFor` +
+  `coverNative` in gs_hw_backend.cpp, `GOW_GS_HW_NATIVETEXEL` (0 off, 2 even frames). ext gow-usa-kl 66cb66c (PC);
+  gow1-switch 11e5db1 in GoW II's ext repo = port/switch/ntx.patch applied to /root/src-mlang (originals in
+  /root/ntx-orig; deko3d table regenerated, 79 shaders, 0 failed; not built, not installed; console default stays
+  update_dips40s).
+- **Movie dark row fixed** (USA PC build, SEMO01 forced): host row 895 / row 893 = 0.50 in 5 of 5 captures before,
+  1.00 after.
+- PC fps (Olympus save, perf_run pad script, last 80 s, interleaved runs): on 37.3 / 37.4, off 36.0 / 38.9; save
+  menu and gameplay shots look the same. PC build folder: ext/PS2Recomp-kl/out/build-pc (RelWithDebInfo; native VU1
+  generated with tools/vu1/vu1n_gen.py as of b76921c, which matches gow-usa-kl's runtime).

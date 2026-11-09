@@ -138,6 +138,18 @@ BONUS03: ~11k each of SMODE2/DISPLAY1/DISPLAY2 per 400 s, plus the DMA registers
   report). Every sprite now clamps its sampling to the texel range of the first and last pixel the GS covers (per
   vertex `aUVClamp`), so filtering stays inside what the GS samples. Fixed for all sprites, not only movies.
 
+## The darker last row at 2x (fixed 2026-11-09)
+The movie sprite (UV 0.5-480.5 over 480 lines, bilinear) sampled each texel centre exactly only at scale 1. At 2x the
+lower host row of line 447 interpolated v = 448.0 and blended 50 % of the stream's black line 448 (inside the clamp
+range: the sprite covers 480 lines, the present cuts at 448): the last visible row at half brightness. Measured on
+the USA PC build (intro SEMO01 forced with `GOW_MOVIE_OVERRIDE=SEMO01,SEMO01`, 5 captures 1280x896): mean of host
+row 895 / row 893 = 0.50-0.50 before, 1.00 after. Every other host row also blended half of the next line (a slight
+vertical blur); now each line's two host rows are equal, as on the PS2.
+Fix: upscaled sprites read the texel of their GS pixel (`uNativeTexel`, `nativeTexelFor` / `coverNative` in
+gs_hw_backend.cpp; from ps2-web-recomp, [credits.md](credits.md)): sprite batches with TME that step >= 1 texel per
+PS2 pixel, from a texture in GS memory (not a render target), direct-colour / Z formats or point sampled; integer
+scale > 1. `GOW_GS_HW_NATIVETEXEL=0` turns it off (2 = even frames only).
+
 ## Every movie: tools/movies.py (2026-10-13)
 `python -I tools/movies.py [--only A,B] [--batch 12]` plays every movie of the disc through the game's own player and
 judges picture and sound (needs numpy). `GOW_MOVIE_OVERRIDE=<name>,<name>,...` replaces one movie load per entry; the
