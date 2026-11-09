@@ -231,6 +231,13 @@ The PAKs are 4 GB each: the SD card must be exFAT (FAT32 has a 4 GB file limit).
     `sdmc:/atmosphere/contents/430000000000000B/` with `config.cfg` = `wifi`, so it listens on TCP 6000 and the USB port
     stays free for DBI (USB mode would need a WinUSB driver on the PC). `python -I tools/switch_bot.py find` scans the
     PC's /24 and stores the address in port/switch/bot_ip.txt; `shot <jpg>` (pixelPeek), `click HOME A ...`, `title`.
+    Controller type: botbase attaches a hid:dbg virtual pad (`HdlsDeviceInfo`: libnx `HidDeviceType` `deviceType`,
+    Bluetooth interface, white body / black buttons); its type is a sysmodule global, default 3 (FullKey3 = Pro
+    Controller), changed by `configure controllerType <n>` (detaches; the next input re-attaches). In Nov 2026 the
+    console's Controller screen showed the bot as a white right Joy-Con (P1) although the type was the default 3.
+    `switch_bot.py pad [pro|fullkey6|fullkey13|fullkey15|system|<n>]` sends that command and a neutral stick to
+    re-attach; once per console boot. Untested on the console: check the Controller screen after `pad pro`, then
+    try `fullkey6` / `fullkey15` / `system` if it is still a Joy-Con.
   - DBI and the game cannot run together: copy files, close DBI, start the game (HOME, A on its tile), screenshot,
     then back to DBI for the log.
 - Test user (2026-10-25): every start of the game asks "Chi usa il software?" (the NACP's StartupUserAccount). Test runs
@@ -309,7 +316,7 @@ The PAKs are 4 GB each: the SD card must be exFAT (FAT32 has a 4 GB file limit).
   (port 6543). Citron then waits at the entry point until gdb connects. Turn it off again for speed tests: with the
   stub on, the game runs ~10x slower.
 - gdb is devkitA64's `aarch64-none-elf-gdb` in WSL; Citron listens on 0.0.0.0, so WSL reaches it through the Windows
-  host address (`ip route` default gateway, e.g. 172.22.112.1). The NRO is loaded at 0x80000000 (`monitor get info`):
+  host address (`ip route` default gateway, e.g. <wsl-gateway-ip>). The NRO is loaded at 0x80000000 (`monitor get info`):
   `symbol-file -o 0x80000000 ~/gow-switch-build/ps2xRuntime/ps2EntryRunner.elf`, `target remote <host>:6543`,
   `continue`, then SIGINT to gdb (`kill -INT`) for `info threads` / `thread apply all bt`.
 - `detach` is not supported (Citron exits when gdb goes away). Citron rewrites sdl2-config.ini on exit, resetting

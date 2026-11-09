@@ -10,6 +10,8 @@ usage: python -I tools/switch_bot.py find                      scan the PC's /24
        python -I tools/switch_bot.py shot <out.jpg>            screenshot
        python -I tools/switch_bot.py click <button...>         e.g. click HOME A (0.6 s apart)
        python -I tools/switch_bot.py title                     title id of the running program (0 = none)
+       python -I tools/switch_bot.py pad [pro|<n>]            re-attach the bot's virtual pad as HidDeviceType n
+                                                               (pro = 3, FullKey3 = Pro Controller); once per boot
 Address: --ip <a.b.c.d> or SWITCH_IP, else the one `find` stored in port/switch/bot_ip.txt.
 """
 import concurrent.futures
@@ -25,6 +27,9 @@ IP_FILE = os.path.join(HERE, '..', 'port', 'switch', 'bot_ip.txt')
 ANSWERING = {'pixelPeek', 'getTitleID', 'getVersion', 'getMainNsoBase', 'getHeapBase', 'getBuildID',
              'getTitleVersion', 'getSystemLanguage', 'isProgramRunning', 'charge', 'game', 'peek', 'peekMain',
              'peekAbsolute'}
+# `pad` names -> libnx HidDeviceType: 3 FullKey3 (Pro Controller, botbase's default), 6 / 13 / 15 other FullKey types,
+# 19 System19 (System device with the NpadFullKey style); 1 is a right Joy-Con.
+CONTROLLER_TYPES = {'pro': 3, 'fullkey6': 6, 'fullkey13': 13, 'fullkey15': 15, 'system': 19, 'joyright': 1}
 
 
 def local_prefix():
@@ -76,6 +81,16 @@ class Bot:
         open(path, 'wb').write(data)
         return len(data)
 
+    def pad(self, kind='pro'):
+        # usb-botbase's `configure controllerType <n>` detaches its virtual pad and stores n (libnx HidDeviceType,
+        # sent as HdlsDeviceInfo.deviceType); the next input command attaches it again with that type. The value is a
+        # global in the sysmodule (default 3), so it is lost at reboot. A neutral left stick re-attaches it at once.
+        n = CONTROLLER_TYPES.get(kind, kind)
+        self.send(f'configure controllerType {int(n)}')
+        time.sleep(0.5)
+        self.send('setStick LEFT 0x0 0x0')
+        return int(n)
+
     def click(self, *buttons, gap=0.6):
         for b in buttons:
             self.send(f'click {b}')
@@ -110,6 +125,8 @@ def main(argv):
         print(f'{bot.shot(argv[2])} bytes -> {argv[2]}')
     elif argv[1] == 'click':
         bot.click(*argv[2:])
+    elif argv[1] == 'pad':
+        print(f'controllerType {bot.pad(argv[2] if len(argv) > 2 else "pro")}')
     elif argv[1] == 'title':
         print(bot.send('getTitleID'))
     else:
