@@ -67,8 +67,7 @@ hand-written C++ (ps2xIOP/src/modules/dbcman.cpp, `NativeDbcService`), written f
 verification oracle; the old SIO2D / MC2_D / SIO2MAN native overrides stay for that path only).
 What the EE (libdbc + libmc2, the game's own code) talks to, read from DBCMAN.IRX / MC2_D.IRX and checked against an
 oracle trace (savetest with `PS2X_TRACE_RPC=800013 PS2X_IOP_TRACE_DMA=1`; the first capture, made with sw-core1's exe, is in
-D:\Claude Archive\GoW-Archive
-atiop-20261024\oracle1-core1-exe-trace):
+`D:\Claude Archive\GoW-Archive\gow1\natiop-20261024\oracle1-core1-exe-trace`):
 - **0x80001300** (DBCMAN main, 0x90-byte buffer, synchronous; jump table 0x2560 indexed by fn - 0x80001301):
   0x1363 version -> word0 = 0x310; 0x1304 -> word1 = EE address of a 0x80-byte table (one word per socket, 1 = a device
   answers behind it), SIF-DMA'd at once and on every change, word0 = 1; 0x1301 create socket: words 0..3 descriptor

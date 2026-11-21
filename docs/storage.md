@@ -15,14 +15,34 @@ the repo where possible). Nothing there is used by builds or runs; copy a thing 
 - Bulky binary dumps (RAM dumps, traces, raw audio, frame captures) older than 2 days are deleted unless a doc names
   their path; then they are moved instead.
 
-## Archive contents (`D:\Claude Archive\GoW-Archive`)
+## Archive layout (`D:\Claude Archive\GoW-Archive`, reorganized 2026-11-21 by disk-d)
+The archive root has a `README.md` that says what is where. Top level:
+
+| Folder | What |
+|---|---|
+| `gamedata\gow1\` | GoW1 game data: the original archives, `iso\`, `iso-asia\`, `iso-jpn\`, `iso-kor\`, `disc-asia\`, `disc-jpn\`, `disc-kor\`, `proto\` (was `gamedata\ref\proto\`) |
+| `gamedata\gow2\` | GoW II game data: `iso\` (was `gamedata\ref\gow2\`), `demo\` (was `gamedata\ref\gow2demo\`), all GoW II zips (was `gamedata\` + `gamedata\gow2-regions\`) |
+| `gow1\` | everything GoW1 archived from the repo: `port\`, `ext\`, `repo\`, `scratchpad\`, `natiop-20261024\`, `natvu1-2026-10-24\`, `natvu1-2026-10-25\`, `MOVED_LIST_first_pass.txt` (all were at the archive root) |
+| `gow2\port\` | GoW II run material (was `port\gow2\`, see the GoW II repo's docs/storage.md) |
+| `cards\gow2\` | GoW II's distinct memory-card images by MD5 + `index.txt` (was `port\gow2\_cards\`) |
+| `wsl\gow1\`, `wsl\gow2\` | tars of WSL `/root` trees (below) |
+
+Identical files inside the archive are NTFS hard links of one copy (2026-11-21: 4.8 GB of duplicates, mostly generated
+sources repeated across the `ext\PS2Recomp-kl-*` worktrees and identical card images across runs): every path still
+exists, so the worktrees and run folders stay complete. **Path rule for older docs**: an archive path written before
+2026-11-21 maps as `gamedata\X` -> `gamedata\gow1\X` (GoW1 data) or `gamedata\gow2\...` (GoW II data, above),
+`port\gow2\_cards\` -> `cards\gow2\`, `port\gow2\...` -> `gow2\port\...`, `wsl\root-gow1-*` -> `wsl\gow1\`, any other
+`<path>` -> `gow1\<path>`.
+
+GoW1 material (paths relative to `gow1\` unless they start with `gamedata\` or `wsl\`):
+
 | Path | What |
 |---|---|
-| `gamedata/*.zip`, `*.7z` | The original game archives: Asia, Japan, Korea, God of War II (USA), the 2004-12-23 prototype. |
-| `gamedata/iso/` | The European redump ISO (`disc/` holds it extracted; docs/disc.md). |
-| `gamedata/iso-asia/`, `iso-jpn/`, `iso-kor/` | Regional ISOs. |
-| `gamedata/disc-asia/`, `disc-jpn/`, `disc-kor/` | Regional discs extracted (docs/settings.md "Other regional discs"). `disc-jpn/` is the Japanese dub source for `tools/lang_pack.py --ja` / `tools/pc_release/make_pc_folder.ps1`: copy it back to the repo root before building a language pack with Japanese voices. |
-| `gamedata/ref/gow2/`, `ref/gow2demo/` | God of War II and its demo (ISO + extracted files), reference only. |
+| `gamedata/gow1/*.zip`, `*.7z` | The original game archives: Asia, Japan, Korea, the 2004-12-23 prototype (God of War II (USA).zip is in `gamedata/gow2/`). |
+| `gamedata/gow1/iso/` | The European redump ISO (`disc/` holds it extracted; docs/disc.md). |
+| `gamedata/gow1/iso-asia/`, `iso-jpn/`, `iso-kor/` | Regional ISOs. |
+| `gamedata/gow1/disc-asia/`, `disc-jpn/`, `disc-kor/` | Regional discs extracted (docs/settings.md "Other regional discs"). `disc-jpn/` is the Japanese dub source for `tools/lang_pack.py --ja` / `tools/pc_release/make_pc_folder.ps1`: copy it back to the repo root before building a language pack with Japanese voices. |
+| `gamedata/gow2/iso/`, `gamedata/gow2/demo/` | God of War II and its demo (ISO + extracted files), reference only. |
 | `port/natiop*/`, `port/core1/`, `port/natpc/` | Native IOP / core 1 gate runs (2026-10-19..26) named in sound.md, memory-card.md, switch-deko3d.md: logs, traces, captures. |
 | `port/switch/logs/`, `port/switch/sweep/`, `port/switch/sweep_movlang/`, `port/switch/shots/` | Console logs, sweep reports and screenshots older than 2 days at cleanup time (git-tracked ones stay in the repo too). |
 | `port/switch/nsp/out/` | `base_20261018_v0.nsp` (the full 10-18 NSP, needed as `REUSE_NSP` for a control-only package, docs/switch.md), old language pack `lang_nx/` (superseded by `lang_nx2/`), the former defaults `update_bugs1`, `update_mlangfog1`, `gow_icon_v65536.nsp`. No other console package is archived. |
@@ -32,7 +52,10 @@ the repo where possible). Nothing there is used by builds or runs; copy a thing 
 | `repo/`, `port/`, `scratchpad/`, `nat*/`, `switch/` | Earlier cleanup passes (2026-10-24/25): big run logs, VU1 work trees, old packages; `MOVED_LIST_first_pass.txt` lists them. |
 
 | `ext/PS2Recomp-kl-*` (2026-11-08 pass, sw-clean3) | The side git worktrees of `ext/PS2Recomp` (natiop*, natvu1*, natpc, natspd, core1, dkdraw, iopthr, swdeko, swee*, swpresent, swstall, swvu1*, vu1cyc, vu1fast, vu1hle, vu1jr, vu1par, vu1split), moved whole (sources, untracked generated files, `out/vu1pregen`, any uncommitted edits). Their branches `agent/*` stay in `ext/PS2Recomp/.git`; the worktree entries were pruned. To use one again: `git -C ext/PS2Recomp worktree add ext/PS2Recomp-kl-<wt> agent/<branch>` (or copy the folder back and run `git worktree repair` in it). Scripts that name them (port/vu1jr, port/vu1fast, port/vu1cyc `hb.sh`/`build_pc.sh`, port/natiop*_gate.sh, tools/switch_stall/swb.sh) need the folder back first. |
-| `gamedata/ref/proto/` | `ref/proto` (the 2004-12-23 Hydra demo prototype extracted: ISO + files/), also in `gamedata/God of War (Dec 23, 2004 prototype).7z`. |
+| `gamedata/gow1/proto/` | `ref/proto` (the 2004-12-23 Hydra demo prototype extracted: ISO + files/), also in `gamedata/gow1/God of War (Dec 23, 2004 prototype).7z`. |
+| `wsl/gow1/root-gow1-20261121.tar.gz` (+ `.list.txt`) | WSL GoW1 side trees (gow1-tidy pass below). |
+| `wsl/gow1/root-gow1-recs-20261121.tar.gz` | WSL `/root/nrs` (the VU1 recordings `*.vifrec` + `nk/`, `nq/`, dumps named by native-render-study.md and `tools/vu1_nat/nca.sh` / `nc8.sh` / `ent.sh`), `/root/fight.rec`, `menu.rec`, `q_*.rec`, `ic*_*.rec` (vu1-gpu.md), `hle_menu.dump`, `ref_menu.dump`, and the October harness result texts `/root/vu1h/*.txt` (`nca_*` etc., performance.md). Untar in `/root` before running those tools. |
+| `wsl/gow2/root-vrec-20261109.tar.gz` | WSL `/root/vrec` (8 VU1 recordings + replay logs of 2026-11-09, no doc names it; most likely GoW II). |
 
 Kept in the repo: `ext/PS2Recomp` (the repository), `ext/PS2Recomp-kl` (gow-usa-kl), `ext/PS2Recomp-kl-switch`, and
 `ext/PS2Recomp-kl-vu1gpu` + `ext/PS2Recomp-kl-vu1disp`: the Switch rebuild path after a lost distro syncs these two
@@ -130,3 +153,28 @@ the two boss packages, the archived folders; other agents were writing meanwhile
 +0.5 GB: `port/output`, `port/output-kl`, `update_dips37c`, `wsl/root-gow1-20261121.tar.gz` 205 MB with its file
 list `root-gow1-20261121.list.txt`), WSL used 174.4 -> 171.6 GB (not returned to C:, see the vhdx note). Docs:
 status.md split into docs/history/ (README.md "Rules"); docs/standby/ moved to docs/history/standby-2026-10-13/.
+
+## disk-d pass (2026-11-21): WSL leftovers, VHDX, D: archive layout
+WSL `/root` used 105 -> 81 GB. Archived first (gzip tars, listing checked against the source), then deleted:
+`/root/nrs`, the `/root/*.rec` recordings, `hle_menu.dump` / `ref_menu.dump`, the October `vu1h/*.txt` results
+(`wsl\gow1\root-gow1-recs-20261121.tar.gz`, 1.1 GB) and `/root/vrec` (`wsl\gow2\root-vrec-20261109.tar.gz`, 0.65 GB).
+Deleted, named by no doc and regenerable or bulky dumps: `x_*` / `y_*` / `aq_*` dumps and outputs (7.2 GB), `hb_*`,
+the generated VU1 block sets `vg_*` (0.65 GB; the generator in vu1-gpu.md / vu1-hle.md rebuilds them), `.debug` (perf
+build-id cache), the `/root/vu1h` entries older than 2026-11-01 (harness binaries / objects / disassembly of the
+dips/k-era, ~10 GB; rebuild with `tools/vu1_harness/build.sh` or `tools/vu1_nat/build.sh`; the 2026-11 entries stay),
+and loose run output at `/root` top level (`st_*`, `fs_*`, `ha_*.log`, `ic_t*.out`, `icp_*.out`, `pf*`, `d_*_vg*.dump`,
+`tlog.txt`, `g?.o`, `gdef.o`, `cov.txt`, build logs). Kept: every tree and ELF the two storage.md files list, small
+scripts / patches / source copies at `/root` top level, the symlinks `/root/gowr`, `/root/natvu1w` (tools/vu1_nat).
+Not ours, left alone: `/root/piper-train` (an Italian Piper TTS voice training, 8.7 GB, 2026-11-20) and its Python cache
+`/root/.cache/uv` (5.8 GB).
+
+`fstrim -av` ran inside WSL; the VHDX (`C:\Users\lovas\AppData\Local\wsl\{0e9e618b-9713-411e-97b8-f00308fbaa49}\ext4.vhdx`,
+189.9 GB, not sparse) still has to be compacted from an elevated prompt (diskpart needs admin; Optimize-VHD is not
+installed): `wsl --shutdown`, then `diskpart` with `select vdisk file="<that path>"`, `attach vdisk readonly`,
+`compact vdisk`, `detach vdisk`.
+
+D: archive: reorganized into the layout at the top of this file (`gamedata\gow1|gow2`, `gow1\`, `gow2\port\`,
+`cards\gow2\`, `wsl\gow1|gow2`, root `README.md`); 105,419 duplicate files (MD5 equal, same size) replaced by hard links
+of one copy (5.1 GB); two empty folders removed. D: free 80.5 -> 83.8 GB (after +1.75 GB of new WSL tars). Outside the
+archive, left alone (the user's): `D:\Games\` (210 GB), `D:\3uTools9\` (3.3 GB), `D:\wsl-backup\ubuntu-20261023.tar`
+(8.9 GB, the only WSL backup).
