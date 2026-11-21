@@ -124,3 +124,9 @@ Kept, not touched: the console packages `update_dips40s` (default), `update_dips
 `dist/` (game data / references / PC release).
 Note: the WSL disk `ext4.vhdx` is not sparse, so space freed inside WSL is not returned to C: until the disk is
 compacted (needs `wsl --shutdown`, i.e. no agent running; `Optimize-VHD` or `diskpart compact vdisk`).
+
+Done as planned (2026-11-21). Free space before -> after: C: 104.6 -> 105.8 GB (+1.2 GB: ext/PS2Recomp/out/switch,
+the two boss packages, the archived folders; other agents were writing meanwhile), D: 90.1 -> 89.6 GB (archive
++0.5 GB: `port/output`, `port/output-kl`, `update_dips37c`, `wsl/root-gow1-20261121.tar.gz` 205 MB with its file
+list `root-gow1-20261121.list.txt`), WSL used 174.4 -> 171.6 GB (not returned to C:, see the vhdx note). Docs:
+status.md split into docs/history/ (README.md "Rules"); docs/standby/ moved to docs/history/standby-2026-10-13/.
