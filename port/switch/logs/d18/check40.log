@@ -1,0 +1,85 @@
+=== lev 1 dips37c 16:15:40
+[sweep] ATHN01D PASS  
+[sweep] ATHN06C PASS  
+[sweep] ATRET01B PASS  
+[sweep] PAND02B PASS Kratos died after the warp (fall from the warp point) 
+=== lev 1 dips40 16:30:19
+[sweep] ATHN01D PASS  
+[sweep] ATHN06C PASS  
+[sweep] ATRET01B PASS  
+[sweep] PAND02B PASS Kratos died after the warp (fall from the warp point) 
+=== lev 2 dips37c 16:45:34
+[sweep] ATHN01D PASS  
+[sweep] ATHN06C PASS  
+[sweep] ATRET01B PASS  
+[sweep] PAND02B PASS Kratos died after the warp (fall from the warp point) 
+=== lev 2 dips40 17:00:19
+[sweep] ATHN01D PASS  
+[sweep] ATHN06C PASS  
+[sweep] ATRET01B PASS  
+[sweep] PAND02B PASS Kratos died after the warp (fall from the warp point) 
+=== lev 3 dips37c 17:15:33
+[sweep] ATHN01D PASS  
+[sweep] ATHN06C PASS  
+[sweep] ATRET01B PASS  
+[sweep] PAND02B PASS Kratos died after the warp (fall from the warp point) 
+=== lev 3 dips40 17:31:23
+[sweep] ATHN01D PASS  
+[sweep] ATHN06C PASS  
+[sweep] ATRET01B PASS  
+[sweep] PAND02B PASS Kratos died after the warp (fall from the warp point) 
+=== movie 17:47:13
+[sweep] movies_SEMO01 PASS  
+[sweep] exefs md5 c9248241 = default
+=== boots 17:52:03
+transfer: ftp
+29801160 bytes -> atmosphere/contents/0100D0D0600A0000/exefs/main
+992 bytes -> atmosphere/contents/0100D0D0600A0000/exefs/main.npdm
+239 bytes -> switch/gow/env.txt
+122747 bytes -> port/switch/sweep/boot_dips40/boot1/log.txt
+boot1: 0 error-like lines, 1408 lines
+239 bytes -> switch/gow/env.txt
+122838 bytes -> port/switch/sweep/boot_dips40/boot2/log.txt
+boot2: 0 error-like lines, 1408 lines
+239 bytes -> switch/gow/env.txt
+123743 bytes -> port/switch/sweep/boot_dips40/boot3/log.txt
+boot3: 0 error-like lines, 1414 lines
+239 bytes -> switch/gow/env.txt
+124939 bytes -> port/switch/sweep/boot_dips40/boot4/log.txt
+boot4: 0 error-like lines, 1425 lines
+transfer: ftp
+29746561 bytes -> atmosphere/contents/0100D0D0600A0000/exefs/main
+992 bytes -> atmosphere/contents/0100D0D0600A0000/exefs/main.npdm
+239 bytes -> switch/gow/env.txt
+console default: update_dips37c + env.txt (FAILGT=1)
+BOOT_DONE
+=== boss 1 boss18 hydra1 18:02:53
+[sweep] boss_hydra1 PASS  
+[sweep] exefs md5 c9248241 = default
+=== boss 1 boss18 clones 18:07:43
+[sweep] boss_clones PASS  
+[sweep] exefs md5 c9248241 = default
+=== boss 1 boss10 hydra1 18:13:01
+[sweep] boss_hydra1 PASS  
+[sweep] exefs md5 c9248241 = default
+=== boss 1 boss10 clones 18:17:48
+[sweep] boss_clones PASS  
+[sweep] exefs md5 c9248241 = default
+=== boss 2 boss18 hydra1 18:23:14
+[sweep] boss_hydra1 PASS  
+[sweep] exefs md5 c9248241 = default
+=== boss 2 boss18 clones 18:28:37
+[sweep] boss_clones PASS  
+[sweep] exefs md5 c9248241 = default
+=== boss 2 boss10 hydra1 18:34:02
+[sweep] boss_hydra1 PASS  
+[sweep] exefs md5 c9248241 = default
+=== boss 2 boss10 clones 18:39:25
+[sweep] boss_clones PASS  
+[sweep] exefs md5 c9248241 = default
+transfer: ftp
+29746561 bytes -> atmosphere/contents/0100D0D0600A0000/exefs/main
+992 bytes -> atmosphere/contents/0100D0D0600A0000/exefs/main.npdm
+239 bytes -> switch/gow/env.txt
+console default: update_dips37c + env.txt (FAILGT=1)
+=== done 18:45:13

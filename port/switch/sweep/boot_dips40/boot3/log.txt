@@ -1,0 +1,1414 @@
+[switch] env GOW_GS_HW_FAILGT=1
+[switch] language: system it, text it, voice it -> sdmc:/switch/gow/lang/it_it_nx.layout
+[switch] mode handheld; clocks (Hz, start -> now): cpu 1020000000 -> 1785000000 (rc=0), emc 1331200000 -> 1331200000 (rc=0), gpu 307200000 -> 307200000 (rc=0)
+Using default boot file
+[gs-worker] VIF1/GIF processing on a worker thread (PS2X_GS_WORKER=1)
+[switch] thread GSWorker:
+[switch] thread pinned to core 2, priority boost 0
+[switch] thread GSThread:
+[switch] thread pinned to core 0, priority boost 0
+[run] deko3d build: no raylib window
+[gs-dk] init: device
+[switch] thread pinned to core 0, priority boost 0
+[gs-dk] init: queue
+[gs-dk] init: queue created
+[gs-dk] init: command memory
+[gs-dk] init: descriptors
+[gs-dk] init: memory
+[gs-dk] init: dummy texture
+[gs-dk] init: swapchain
+[gs-dk] deko3d renderer: 79 shaders, swapchain 1280x720
+[gs-hw] render-target renderer ready, scale 1.00 (deko3d (Tegra X1))
+[gs-stage] GS frontend on its own thread, pipelined behind VU1 (PS2X_GS_PIPELINE=0 disables)
+[switch] thread GSStage:
+[switch] thread pinned to core 3, priority boost 1
+[SPU2] audio output 48 kHz through SDL2 (1024 frames per callback)
+[gow-override] sceSifInitRpc=1 iWakeupThread=1 sceCdReadDvdDualInfo=1 snd989=1 modbuf=1
+[switch] thread GameThread:
+[switch] thread pinned to core 1, priority boost 0
+[stack] pilas de interrupciones por debajo de 0x1fe8000 (suelo 0x1f00000)
+[ps2xIOP] [IOP] native code for sio2man.irx
+[gs-hw] render target fbp=208 fbw=8 -> 512x512
+[ps2xIOP] [IOP] loaded IRX id=1 entry=0x10634 base=0x10000 start=0
+[ps2xIOP] [IOP] native code for dbcman.irx
+[ps2xIOP] [IOP] loaded IRX id=2 entry=0x11000 base=0x11000 start=0
+[ps2xIOP] [IOP printf] yet sif hasn't been init
+[ps2xIOP] [IOP] native code for sio2d.irx
+[ps2xIOP] [IOP] loaded IRX id=3 entry=0x17014 base=0x16200 start=0
+[gs-hw] render target fbp=0 fbw=8 -> 512x512
+[ps2xIOP] [IOP] native code for mc2_d.irx
+[memory card] slot 1: sdmc:/switch/gow/play.mcd
+[ps2xIOP] [IOP] loaded IRX id=4 entry=0x19000 base=0x19000 start=2
+[ps2xIOP] [IOP] native code for ds2u_d.irx
+[ps2xIOP] [IOP] loaded IRX id=5 entry=0x1dd00 base=0x1dd00 start=0
+[ps2xIOP] [IOP] native code for libsd.irx
+[ps2xIOP] [IOP] loaded IRX id=6 entry=0x204b0 base=0x20400 start=0
+[ps2xIOP] [IOP] native code for 989nomid.irx
+[ps2xIOP] [IOP printf] 
+[ps2xIOP] [IOP printf] ==========================================================
+[ps2xIOP] [IOP printf]  989snd (c)2000-2003 Sony Computer Entertainment America
+[ps2xIOP] [IOP printf]  by Buzz Burrowes                               v3.1.7
+[ps2xIOP] [IOP printf]                         (built Dec 21 2004 at 14:30:44)
+[ps2xIOP] [IOP printf]                                          (pre-release 12)
+[ps2xIOP] [IOP printf] 
+[ps2xIOP] [IOP printf]  NO MIDI VERSION! No MIDI, AME, or basic VAG sounds
+[ps2xIOP] [IOP printf]                   (banks and streams only)
+[ps2xIOP] [IOP printf] 
+[ps2xIOP] [IOP printf]  (build with sce library rev 3.0.1)
+[ps2xIOP] [IOP printf] ==========================================================
+[ps2xIOP] [IOP printf]     Thread Priorities:
+[ps2xIOP] [IOP printf]                          Sound Tick = 9
+[ps2xIOP] [IOP printf]                            Main RPC = 64
+[ps2xIOP] [IOP printf]                         Loading RPC = 65
+[ps2xIOP] [IOP printf]                           Streaming = 60, 61, 62, 63
+[ps2xIOP] [IOP printf] ==========================================================
+[ps2xIOP] [IOP printf] 
+[ps2xIOP] [IOP] loaded IRX id=7 entry=0x278d4 base=0x25e00 start=0
+[ps2xIOP] [IOP] native code for smpd_iop.irx
+[ps2xIOP] [IOP] loaded IRX id=8 entry=0x50088 base=0x4c900 start=0
+[gow-snd] #1 cmd=0x0 tamano=0x8 datos=0x1ffff10 ra=0x26b8fc
+[gow-snd]     +000: c0 a1 30 00 00 00 00 00                          ..0.....
+[gow-snd]   -> v0=0x0
+[gow-snd] #2 cmd=0x68 (plugin) tamano=0x28 a=0x534d5044 b=0x1 len=0x1c ptr=0x3053d0 ra=0x26ca40
+[gow-snd]     +000: 00 00 00 00 c0 33 45 00 20 00 00 00 40 34 45 00  .....3E. ...@4E.
+[gow-snd]     +010: 80 02 00 00 01 00 00 00 20 bf 1f 00              ........ ...
+[disc] overlay sdmc:/switch/gow/lang/it_it_nx.layout
+[ps2xIOP] [cdvd] disc: extracted files in romfs:/disc-usa
+[disc] overlay read: sdmc:/switch/gow/lang/it_it_nx.toc
+[ps2xIOP] [IOP printf] ============================
+[ps2xIOP] [IOP printf] gCollectorLatch    = 18
+[ps2xIOP] [IOP printf] gDECISemaphore     = d
+[ps2xIOP] [IOP printf] gStreamerSemaphore = e
+[ps2xIOP] [IOP printf] gDiscReadSemaphore = 16
+[ps2xIOP] [IOP printf] gReadLatch         = 14
+[ps2xIOP] [IOP printf] gWriteLatch        = 15
+[ps2xIOP] [IOP printf] gSynchReadLatch    = 17
+[ps2xIOP] [IOP printf] ============================
+[ps2xIOP] [IOP printf] gReadThread        = 12
+[ps2xIOP] [IOP printf] gWriteThread       = 13
+[ps2xIOP] [IOP printf] gCollectorThread   = 14
+[ps2xIOP] [IOP printf] ============================
+[gow-snd]   -> v0=0x0
+[gow-pad2] socket=0 port=0 slot=0
+[gow-pad2] socket=1 port=1 slot=0
+[gow-snd] #3 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 00 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #4 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 01 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #5 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 02 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #6 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 03 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #7 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 04 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #8 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 05 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #9 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 06 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #10 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 07 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #11 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 08 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #12 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 09 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #13 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 0a 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #14 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 0b 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #15 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 0c 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #16 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 0d 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #17 cmd=0xa tamano=0x4 datos=0x1fff4e0 ra=0x26bd44
+[gow-snd]     +000: 0e 00 00 00                                      ....
+[gow-snd]   -> v0=0x400
+[gow-snd] #18 cmd=0x68 (plugin) tamano=0x28 a=0x534d5044 b=0xf len=0x1c ptr=0x1fffe30 ra=0x26ca40
+[gow-snd]     +000: 52 5f 50 65 72 6d 00 ed ed ed ed ed ed ed ed ed  R_Perm..........
+[gow-snd]     +010: 10 02 00 10 00 00 00 00 01 00 00 00              ............
+[disc] overlay read: sdmc:/switch/gow/lang/text_it_nx.bin
+[gow-snd]   -> v0=0x0
+[gow-snd] #19 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 78 03 00 00 08 00 00 00 57 41 44 5f 52 5f 50 65  x.......WAD_R_Pe
+[gow-snd]     +010: 72 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00  rm..............
+[gow-snd]     +020: ff ff ff ff ff ff ff ff 00 00 00 00 00 00 00 00  ................
+[gow-snd] #20 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: 31 e0 20 f0 04 00 32 df 30 e0 40 c2 2c 04 fd 23  1. ...2.0.@.,..#
+[gow-snd]     +010: ff 11 ff 11 04 00 ef 21 e0 41 b0 3d f5 0d 03 fe  .......!.A.=....
+[gow-snd]     +020: 02 0e 12 0f 04 00 13 fd 33 ce 40 e3 1e f2 1e 12  ........3.@.....
+[gow-snd] #21 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: ef ed 90 af 01 02 ff ef ef fe ee ed ee ef de 1e  ................
+[gow-snd]     +010: ed fc fe 0e 12 02 4b ff c1 b5 04 b3 d4 f3 f1 d3  ......K.........
+[gow-snd]     +020: 12 d1 2d 0e 12 02 00 02 30 0e df 02 ed f1 0f 11  ..-.....0.......
+[gow-snd] #22 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: 34 1f bc dc 28 00 e3 2f 0f 02 14 f1 cc 00 fb 31  4...(../.......1
+[gow-snd]     +010: 31 20 0d 30 28 00 0d 02 ff 35 2d 3e 1f 30 d2 e4  1 .0(....5->.0..
+[gow-snd]     +020: ff 00 5f 20 28 00 1e 31 41 f3 f3 1d f1 11 e2 37  .._ (..1A......7
+[gow-snd] #23 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 01 10 00 11 15 00 0f e4 11 02 21 21 02 13 f1 d4  ..........!!....
+[gow-snd]     +010: 05 02 42 4e 25 00 4c 5c 3d 1e c4 10 11 2f 0f e3  ..BN%.L\=..../..
+[gow-snd]     +020: f1 f3 2f 1f 15 00 22 30 12 30 02 21 21 12 12 02  ../..."0.0.!!...
+[gow-snd] #24 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: 10 e1 2d f2 21 00 00 2e e2 f0 10 2e 0f f2 0e 00  ..-.!...........
+[gow-snd]     +010: 10 e3 3d d1 10 00 00 0e 02 fd 02 1c 01 3e ef 01  ..=..........>..
+[gow-snd]     +020: 00 01 10 00 12 00 f2 f1 5d e3 14 fc f4 ef 2d 02  ........].....-.
+[gow-snd] #25 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 20 12 01 d1 01 02 c4 97 87 37 de d2 71 af 27 a4   ........7..q.'.
+[gow-snd]     +010: 71 58 77 68 01 02 85 f7 58 4d 0a 79 0b 87 87 87  qXwh....XM.y....
+[gow-snd]     +020: d6 0f 7e 58 00 02 f2 f2 3b 10 20 3e 40 1d f0 f3  ..~X....;. >@...
+[gow-snd] #26 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: 2e 0f 22 d4 30 00 fd 24 ed b3 13 10 fc 12 02 2f  ..".0..$......./
+[gow-snd]     +010: 3e f1 df 51 20 00 ee fe 02 d5 ff 4a 13 d0 3e 30  >..Q ......J..>0
+[gow-snd]     +020: de 20 02 fc 10 00 2e 44 d2 0f 32 d0 db 0f 22 eb  . .....D..2...".
+[gow-snd] #27 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 0d f0 f0 d1 01 00 1d 15 ec 25 ff 12 fe df 0f 11  .........%......
+[gow-snd]     +010: 4c 40 01 d2 01 00 f2 d0 1c 13 cf 22 13 0e 2f f2  L@........."../.
+[gow-snd]     +020: de 21 01 0e 31 00 ff f0 01 00 1f 00 e1 00 3e f0  .!..1.........>.
+[gow-snd] #28 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: fe 4f 01 00 de 00 ee 2e 17 00 ef 31 0f 31 af 2e  .O.........1.1..
+[gow-snd]     +010: c2 3f 0e 04 03 59 60 d9 07 00 f1 0d de 04 0b 24  .?...Y`........$
+[gow-snd]     +020: 03 ef 03 0a 1f d0 26 35 06 00 fc 0f 00 ef 5f f2  ......&5......_.
+[gow-snd] #29 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 80 01 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x18000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: bc ff 2b 01 ec ff 00 00 aa ff 34 02 f3 ff 00 00  ..+.......4.....
+[gow-snd]     +010: c4 ff 2b 01 f9 ff 00 00 b5 ff 34 02 00 00 00 00  ..+.......4.....
+[gow-snd]     +020: cc ff 2b 01 02 00 00 00 57 c1 51 6e 66 66 66 80  ..+.....W.Qnfff.
+[gow-snd] #30 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x548640:
+[gow-snd]     +000: 6c 65 4d 61 74 00 00 00 00 00 00 00 00 00 00 00  leMat...........
+[gow-snd]     +010: 08 00 00 00 00 00 00 00 cd cc cc 3e cd cc cc 3e  ...........>...>
+[gow-snd]     +020: cd cc cc 3e 00 00 00 00 00 00 00 00 00 00 00 00  ...>............
+[gow-snd] #31 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 80 01 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x18000
+[gow-snd]   datos leidos en 0x54c640:
+[gow-snd]     +000: 13 d9 0b 0b 74 33 9e 0a 0a 0a b8 b8 64 64 64 64  ....t3......dddd
+[gow-snd]     +010: 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64  dddddddddddddddd
+[gow-snd]     +020: 64 64 64 64 64 64 64 b8 b8 0a cb 9e 33 33 74 0b  ddddddd.....33t.
+[gow-snd] #32 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 56 00  DPMS........@FV.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x564640:
+[gow-snd]     +000: 12 05 00 00 00 00 00 80 f4 80 01 6c 00 00 00 00  ...........l....
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 03 59 62 41 00 00 00 00  .........YbA....
+[gow-snd]     +020: 01 00 01 00 0c 00 00 00 00 00 00 00 00 00 00 d1  ................
+[gow-snd] #33 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x568640:
+[gow-snd]     +000: 75 64 65 64 53 75 72 66 61 63 65 37 32 00 00 00  udedSurface72...
+[gow-snd]     +010: 00 00 00 00 65 78 74 72 75 64 65 64 53 75 72 66  ....extrudedSurf
+[gow-snd]     +020: 61 63 65 37 37 00 00 00 00 00 00 00 65 78 74 72  ace77.......extr
+[gow-snd] #34 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x56c640:
+[gow-snd]     +000: 30 00 00 00 f7 ff 0a 00 34 00 00 00 f6 ff f9 ff  0.......4.......
+[gow-snd]     +010: 2f 00 00 00 f8 ff fa ff 30 00 00 00 ae c2 14 6e  /.......0......n
+[gow-snd]     +020: 3b 56 b7 4c 3b 56 b7 4c 3b 56 b7 4c 3b 56 b7 4c  ;V.L;V.L;V.L;V.L
+[gow-snd] #35 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: ff ff ff ff 00 00 00 00 00 00 00 00 89 88 88 3f  ...............?
+[gow-snd]     +010: ff ff ff ff 67 72 69 65 76 65 4c 00 00 00 00 00  ....grieveL.....
+[gow-snd]     +020: 00 00 00 60 00 00 00 00 00 00 00 14 e8 00 00 00  ...`............
+[gow-snd] #36 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 53 00  DPMS........@FS.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x534640:
+[gow-snd]     +000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #37 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x538640:
+[gow-snd]     +000: 2a 04 00 00 25 06 00 10 25 06 00 00 5e 07 00 10  *...%...%...^...
+[gow-snd]     +010: 5e 07 00 00 14 09 00 10 14 09 00 00 9a 09 00 10  ^...............
+[gow-snd]     +020: 9a 09 00 00 50 0b 00 10 50 0b 00 00 07 0d 00 10  ....P...P.......
+[gow-snd] #38 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x53c640:
+[gow-snd]     +000: 00 00 00 3f 00 00 00 3f 00 00 00 3f 00 00 80 3f  ...?...?...?...?
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #39 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x540640:
+[gow-snd]     +000: 01 00 04 00 00 00 00 00 2c 00 00 00 5a 3a 2f 49  ........,...Z:/I
+[gow-snd]     +010: 6e 74 65 72 6e 61 6c 33 2f 47 61 6d 01 00 00 00  nternal3/Gam....
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 60 00 00 00 00 00 00 00  ........`.......
+[gow-snd] #40 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 54 00  DPMS........@FT.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x544640:
+[gow-snd]     +000: 05 00 ff ff 06 00 ff ff 00 00 80 3f 00 00 80 3f  ...........?...?
+[gow-snd]     +010: 00 00 80 3f 00 00 00 00 1e e5 06 43 b8 5e f8 42  ...?.......C.^.B
+[gow-snd]     +020: 00 00 cc 42 5d 8f 82 3e 00 00 00 00 00 00 00 00  ...B]..>........
+[gow-snd] #41 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x548640:
+[gow-snd]     +000: 14 00 00 00 72 00 74 00 03 00 00 00 00 00 00 00  ....r.t.........
+[gow-snd]     +010: 00 00 00 00 01 00 00 00 6d 61 69 6e 00 00 65 00  ........main..e.
+[gow-snd]     +020: 63 00 74 00 73 00 5c 00 6d 00 69 00 73 00 63 00  c.t.s.\.m.i.s.c.
+[gow-snd] #42 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x54c640:
+[gow-snd]     +000: 03 00 00 00 00 00 00 00 65 72 65 64 a0 01 00 00  ........ered....
+[gow-snd]     +010: 02 00 01 00 01 00 00 00 40 00 00 00 0a 00 00 01  ........@.......
+[gow-snd]     +020: 0a 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #43 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: 20 53 1a 41 00 00 00 00 00 00 00 00 00 00 80 3f   S.A...........?
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #44 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 55 00  DPMS........@FU.
+[gow-snd]     +010: 00 80 00 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x8000
+[gow-snd]   datos leidos en 0x554640:
+[gow-snd]     +000: 36 34 4c 24 30 84 0d 7b 50 72 17 6d 4b 47 78 2f  64L$0..{Pr.mKGx/
+[gow-snd]     +010: 1f 46 78 00 00 00 00 00 00 00 00 00 00 00 00 00  .Fx.............
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #45 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x55c640:
+[gow-snd]     +000: 0c 2e 14 f5 4b 97 2d 1c 0c eb 0a 3e 02 cc 06 37  ....K.-....>...7
+[gow-snd]     +010: 3b 49 bd f5 47 4a 01 01 01 01 01 01 01 01 01 01  ;I..GJ..........
+[gow-snd]     +020: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01  ................
+[gow-snd] #46 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x560640:
+[gow-snd]     +000: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01  ................
+[gow-snd]     +010: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01  ................
+[gow-snd]     +020: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01  ................
+[gow-snd] #47 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 56 00  DPMS........@FV.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x564640:
+[gow-snd]     +000: 1e 00 00 00 00 00 00 00 41 4e 4d 5f 77 6f 6f 64  ........ANM_wood
+[gow-snd]     +010: 73 6c 69 63 65 00 00 00 00 00 00 00 00 00 00 00  slice...........
+[gow-snd]     +020: 1e 00 00 00 00 00 00 00 46 58 43 5f 57 73 6c 69  ........FXC_Wsli
+[gow-snd] #48 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x568640:
+[gow-snd]     +000: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01  ................
+[gow-snd]     +010: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01  ................
+[gow-snd]     +020: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01  ................
+[gow-snd] #49 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x56c640:
+[gow-snd]     +000: 06 06 06 06 06 06 06 06 06 68 d1 75 63 42 2d 4c  .........h.ucB-L
+[gow-snd]     +010: d6 35 28 c7 a4 bb 79 b1 b6 4c f2 f2 22 d6 79 3e  .5(...y..L..".y>
+[gow-snd]     +020: 6b ff 56 2b 4b 71 1f c1 9d 98 ce 9c 68 06 06 06  k.V+Kq......h...
+[gow-snd] #50 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 1f 1f 1f 0f 0d 0d 0d 07 5b 5b 5b 2e 8c 8c 8c 46  ........[[[....F
+[gow-snd]     +010: 14 14 14 0a 93 93 93 4a b7 b7 b7 5c 73 73 73 39  .......J...\sss9
+[gow-snd]     +020: 72 72 72 39 07 07 07 04 46 46 46 23 9b 9b 9b 4d  rrr9....FFF#...M
+[gow-snd] #51 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 53 00  DPMS........@FS.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x534640:
+[gow-snd]     +000: 75 96 fb fb fb fb fb fb fb fb 96 75 f7 94 9c f7  u..........u....
+[gow-snd]     +010: 9c 75 61 8a 45 d7 30 ba 8d bb 97 72 8e d7 b2 6f  .ua.E.0....r...o
+[gow-snd]     +020: 69 50 82 c7 52 03 b5 82 37 d7 a6 8c 72 6f 08 54  iP..R...7...ro.T
+[gow-snd] #52 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x538640:
+[gow-snd]     +000: 0e ed 30 4d f0 4d f0 0d 14 e5 27 42 13 42 78 26  ..0M.M....'B.Bx&
+[gow-snd]     +010: 26 78 c7 d4 b8 f7 01 dc ed c4 ed 1a 20 c1 76 18  &x.......... .v.
+[gow-snd]     +020: dc 12 21 ed 4d b8 13 ed 59 10 9d 25 a5 fa fa b4  ..!.M...Y..%....
+[gow-snd] #53 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x53c640:
+[gow-snd]     +000: 06 06 06 06 06 06 06 06 06 06 06 06 06 06 06 06  ................
+[gow-snd]     +010: 06 06 06 06 06 06 ef 73 6b f2 06 06 06 06 06 06  .......sk.......
+[gow-snd]     +020: 06 06 06 06 06 06 fc 9e 06 06 06 06 06 06 06 06  ................
+[gow-snd] #54 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x540640:
+[gow-snd]     +000: 08 00 00 00 00 00 00 00 cd cc 4c 3f cd cc 4c 3f  ..........L?..L?
+[gow-snd]     +010: cd cc 4c 3f 00 00 00 00 00 00 00 00 00 00 00 00  ..L?............
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 80 3f 00 00 00 00  ...........?....
+[gow-snd] #55 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 54 00  DPMS........@FT.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x544640:
+[gow-snd]     +000: 1e 00 00 00 00 00 00 00 46 58 43 5f 4d 41 49 67  ........FXC_MAIg
+[gow-snd]     +010: 72 61 76 00 00 00 00 00 00 00 00 00 00 00 00 00  rav.............
+[gow-snd]     +020: 1e 00 00 00 00 00 00 00 46 58 43 5f 4d 53 57 72  ........FXC_MSWr
+[gow-snd] #56 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x548640:
+[gow-snd]     +000: 79 57 8f 04 1e f6 70 9b aa 44 76 f9 40 1c c3 29  yW....p..Dv.@..)
+[gow-snd]     +010: 0e 3c 5a 5a 1b 00 1b 3c 5c 69 16 2e 1a 92 37 92  .<ZZ...<\i....7.
+[gow-snd]     +020: 1c cc 72 82 f9 bf 99 29 40 86 e7 28 e7 86 f3 01  ..r....)@..(....
+[gow-snd] #57 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x54c640:
+[gow-snd]     +000: d3 7f 5b d3 89 f0 1b 6c 4d 55 a0 e2 21 7d 4f 5e  ..[....lMU..!}O^
+[gow-snd]     +010: 5a 78 62 d4 a8 0d 0d ff 21 85 5e ea bd dd 19 b1  Zxb.....!.^.....
+[gow-snd]     +020: 5d ee 55 74 5c e9 f0 e7 2a f5 5c 2a de ad 81 41  ].Ut\...*.\*...A
+[gow-snd] #58 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: 02 cd 35 40 d0 51 d8 bf 65 c1 e7 41 89 a3 9b 40  ..5@.Q..e..A...@
+[gow-snd]     +010: 18 6c c4 c0 8c 2c 03 42 4a 14 4a 3f 52 8a c1 c0  .l...,.BJ.J?R...
+[gow-snd]     +020: 49 07 10 42 e9 20 64 c0 95 92 cd 3f 0e ed 1b 42  I..B. d....?...B
+[gow-snd] #59 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 55 00  DPMS........@FU.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x554640:
+[gow-snd]     +000: 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80  ................
+[gow-snd]     +010: 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80  ................
+[gow-snd]     +020: 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80  ................
+[gow-snd] #60 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x558640:
+[gow-snd]     +000: fa ff 00 00 0b 00 f8 ff f1 ff 00 80 0e 00 e8 ff  ................
+[gow-snd]     +010: eb ff 00 00 09 00 e5 ff ee ff 00 00 0e 00 e8 ff  ................
+[gow-snd]     +020: eb ff 00 80 16 00 e8 ff ee ff 00 80 0f 00 06 00  ................
+[gow-snd] #61 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x55c640:
+[gow-snd]     +000: b0 07 3a 12 54 07 06 12 b3 07 ea 11 54 07 06 12  ..:.T.......T...
+[gow-snd]     +010: 70 07 f9 11 54 07 06 12 50 07 f8 11 54 07 06 12  p...T...P...T...
+[gow-snd]     +020: 38 07 f8 11 54 07 06 12 2c 07 f1 11 54 07 06 12  8...T...,...T...
+[gow-snd] #62 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x560640:
+[gow-snd]     +000: 14 00 00 00 fe ff ea ff fd ff 00 00 00 00 db ff  ................
+[gow-snd]     +010: 0c 00 00 00 fe ff ea ff fd ff 00 80 0a 00 db ff  ................
+[gow-snd]     +020: 09 00 00 00 fe ff ea ff fd ff 00 80 fd ff f2 ff  ................
+[gow-snd] #63 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 56 00  DPMS........@FV.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x564640:
+[gow-snd]     +000: 22 80 00 00 04 00 2e 40 f2 51 00 00 08 20 00 00  "......@.Q... ..
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 14  ................
+[gow-snd]     +020: 04 01 00 01 ac 82 3c 65 32 fb ff 08 3f fb f3 09  ......<e2...?...
+[gow-snd] #64 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x568640:
+[gow-snd]     +000: 10 00 00 00 04 40 2e 40 f2 51 00 00 04 10 00 00  .....@.@.Q......
+[gow-snd]     +010: 2c 80 00 00 04 00 2e 40 f2 51 00 00 0c 30 00 00  ,......@.Q...0..
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 14  ................
+[gow-snd] #65 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x56c640:
+[gow-snd]     +000: 53 68 61 72 64 33 33 00 00 00 00 00 00 00 00 00  Shard33.........
+[gow-snd]     +010: 00 00 00 00 48 65 72 6f 53 68 61 72 64 35 32 00  ....HeroShard52.
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 48 65 72 6f  ............Hero
+[gow-snd] #66 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 72 74 00 00 00 00 00 00 00 00 00 00 00 00 00 00  rt..............
+[gow-snd]     +010: 1e 00 08 00 f8 01 00 00 50 54 43 5f 41 49 46 70  ........PTC_AIFp
+[gow-snd]     +020: 61 72 74 33 00 00 00 00 00 00 00 00 00 00 00 00  art3............
+[gow-snd] #67 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 53 00  DPMS........@FS.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x534640:
+[gow-snd]     +000: 07 00 00 00 47 46 58 5f 73 70 6c 61 73 68 00 00  ....GFX_splash..
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 00 00 00 00 50 41 4c 5f  ............PAL_
+[gow-snd]     +020: 73 70 6c 61 73 68 00 00 00 00 00 00 00 00 00 00  splash..........
+[gow-snd] #68 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x538640:
+[gow-snd]     +000: 65 00 65 2e 5f 4d 61 73 73 20 2d 20 00 73 70 72  e.e._Mass - .spr
+[gow-snd]     +010: 65 61 64 3b 5c 72 5c 6e 24 75 70 70 65 72 20 3d  ead;\r\n$upper =
+[gow-snd]     +020: 20 42 46 54 00 00 80 3f 00 00 00 00 00 00 00 00   BFT...?........
+[gow-snd] #69 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x53c640:
+[gow-snd]     +000: fe 4f 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .O..............
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 00 00 00 00 23 23 00 00  ............##..
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #70 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x540640:
+[gow-snd]     +000: 89 88 08 3d 04 00 00 00 42 69 01 00 00 00 5e bf  ...=....Bi....^.
+[gow-snd]     +010: 40 01 00 00 89 88 08 3d 04 00 00 00 00 00 00 00  @......=........
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #71 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 54 00  DPMS........@FT.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x544640:
+[gow-snd]     +000: 00 00 00 00 00 00 00 00 00 0d 85 f2 d3 13 25 6a  ..............%j
+[gow-snd]     +010: 91 1e 9b 7a 72 5b 46 31 bb 63 94 e3 61 8f b2 fc  ...zr[F1.c..a...
+[gow-snd]     +020: 97 2f ba 52 52 52 2f 6b 2f 2f 52 95 b1 6f ef c4  ./.RRR/k//R..o..
+[gow-snd] #72 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x548640:
+[gow-snd]     +000: 1e 00 03 00 18 04 00 00 50 41 4c 5f 46 69 72 65  ........PAL_Fire
+[gow-snd]     +010: 36 34 42 53 63 72 6f 6c 6c 55 56 00 00 00 00 00  64BScrollUV.....
+[gow-snd]     +020: 0c 00 00 00 10 00 00 00 10 00 00 00 00 00 00 00  ................
+[gow-snd] #73 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x54c640:
+[gow-snd]     +000: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01  ................
+[gow-snd]     +010: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01  ................
+[gow-snd]     +020: 01 01 01 01 01 01 01 01 01 01 01 06 08 01 01 01  ................
+[gow-snd] #74 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 80 01 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x18000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: 06 06 06 06 06 06 06 06 06 06 06 06 06 e4 06 06  ................
+[gow-snd]     +010: 06 06 06 06 06 06 06 06 06 06 06 06 06 06 06 06  ................
+[gow-snd]     +020: 06 06 06 06 06 06 06 06 06 06 06 06 06 06 06 06  ................
+[gow-snd] #75 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x568640:
+[gow-snd]     +000: 00 00 00 00 22 01 26 0d 00 23 47 01 3d 00 00 00  ....".&..#G.=...
+[gow-snd]     +010: 00 40 01 01 01 2e 1f 00 00 00 00 22 01 26 0d 00  .@.........".&..
+[gow-snd]     +020: 23 47 01 3d 00 00 00 00 40 01 01 01 01 01 01 01  #G.=....@.......
+[gow-snd] #76 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x56c640:
+[gow-snd]     +000: 00 00 00 01 01 16 24 00 00 00 0c 11 01 01 01 01  ......$.........
+[gow-snd]     +010: 00 00 00 01 01 01 01 01 01 01 01 01 0f 00 00 00  ................
+[gow-snd]     +020: 32 01 01 01 01 01 01 06 00 0d 21 01 01 01 01 01  2.........!.....
+[gow-snd] #77 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 00 00 00 23 20 01 01 01 01 01 01 01 10 00 00 00  ...# ...........
+[gow-snd]     +010: 00 00 00 00 00 00 37 06 1c 7c 01 01 01 01 10 00  ......7..|......
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 01 01 01 01 01 01 01  ................
+[gow-snd] #78 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 53 00  DPMS........@FS.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x534640:
+[gow-snd]     +000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #79 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x538640:
+[gow-snd]     +000: 4b 4b 4b 80 4a 4a 4a 80 53 53 53 80 41 41 41 80  KKK.JJJ.SSS.AAA.
+[gow-snd]     +010: 40 40 40 80 44 44 44 80 50 50 50 80 34 34 34 80  @@@.DDD.PPP.444.
+[gow-snd]     +020: 34 34 34 80 34 34 34 80 34 34 34 80 33 33 33 80  444.444.444.333.
+[gow-snd] #80 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x53c640:
+[gow-snd]     +000: ba f6 b0 e5 be 2c ea 83 88 68 91 73 ea e2 e8 e8  .....,...h.s....
+[gow-snd]     +010: 24 ea f1 30 30 88 2c 25 50 33 ce 25 2c 33 6e b8  $..00.,%P3.%,3n.
+[gow-snd]     +020: f0 75 45 02 02 02 02 02 02 02 02 02 02 02 02 02  .uE.............
+[gow-snd] #81 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x540640:
+[gow-snd]     +000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #82 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 54 00  DPMS........@FT.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x544640:
+[gow-snd]     +000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #83 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x548640:
+[gow-snd]     +000: 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04  ................
+[gow-snd]     +010: 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04  ................
+[gow-snd]     +020: 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04  ................
+[gow-snd] #84 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x54c640:
+[gow-snd]     +000: a3 ed a3 10 01 01 01 53 53 53 53 56 56 58 58 5a  .......SSSSVVXXZ
+[gow-snd]     +010: 5a 5a 2e 2e 2e 2e 2e 2e 2e 2e 2e 2e 75 75 bf 6b  ZZ..........uu.k
+[gow-snd]     +020: ec 06 37 f9 0d a7 a7 a7 a7 a7 a7 a7 a7 a7 0d 0d  ..7.............
+[gow-snd] #85 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: 9b 8d 5f 80 2c 2d 2e 57 9c 81 40 80 b3 89 3d 80  .._.,-.W..@...=.
+[gow-snd]     +010: c1 ad 6e 80 28 24 16 62 9c 89 54 80 01 01 00 49  ..n.($.b..T....I
+[gow-snd]     +020: a0 90 60 80 cc b7 78 80 2f 2b 1c 5f 55 55 56 6f  ..`...x./+._UUVo
+[gow-snd] #86 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 55 00  DPMS........@FU.
+[gow-snd]     +010: 00 c0 00 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0xc000
+[gow-snd]   datos leidos en 0x554640:
+[gow-snd]     +000: b4 ec 0b 32 7f 7f 0b 9c 7f 9c 32 7f 67 4e 67 7f  ...2......2.gNg.
+[gow-snd]     +010: 3c 43 c8 70 54 c8 c8 32 67 e9 9c 9c 32 32 32 3c  <C.pT..2g...222<
+[gow-snd]     +020: c8 cb 07 c8 32 ec c8 9b 07 cb 96 a3 07 07 07 2e  ....2...........
+[gow-snd] #87 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 00 01 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x10000
+[gow-snd]   datos leidos en 0x560640:
+[gow-snd]     +000: 4b b3 87 a2 a9 f3 6a 2b a4 d9 6a 2f c5 c5 40 b5  K.....j+..j/..@.
+[gow-snd]     +010: e0 8c 8c 71 3b 83 bc f8 2e 02 f0 06 06 06 06 06  ...q;...........
+[gow-snd]     +020: 06 06 06 06 06 06 06 06 06 06 06 06 06 06 d5 e3  ................
+[gow-snd] #88 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 01 01 01 01 03 03 01 01 01 01 01 03 03 03 01 01  ................
+[gow-snd]     +010: 01 01 01 01 01 01 01 01 01 01 01 03 03 01 01 01  ................
+[gow-snd]     +020: 01 01 01 01 01 03 03 03 03 03 03 03 01 01 01 01  ................
+[gow-snd] #89 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 53 00  DPMS........@FS.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x534640:
+[gow-snd]     +000: 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04  ................
+[gow-snd]     +010: 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04  ................
+[gow-snd]     +020: 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04 04  ................
+[gow-snd] #90 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x538640:
+[gow-snd]     +000: 0a 0a 0a 0a 0a 0a 0a 03 03 03 03 03 03 03 03 03  ................
+[gow-snd]     +010: 03 03 03 03 03 03 03 03 03 03 03 03 03 0a 0a 0a  ................
+[gow-snd]     +020: 0a 0a 0a 0a 0a 0a 03 03 03 03 03 03 03 03 03 03  ................
+[gow-snd] #91 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x53c640:
+[gow-snd]     +000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 00 00 e0 00 00 00 f0 00  ................
+[gow-snd]     +020: 00 00 f0 60 00 00 f3 f0 00 00 00 f0 00 00 00 fd  ...`............
+[gow-snd] #92 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x540640:
+[gow-snd]     +000: 6e 3a 00 00 7e 04 00 00 00 00 00 00 00 00 00 00  n:..~...........
+[gow-snd]     +010: 00 00 00 00 00 00 00 00 5f 01 00 00 00 00 00 00  ........_.......
+[gow-snd]     +020: 00 00 00 00 98 09 2e 0d 6d 61 69 6e 00 00 00 00  ........main....
+[gow-snd] #93 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 54 00  DPMS........@FT.
+[gow-snd]     +010: 00 80 00 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x8000
+[gow-snd]   datos leidos en 0x544640:
+[gow-snd]     +000: 00 00 00 80 f4 80 01 6c 00 c0 97 41 00 80 7f c1  .......l...A....
+[gow-snd]     +010: 00 00 00 00 fa df bb 41 00 00 00 00 00 00 00 00  .......A........
+[gow-snd]     +020: 01 00 01 00 0c 00 00 00 40 00 00 00 00 00 00 d1  ........@.......
+[gow-snd] #94 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 54 00  DPMS........@.T.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x54c640:
+[gow-snd]     +000: 93 00 50 01 00 00 00 00 ac ff 40 02 00 00 00 00  ..P.......@.....
+[gow-snd]     +010: 63 00 1f 01 00 00 00 00 62 ff ec 01 00 00 00 00  c.......b.......
+[gow-snd]     +020: 63 00 1f 01 00 00 00 80 33 ff 90 01 00 00 00 00  c.......3.......
+[gow-snd] #95 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: 07 00 00 30 50 00 00 00 00 00 00 00 00 00 00 00  ...0P...........
+[gow-snd]     +010: 00 00 00 60 00 00 00 00 00 00 00 14 00 00 00 00  ...`............
+[gow-snd]     +020: df 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[gow-snd] #96 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 55 00  DPMS........@FU.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x554640:
+[gow-snd]     +000: 50 08 3d 00 00 00 00 00 46 08 3d 00 00 00 00 00  P.=.....F.=.....
+[gow-snd]     +010: 50 08 3d 00 00 00 00 80 46 08 3d 00 00 00 00 00  P.=.....F.=.....
+[gow-snd]     +020: 53 08 11 00 00 00 00 00 49 08 10 00 00 00 00 00  S.......I.......
+[gow-snd] #97 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x558640:
+[gow-snd]     +000: 6d 06 8a fc 00 00 00 00 70 06 90 fc 00 00 00 80  m.......p.......
+[gow-snd]     +010: 6e 06 8a fc 00 00 00 00 c6 06 84 fc 00 00 00 00  n...............
+[gow-snd]     +020: c6 06 7e fc 00 00 00 00 c6 06 84 fc 00 00 00 80  ..~.............
+[gow-snd] #98 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x55c640:
+[gow-snd]     +000: 00 00 00 00 51 c5 41 42 00 00 00 00 00 00 00 00  ....Q.AB........
+[gow-snd]     +010: 01 00 01 00 0c 00 00 00 ef 00 00 00 00 00 00 d1  ................
+[gow-snd]     +020: 01 00 00 00 00 00 00 00 14 00 00 00 00 00 00 00  ................
+[gow-snd] #99 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 c0 00 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0xc000
+[gow-snd]   datos leidos en 0x560640:
+[gow-snd]     +000: af 0d c5 05 b1 0d 79 0a 30 0e 04 08 82 02 b9 05  ......y.0.......
+[gow-snd]     +010: fa 03 bd 03 17 02 04 08 fb 03 57 0c 84 02 6d 0a  ..........W...m.
+[gow-snd]     +020: 02 80 1a 6d 44 00 76 02 00 00 00 80 62 00 72 02  ...mD.v.....b.r.
+[gow-snd] #100 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x56c640:
+[gow-snd]     +000: 00 00 00 00 34 ff ff ff 01 01 01 00 01 00 15 00  ....4...........
+[gow-snd]     +010: 0e 00 00 30 50 00 00 00 00 00 00 00 00 00 00 00  ...0P...........
+[gow-snd]     +020: 00 00 00 60 00 00 00 00 00 00 00 14 00 00 00 00  ...`............
+[gow-snd] #101 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: db fe 87 fe 00 00 00 80 ef fe 6f fe 00 00 00 00  ..........o.....
+[gow-snd]     +010: 31 ff f7 fe 00 00 00 00 49 ff e5 fe 00 00 00 00  1.......I.......
+[gow-snd]     +020: 7f fd 70 00 00 00 00 80 63 fd 68 00 00 00 00 80  ..p.....c.h.....
+[gow-snd] #102 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 53 00  DPMS........@FS.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x534640:
+[gow-snd]     +000: 3d ff f0 fe 00 00 00 00 e7 fe de fe 00 00 00 00  =...............
+[gow-snd]     +010: 1c ff 13 ff 00 00 00 00 bd fe 1a ff 00 00 00 00  ................
+[gow-snd]     +020: fe fe 40 ff 00 00 00 00 bd fe 1a ff 00 00 00 80  ..@.............
+[gow-snd] #103 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 86 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x538640:
+[gow-snd]     +000: 01 00 7f 00 07 00 fd 00 07 00 fe 00 00 00 00 00  ................
+[gow-snd]     +010: 01 00 80 00 01 00 81 00 01 00 82 00 00 00 00 00  ................
+[gow-snd]     +020: 01 00 83 00 00 00 00 00 01 00 84 00 00 00 00 00  ................
+[gow-snd] #104 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x53c640:
+[gow-snd]     +000: 2a 01 3c 00 b1 00 00 00 a0 00 34 00 2a 01 36 00  *.<.......4.*.6.
+[gow-snd]     +010: 19 01 44 00 44 01 48 00 3e 01 3c 00 b1 00 46 00  ..D.D.H.>.<...F.
+[gow-snd]     +020: ff 00 3c 00 b1 00 47 00 0b 01 42 00 42 01 00 00  ..<...G...B.B...
+[gow-snd] #105 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 40 01 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x14000
+[gow-snd]   datos leidos en 0x55c640:
+[gow-snd]     +000: e8 07 0a 00 00 00 00 00 00 00 ff ff 01 00 3e 01  ..............>.
+[gow-snd]     +010: ad 0d 16 00 f5 07 02 00 3e 01 ad 0d 1a 00 f5 07  ........>.......
+[gow-snd]     +020: 03 00 3e 01 ad 0d 1e 00 f5 07 04 00 3e 01 ad 0d  ..>.........>...
+[gow-snd] #106 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 55 70 5f 54 65 78 74 42 6f 78 33 00 96 1f 00 00  Up_TextBox3.....
+[gow-snd]     +010: 2d 20 43 6f 72 73 61 20 64 69 20 48 65 72 6d 65  - Corsa di Herme
+[gow-snd]     +020: 73 3a 20 5b 52 31 42 75 74 74 6f 6e 5d 00 1d 96  s: [R1Button]...
+[gow-snd] #107 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 53 00  DPMS........@FS.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x534640:
+[gow-snd]     +000: 09 00 0a 00 60 73 02 0d 0a 00 0a 00 40 79 d3 0c  ....`s......@y..
+[gow-snd]     +010: 0e 00 0a 00 c8 73 df 0c 01 00 37 00 cd 01 16 00  .....s....7.....
+[gow-snd]     +020: ff ff 02 00 37 00 cf 01 1a 00 ff ff 03 00 37 00  ....7.........7.
+[gow-snd] #108 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 55 00  DPMS........@FU.
+[gow-snd]     +010: 00 c0 01 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x1c000
+[gow-snd]   datos leidos en 0x554640:
+[gow-snd]     +000: 72 41 26 00 00 00 00 00 00 00 00 00 00 00 01 00  rA&.............
+[gow-snd]     +010: 6a 02 00 00 d3 68 01 00 00 00 00 00 00 00 00 00  j....h..........
+[gow-snd]     +020: 25 49 01 00 bf 02 00 00 01 00 02 00 00 00 00 00  %I..............
+[gow-snd] #109 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 00 02 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x20000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 65 20 6c 65 20 74 75 65 20 61 72 6d 69 2e 20 50  e le tue armi. P
+[gow-snd]     +010: 72 65 6d 69 20 5b 53 74 61 72 74 42 75 74 74 6f  remi [StartButto
+[gow-snd]     +020: 6e 5d 20 70 65 72 0a 61 63 63 65 64 65 72 65 20  n] per.accedere 
+[gow-snd] #110 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 55 00  DPMS........@.U.
+[gow-snd]     +010: 00 c0 01 00 01 00 00 00 00 00 00 00              ............
+[gow-snd]   -> v0=0x1c000
+[gow-snd]   datos leidos en 0x550640:
+[gow-snd]     +000: 00 38 00 00 ff 3f ff ff 00 00 64 2b 00 00 00 00  .8...?....d+....
+[gow-snd]     +010: 2a 46 66 f2 00 38 00 00 ff 7f ff ff 00 00 64 2a  *Ff..8........d*
+[gow-snd]     +020: 00 00 00 00 cb e9 13 e5 00 38 00 00 00 00 ff ff  .........8......
+[gow-snd] #111 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 c6 56 00  DPMS........@.V.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x56c640:
+[gow-snd]     +000: 73 5f 30 30 38 00 00 00 00 00 00 00 00 00 00 00  s_008...........
+[gow-snd]     +010: 98 ba dc fe 03 00 00 00 80 2f 54 77 65 61 6b 54  ........./TweakT
+[gow-snd]     +020: 65 6d 70 6c 61 74 65 73 2f 42 6f 6e 75 73 2f 30  emplates/Bonus/0
+[gow-snd] #112 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 06 53 00  DPMS........@.S.
+[gow-snd]     +010: 00 40 00 00 01 00 00 00 00 00 00 00              .@..........
+[gow-snd]   -> v0=0x4000
+[gow-snd]   datos leidos en 0x530640:
+[gow-snd]     +000: 21 13 1b c0 1e 67 6f 4d 45 57 00 00 48 6f 6c 65  !....goMEW..Hole
+[gow-snd]     +010: 00 58 32 00 00 00 00 00 00 00 00 00 00 00 00 00  .X2.............
+[gow-snd]     +020: 00 00 00 00 00 21 92 9d fd cf 67 6f 4d 45 32 00  .....!....goME2.
+[gow-snd] #113 cmd=0x4c tamano=0x1c datos=0x1fffd80 ra=0x26c974
+[gow-snd]     +000: 44 50 4d 53 06 00 00 00 00 00 00 00 40 46 53 00  DPMS........@FS.
+[gow-snd]     +010: e0 38 00 00 01 00 00 00 00 00 00 00              .8..........
+[gow-snd]   -> v0=0x38e0
+[gow-snd]   datos leidos en 0x534640:
+[gow-snd]     +000: 67 6f 43 59 32 00 6e 68 6f 6c 65 00 6c 00 74 65  goCY2.nhole.l.te
+[gow-snd]     +010: 72 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  r...............
+[gow-snd]     +020: 21 14 62 92 b4 67 6f 44 65 61 74 68 50 61 72 74  !.b..goDeathPart
+[gow-fclk-long] fields=6.34 wall_fields=0.00 pre=6.34 added=0.00 vs=33 ms ee=765 vu=0 gs=0 iop=602 gwait=33 gsq=25 | waits vbs=0 vbe=0 dmac=0 ext=0 alarm=0 dl=22 pace=11
+[gow-speed-hist] field/10 counts: 0:1 23:1
+[gow-speed] frames=2 wall=1.35 game=0.083 speed=0.062 delta_min=0.0167 delta_max=0.0667
+[gow-fclk-long] fields=3.75 wall_fields=7.96 pre=1.60 added=2.15 vs=34 ms ee=13 vu=0 gs=0 iop=118 gwait=0 gsq=0 | waits vbs=0 vbe=0 dmac=0 ext=0 alarm=0 dl=0 pace=0
+[gow-pad2] read buttons=ffff sticks=128,128,132,125
+[gow-pad2] read buttons=ffff sticks=128,128,132,125
+[gow-pad2] read buttons=ffff sticks=128,128,133,125
+[disc] overlay read: sdmc:/switch/gow/lang/shell_it_nx.bin
+[vu1nat-run] build without the recompiled VU1 (PS2X_VU1_ORACLE=0): native MSCAL runs only, a run without native code is skipped ([vu1nat-skip])
+[vu1nat-run] native families mask 3f
+[gs-hw] render target fbp=320 fbw=1 -> 64x512
+[gow-speed-hist] field/10 counts: 5:1 6:1 8:2 9:30 10:9 11:2 13:2 14:3 15:1 17:1 23:5
+[gow-speed] frames=57 wall=1.00 game=1.241 speed=1.239 delta_min=0.0167 delta_max=0.0625
+[gow-fclk] reads=59 caught=8 added=16.36 max=3.25 t0_rate=1.336 under1=35 over4=1 paid=6.01 debt=0.00 catchup=1 credit=0.70 taken=0.14 lag_dropped_ms=703
+[gow-fclk-long] fields=3.05 wall_fields=4.97 pre=1.50 added=2.25 vs=116 ms ee=80 vu=9 gs=5 iop=2 gwait=0 gsq=0 | waits vbs=0 vbe=0 dmac=0 ext=0 alarm=0 dl=0 pace=0
+[gow-speed-hist] field/10 counts: 7:2 8:2 9:39 10:12 18:1 23:1
+[gow-speed] frames=57 wall=1.00 game=0.998 speed=0.998 delta_min=0.0167 delta_max=0.0508
+[gow-fclk] reads=57 caught=1 added=2.25 max=2.25 t0_rate=0.983 under1=42 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.57 taken=0.94 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:52 10:9
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.58 taken=0.01 lag_dropped_ms=0
+[gs-stage-run] runs=63811 prims=28090 kicks=3344127 queue_ms=117.2 fast=3167574 check=0 diffs=0
+[gs-hw-cpu] draw_ms=274.8 stream_ms=67.4 vertices=3234035 draw_calls=9250 pre_ms=40.8 state_ms=6.0 tex_ms=103.0 post_ms=56.9 tex_decodes=108 tex_revalidated=1061 clut_ms=67.2 cluts=8233 clut_kept=305 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=1224 barrier_tris=4896 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-gl] window=5.00 busy_ms=724.6 lock_wait_ms=0.4 chunks=2685 mxcsr=0.0ms/1 clut=217.2ms/8234 begintx=31.2ms/1155 upload=48.5ms/1155 texflush=14.2ms/3927 sync=5.1ms/423 present=58.7ms/235 state=1.2ms/10368 vrun=87.8ms/4963 call=25.9ms/7 pad=2.5ms/63682 ?=227.3ms/58851
+[gs-hw-present] full=148 collect_only=88 flush_pending_ms=7.3 rest_ms=51.7 readpixels_ms=0.0
+[gs-dk] draws=17536 submits=149 presents=149 waits=0 wait_ms=0.0 uploads=154 upload_kb=15768 textures=162
+[gs-dk-binds] draw_ms=28.6 state=13524 rt=3038 program=13053 ubo_push=7901 ubo_kb=396 ubo_bind=25798 tex_bind=15854 vtx_state=2611 vtx_buf=2628 barriers=6777
+[gs-dk-time] acquire_ms=22.0 present_submit_ms=27.6 submit_ms=7.6 buf_new=5 buf_reused=22
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[gow-perf] t=5.00 window=5.00 ee_ms=1840.96 vu_ms=1402.14 gs_ms=802.95 iop_ms=1154.02 guest_wait_ms=2007.59 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=42.19 host_hz=0.00 gsq_wait_ms=69.09
+[gsw-split] window=5.00 job_ms=1656.8 vu_ms=1420.6 kick_ms=0.0 vif_ms=236.1 runs=113050 kicks=0 jobs=446 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=108.9 chains=446 chain_kb=187654 max_chain_ms=1.31
+[gsw-chain-seg] lt1k=115190/12989KB lt16k=10651/45945KB ge16k=2855/127399KB
+[gsw-idle] window=5.00 idle_ms=3526.9 waits=446 | <0.1ms 0/0.0ms <1ms 235/79.4ms <4ms 9/21.2ms >=4ms 202/3426.4ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 9:50 10:10
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=50 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.59 taken=0.09 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:55 10:6
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.59 taken=0.09 lag_dropped_ms=0
+[gow-fclk-long] fields=6.12 wall_fields=6.74 pre=6.72 added=0.00 vs=370 ms ee=30 vu=8 gs=4 iop=4 gwait=77 gsq=0 | waits vbs=0 vbe=0 dmac=0 ext=0 alarm=0 dl=0 pace=77
+[vu1nat-run] window=5.00 native 200504 runs 2428.8 ms (culled 34338, kicks 401008) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14235 x 3.05 us, rec 0 x 0.00 us; 7ab32108 nat 71271 x 3.01 us, rec 0 x 0.00 us; 6df5c750 nat 89059 x 22.45 us, rec 0 x 0.00 us; misc nat 25939 x 6.62 us, rec 0 x 0.00 us; misc by entry: kind11 4947 x 16.07 us kind12 3492 x 6.13 us kind15 13254 x 2.09 us kind16 762 x 4.28 us kind17 292 x 26.89 us kind18 2321 x 9.57 us kind20 871 x 11.07 us;
+[chain-stream] chains=292 pieces=1101 partial=810
+[gow-speed-hist] field/10 counts: 9:41 10:6 11:2 13:1 14:1 23:2
+[gow-speed] frames=53 wall=1.00 game=0.990 speed=0.990 delta_min=0.0167 delta_max=0.0667
+[gow-fclk] reads=53 caught=0 added=0.00 max=0.00 t0_rate=1.024 under1=41 over4=1 paid=2.12 debt=0.00 catchup=1 credit=0.00 taken=0.60 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:51 10:10
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.001 delta_min=0.0167 delta_max=0.0171
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.06 taken=0.09 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 8:1 9:51 10:7 11:1
+[gow-speed] frames=60 wall=1.00 game=1.002 speed=1.002 delta_min=0.0167 delta_max=0.0185
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.18 taken=0.09 lag_dropped_ms=0
+[gs-stage-run] runs=122779 prims=51861 kicks=6405022 queue_ms=153.6 fast=6064813 check=0 diffs=0
+[gs-hw-cpu] draw_ms=389.4 stream_ms=107.7 vertices=6182876 draw_calls=17700 pre_ms=77.7 state_ms=11.2 tex_ms=82.5 post_ms=103.4 tex_decodes=0 tex_revalidated=2051 clut_ms=131.4 cluts=15822 clut_kept=585 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2344 barrier_tris=9376 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-gl] window=5.00 busy_ms=1182.1 lock_wait_ms=0.6 chunks=4937 clut=407.6ms/15822 begintx=27.3ms/1758 upload=84.4ms/1758 texflush=20.7ms/7032 sync=6.9ms/586 present=112.1ms/300 state=2.3ms/19880 vrun=101.9ms/9376 pad=5.0ms/122552 ?=404.8ms/113403
+[gs-hw-present] full=279 collect_only=22 flush_pending_ms=14.7 rest_ms=97.2 readpixels_ms=0.0
+[gs-dk] draws=33475 submits=279 presents=279 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=54.1 state=25871 rt=5780 program=24949 ubo_push=15131 ubo_kb=742 ubo_bind=49310 tex_bind=30418 vtx_state=4983 vtx_buf=5018 barriers=12936
+[gs-dk-time] acquire_ms=41.1 present_submit_ms=51.8 submit_ms=14.4 buf_new=0 buf_reused=47
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[gow-perf] t=10.00 window=5.00 ee_ms=1597.11 vu_ms=2514.36 gs_ms=1326.23 iop_ms=238.04 guest_wait_ms=3166.46 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=58.78 host_hz=0.00 gsq_wait_ms=3.15
+[gsw-split] window=5.00 job_ms=2946.2 vu_ms=2532.6 kick_ms=0.0 vif_ms=413.6 runs=202668 kicks=0 jobs=586 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=189.6 chains=586 chain_kb=329225 max_chain_ms=0.90
+[gsw-chain-seg] lt1k=207681/23244KB lt16k=18752/81426KB ge16k=4981/222176KB
+[gsw-idle] window=5.00 idle_ms=2050.3 waits=586 | <0.1ms 0/0.0ms <1ms 290/112.5ms <4ms 6/12.0ms >=4ms 290/1925.8ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 9:54 10:6
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.18 taken=0.01 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:52 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.19 taken=0.04 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207498 runs 2446.5 ms (culled 35418, kicks 414996) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14700 x 2.97 us, rec 0 x 0.00 us; 7ab32108 nat 73500 x 2.99 us, rec 0 x 0.00 us; 6df5c750 nat 92086 x 21.97 us, rec 0 x 0.00 us; misc nat 27212 x 5.86 us, rec 0 x 0.00 us; misc by entry: kind11 5100 x 12.58 us kind12 3600 x 6.09 us kind15 14100 x 2.07 us kind16 812 x 4.23 us kind17 300 x 26.88 us kind18 2400 x 9.51 us kind20 900 x 10.95 us;
+[chain-stream] chains=592 pieces=2280 partial=1689
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.19 taken=0.06 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 8:1 9:55 10:5
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=1 added=0.15 max=0.15 t0_rate=0.996 under1=55 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.20 taken=0.16 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:54 10:7
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=55 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.21 taken=0.03 lag_dropped_ms=0
+[gs-stage-run] runs=125697 prims=53100 kicks=6556947 queue_ms=145.6 fast=6208656 check=0 diffs=0
+[gs-hw-cpu] draw_ms=405.2 stream_ms=111.1 vertices=6328299 draw_calls=18118 pre_ms=79.9 state_ms=11.4 tex_ms=89.8 post_ms=105.8 tex_decodes=0 tex_revalidated=2100 clut_ms=134.8 cluts=16200 clut_kept=600 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2400 barrier_tris=9600 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-gl] window=5.00 busy_ms=1220.2 lock_wait_ms=0.6 chunks=5052 clut=420.8ms/16200 begintx=27.9ms/1800 upload=87.6ms/1800 texflush=21.3ms/7200 sync=7.0ms/600 present=115.2ms/300 state=2.4ms/20356 vrun=109.5ms/9600 pad=5.0ms/125465 ?=414.2ms/116097
+[gs-hw-present] full=290 collect_only=10 flush_pending_ms=14.0 rest_ms=101.0 readpixels_ms=0.0
+[gs-dk] draws=34148 submits=290 presents=290 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=55.3 state=26399 rt=5909 program=25451 ubo_push=15416 ubo_kb=755 ubo_bind=50302 tex_bind=31038 vtx_state=5090 vtx_buf=5126 barriers=13200
+[gs-dk-time] acquire_ms=42.5 present_submit_ms=54.1 submit_ms=14.7 buf_new=0 buf_reused=49
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[gow-perf] t=15.00 window=5.00 ee_ms=1613.57 vu_ms=2526.72 gs_ms=1343.03 iop_ms=240.90 guest_wait_ms=3145.25 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=60.00 host_hz=0.00 gsq_wait_ms=2.98
+[gsw-split] window=5.00 job_ms=2969.5 vu_ms=2544.8 kick_ms=0.0 vif_ms=424.6 runs=207512 kicks=0 jobs=600 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=195.7 chains=600 chain_kb=337090 max_chain_ms=0.89
+[gsw-chain-seg] lt1k=212648/23798KB lt16k=19200/83371KB ge16k=5100/227484KB
+[gsw-idle] window=5.00 idle_ms=2027.0 waits=600 | <0.1ms 0/0.0ms <1ms 298/114.4ms <4ms 2/3.4ms >=4ms 300/1909.2ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.21 taken=0.04 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:54 10:6
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=55 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.22 taken=0.01 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207508 runs 2443.2 ms (culled 35418, kicks 415016) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14700 x 3.00 us, rec 0 x 0.00 us; 7ab32108 nat 73500 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 92096 x 21.91 us, rec 0 x 0.00 us; misc nat 27212 x 5.91 us, rec 0 x 0.00 us; misc by entry: kind11 5100 x 12.78 us kind12 3600 x 6.10 us kind15 14100 x 2.07 us kind16 812 x 4.20 us kind17 300 x 26.95 us kind18 2400 x 9.56 us kind20 900 x 11.12 us;
+[chain-stream] chains=892 pieces=3458 partial=2567
+[gow-speed-hist] field/10 counts: 9:52 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.22 taken=0.11 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 8:1 9:51 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.23 taken=0.15 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:54 10:7
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.24 taken=0.01 lag_dropped_ms=0
+[gs-stage-run] runs=125725 prims=53100 kicks=6558705 queue_ms=147.4 fast=6210330 check=0 diffs=0
+[gs-hw-cpu] draw_ms=405.2 stream_ms=111.8 vertices=6331244 draw_calls=18121 pre_ms=79.9 state_ms=11.3 tex_ms=89.7 post_ms=105.3 tex_decodes=0 tex_revalidated=2100 clut_ms=134.5 cluts=16200 clut_kept=600 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2400 barrier_tris=9600 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-gl] window=5.00 busy_ms=1221.1 lock_wait_ms=0.6 chunks=5051 clut=420.3ms/16206 begintx=28.1ms/1800 upload=86.9ms/1800 texflush=21.4ms/7200 sync=6.8ms/600 present=116.4ms/300 state=2.4ms/20364 vrun=109.5ms/9601 pad=5.0ms/125522 ?=414.7ms/116148
+[gs-hw-present] full=292 collect_only=8 flush_pending_ms=13.6 rest_ms=102.5 readpixels_ms=0.0
+[gs-dk] draws=34264 submits=293 presents=293 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=54.8 state=26495 rt=5930 program=25539 ubo_push=15455 ubo_kb=756 ubo_bind=50476 tex_bind=31142 vtx_state=5109 vtx_buf=5143 barriers=13244
+[gs-dk-time] acquire_ms=43.2 present_submit_ms=55.2 submit_ms=15.0 buf_new=0 buf_reused=48
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[gow-perf] t=20.00 window=5.00 ee_ms=1611.28 vu_ms=2533.68 gs_ms=1348.76 iop_ms=244.93 guest_wait_ms=3144.27 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=59.98 host_hz=0.00 gsq_wait_ms=3.43
+[gsw-split] window=5.00 job_ms=2976.0 vu_ms=2551.6 kick_ms=0.0 vif_ms=424.4 runs=207512 kicks=0 jobs=600 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=192.8 chains=600 chain_kb=337090 max_chain_ms=0.82
+[gsw-chain-seg] lt1k=212648/23798KB lt16k=19200/83371KB ge16k=5100/227484KB
+[gsw-idle] window=5.00 idle_ms=2020.5 waits=600 | <0.1ms 0/0.0ms <1ms 299/115.0ms <4ms 3/9.6ms >=4ms 298/1895.9ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.24 taken=0.09 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 6:1 9:50 10:8 11:1
+[gow-speed] frames=60 wall=1.00 game=1.002 speed=1.002 delta_min=0.0167 delta_max=0.0187
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.994 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.37 taken=0.31 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207509 runs 2447.9 ms (culled 35418, kicks 415018) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14700 x 3.30 us, rec 0 x 0.00 us; 7ab32108 nat 73500 x 2.99 us, rec 0 x 0.00 us; 6df5c750 nat 92097 x 21.88 us, rec 0 x 0.00 us; misc nat 27212 x 6.04 us, rec 0 x 0.00 us; misc by entry: kind11 5100 x 13.57 us kind12 3600 x 6.06 us kind15 14100 x 2.07 us kind16 812 x 4.20 us kind17 300 x 27.02 us kind18 2400 x 9.46 us kind20 900 x 11.01 us;
+[chain-stream] chains=1192 pieces=4608 partial=3417
+[gow-speed-hist] field/10 counts: 9:56 10:5
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.38 taken=0.01 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 8:1 9:47 10:12
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.995 under1=49 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.39 taken=0.23 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:54 10:6
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.39 taken=0.04 lag_dropped_ms=0
+[gs-stage-run] runs=125757 prims=53100 kicks=6560547 queue_ms=152.2 fast=6212076 check=0 diffs=0
+[gs-hw-cpu] draw_ms=404.2 stream_ms=111.0 vertices=6333408 draw_calls=18122 pre_ms=79.7 state_ms=11.5 tex_ms=89.5 post_ms=105.6 tex_decodes=0 tex_revalidated=2100 clut_ms=134.4 cluts=16201 clut_kept=600 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2400 barrier_tris=9600 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-gl] window=5.00 busy_ms=1217.9 lock_wait_ms=0.7 chunks=5060 clut=419.7ms/16200 begintx=28.1ms/1800 upload=88.0ms/1800 texflush=21.3ms/7200 sync=6.9ms/600 present=112.8ms/301 state=2.4ms/20356 vrun=109.8ms/9600 pad=5.0ms/125521 ?=414.5ms/116157
+[gs-hw-present] full=284 collect_only=16 flush_pending_ms=13.2 rest_ms=99.0 readpixels_ms=0.0
+[gs-dk] draws=34135 submits=284 presents=284 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=55.0 state=26369 rt=5902 program=25436 ubo_push=15412 ubo_kb=755 ubo_bind=50272 tex_bind=31018 vtx_state=5084 vtx_buf=5119 barriers=13200
+[gs-dk-time] acquire_ms=41.6 present_submit_ms=53.0 submit_ms=14.5 buf_new=0 buf_reused=49
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[gow-perf] t=25.00 window=5.00 ee_ms=1613.92 vu_ms=2529.95 gs_ms=1325.65 iop_ms=242.41 guest_wait_ms=3143.77 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=60.00 host_hz=0.00 gsq_wait_ms=3.61
+[gsw-split] window=5.00 job_ms=2972.5 vu_ms=2548.5 kick_ms=0.0 vif_ms=424.0 runs=207512 kicks=0 jobs=600 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=195.3 chains=600 chain_kb=337090 max_chain_ms=0.90
+[gsw-chain-seg] lt1k=212648/23798KB lt16k=19200/83371KB ge16k=5100/227484KB
+[gsw-idle] window=5.00 idle_ms=2023.9 waits=600 | <0.1ms 0/0.0ms <1ms 295/114.4ms <4ms 5/8.3ms >=4ms 300/1901.2ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 7:1 9:53 10:7
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=1 added=0.16 max=0.16 t0_rate=0.995 under1=55 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.40 taken=0.28 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:52 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.41 taken=0.12 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207509 runs 2450.3 ms (culled 35424, kicks 415018) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14700 x 3.03 us, rec 0 x 0.00 us; 7ab32108 nat 73500 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 92097 x 22.03 us, rec 0 x 0.00 us; misc nat 27212 x 5.75 us, rec 0 x 0.00 us; misc by entry: kind11 5100 x 12.03 us kind12 3600 x 6.05 us kind15 14100 x 2.07 us kind16 812 x 4.22 us kind17 300 x 27.00 us kind18 2400 x 9.47 us kind20 900 x 10.98 us;
+[chain-stream] chains=1492 pieces=5781 partial=4290
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.41 taken=0.03 lag_dropped_ms=0
+[gow-fclk-long] fields=4.36 wall_fields=4.80 pre=4.78 added=0.00 vs=1668 ms ee=21 vu=9 gs=5 iop=1 gwait=56 gsq=0 | waits vbs=0 vbe=0 dmac=0 ext=0 alarm=0 dl=0 pace=56
+[gow-speed-hist] field/10 counts: 7:1 9:47 10:8 23:1
+[gow-speed] frames=57 wall=1.00 game=1.001 speed=0.998 delta_min=0.0167 delta_max=0.0667
+[gow-fclk] reads=57 caught=0 added=0.00 max=0.00 t0_rate=0.994 under1=49 over4=1 paid=0.36 debt=0.00 catchup=1 credit=0.30 taken=0.66 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 7:1 8:2 9:50 10:8
+[gow-speed] frames=61 wall=1.01 game=1.017 speed=1.003 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.47 taken=0.15 lag_dropped_ms=0
+[gs-stage-run] runs=124452 prims=52569 kicks=6492240 queue_ms=159.2 fast=6147396 check=0 diffs=0
+[gs-hw-cpu] draw_ms=399.9 stream_ms=109.5 vertices=6267266 draw_calls=17953 pre_ms=78.6 state_ms=11.4 tex_ms=88.4 post_ms=104.9 tex_decodes=0 tex_revalidated=2080 clut_ms=131.9 cluts=16039 clut_kept=594 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2376 barrier_tris=9504 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-gl] window=5.00 busy_ms=1203.6 lock_wait_ms=0.6 chunks=5005 clut=412.6ms/16038 begintx=27.6ms/1782 upload=87.7ms/1782 texflush=21.2ms/7128 sync=7.0ms/594 present=113.2ms/300 state=2.4ms/20152 vrun=108.1ms/9504 pad=4.9ms/124254 ?=409.6ms/114991
+[gs-hw-present] full=284 collect_only=16 flush_pending_ms=15.0 rest_ms=97.7 readpixels_ms=0.0
+[gs-dk] draws=33822 submits=284 presents=284 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=54.5 state=26131 rt=5858 program=25210 ubo_push=15280 ubo_kb=749 ubo_bind=49826 tex_bind=30720 vtx_state=5036 vtx_buf=5073 barriers=13068
+[gs-dk-time] acquire_ms=41.4 present_submit_ms=52.0 submit_ms=14.5 buf_new=0 buf_reused=49
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[switch-log] sd writes=63 bytes=83814 avg_ms=5.75 max_ms=79.87 dropped=0
+[gow-perf] t=30.00 window=5.00 ee_ms=1612.36 vu_ms=2509.82 gs_ms=1326.09 iop_ms=238.92 guest_wait_ms=3150.61 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=59.40 host_hz=0.00 gsq_wait_ms=3.52
+[gsw-split] window=5.00 job_ms=2948.0 vu_ms=2528.0 kick_ms=0.0 vif_ms=420.1 runs=205416 kicks=0 jobs=594 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=192.2 chains=594 chain_kb=333712 max_chain_ms=0.94
+[gsw-chain-seg] lt1k=210435/23554KB lt16k=19008/82538KB ge16k=5049/225209KB
+[gsw-idle] window=5.00 idle_ms=2048.4 waits=594 | <0.1ms 0/0.0ms <1ms 291/110.9ms <4ms 11/22.0ms >=4ms 292/1915.5ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 9:55 10:6
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.48 taken=0.06 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:54 10:7
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=55 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.48 taken=0.01 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 205436 runs 2410.6 ms (culled 35064, kicks 410872) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14553 x 3.00 us, rec 0 x 0.00 us; 7ab32108 nat 72765 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 91189 x 21.88 us, rec 0 x 0.00 us; misc nat 26929 x 5.71 us, rec 0 x 0.00 us; misc by entry: kind11 5049 x 11.78 us kind12 3564 x 6.04 us kind15 13959 x 2.08 us kind16 793 x 4.29 us kind17 297 x 27.05 us kind18 2376 x 9.46 us kind20 891 x 10.94 us;
+[chain-stream] chains=1789 pieces=6946 partial=5158
+[gow-speed-hist] field/10 counts: 9:50 10:10
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=50 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.49 taken=0.15 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 8:1 9:46 10:13
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.991 under1=47 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.50 taken=0.45 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:49 10:12
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.995 under1=49 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.52 taken=0.25 lag_dropped_ms=0
+[gs-stage-run] runs=125653 prims=53100 kicks=6556683 queue_ms=151.7 fast=6208524 check=0 diffs=0
+[gs-gl] window=5.00 busy_ms=1220.3 lock_wait_ms=0.7 chunks=5052 clut=420.5ms/16200 begintx=28.1ms/1800 upload=87.1ms/1800 texflush=21.6ms/7200 sync=8.1ms/600 present=116.2ms/300 state=2.4ms/20334 vrun=109.5ms/9600 pad=5.0ms/125445 ?=412.5ms/116079
+[gs-hw-cpu] draw_ms=405.3 stream_ms=111.7 vertices=6336695 draw_calls=18112 pre_ms=80.0 state_ms=11.5 tex_ms=89.1 post_ms=106.1 tex_decodes=0 tex_revalidated=2100 clut_ms=134.9 cluts=16205 clut_kept=600 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2400 barrier_tris=9600 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-hw-present] full=290 collect_only=11 flush_pending_ms=14.9 rest_ms=101.4 readpixels_ms=0.0
+[gs-dk] draws=34150 submits=289 presents=289 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=55.2 state=26396 rt=5911 program=25450 ubo_push=15404 ubo_kb=756 ubo_bind=50300 tex_bind=31060 vtx_state=5089 vtx_buf=5126 barriers=13200
+[gs-dk-time] acquire_ms=42.3 present_submit_ms=54.4 submit_ms=15.0 buf_new=0 buf_reused=49
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[gow-perf] t=35.01 window=5.00 ee_ms=1621.69 vu_ms=2519.99 gs_ms=1372.81 iop_ms=240.09 guest_wait_ms=3139.37 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=59.99 host_hz=0.00 gsq_wait_ms=4.64
+[gsw-split] window=5.00 job_ms=2961.6 vu_ms=2537.3 kick_ms=0.0 vif_ms=424.3 runs=207488 kicks=0 jobs=600 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=194.1 chains=600 chain_kb=337084 max_chain_ms=0.89
+[gsw-chain-seg] lt1k=212552/23793KB lt16k=19200/83371KB ge16k=5100/227484KB
+[gsw-idle] window=5.00 idle_ms=2034.8 waits=600 | <0.1ms 0/0.0ms <1ms 297/125.7ms <4ms 4/9.6ms >=4ms 299/1899.5ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 9:46 10:14
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.995 under1=45 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.50 taken=0.23 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 8:1 9:49 10:11
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.993 under1=51 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.54 taken=0.34 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207474 runs 2435.7 ms (culled 35418, kicks 414948) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14700 x 3.15 us, rec 0 x 0.00 us; 7ab32108 nat 73500 x 3.01 us, rec 0 x 0.00 us; 6df5c750 nat 92096 x 21.84 us, rec 0 x 0.00 us; misc nat 27178 x 5.79 us, rec 0 x 0.00 us; misc by entry: kind11 5100 x 12.19 us kind12 3600 x 6.04 us kind15 14100 x 2.07 us kind16 778 x 4.28 us kind17 300 x 26.89 us kind18 2400 x 9.50 us kind20 900 x 11.17 us;
+[chain-stream] chains=2089 pieces=8120 partial=6032
+[gow-speed-hist] field/10 counts: 9:52 10:9
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.55 taken=0.20 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:51 10:9
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=51 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.56 taken=0.15 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:51 10:10
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=51 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.57 taken=0.16 lag_dropped_ms=0
+[gs-stage-run] runs=125725 prims=53100 kicks=6558705 queue_ms=148.9 fast=6210330 check=0 diffs=0
+[gs-gl] window=5.00 busy_ms=1218.5 lock_wait_ms=0.6 chunks=5049 clut=419.0ms/16205 begintx=27.8ms/1801 upload=87.7ms/1801 texflush=21.6ms/7201 sync=6.8ms/600 present=115.1ms/300 state=2.4ms/20361 vrun=109.5ms/9600 pad=5.0ms/125557 ?=414.0ms/116178
+[gs-hw-cpu] draw_ms=404.2 stream_ms=110.8 vertices=6333969 draw_calls=18125 pre_ms=79.5 state_ms=11.5 tex_ms=89.4 post_ms=105.7 tex_decodes=0 tex_revalidated=2101 clut_ms=134.4 cluts=16206 clut_kept=600 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2400 barrier_tris=9600 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-dk] draws=34147 submits=284 presents=284 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=55.1 state=26396 rt=5887 program=25448 ubo_push=15434 ubo_kb=756 ubo_bind=50296 tex_bind=31028 vtx_state=5084 vtx_buf=5118 barriers=13200
+[gs-dk-time] acquire_ms=42.1 present_submit_ms=53.5 submit_ms=14.5 buf_new=0 buf_reused=49
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[gs-hw-present] full=285 collect_only=16 flush_pending_ms=15.2 rest_ms=100.3 readpixels_ms=0.0
+[gow-perf] t=40.01 window=5.00 ee_ms=1616.06 vu_ms=2529.84 gs_ms=1347.41 iop_ms=245.52 guest_wait_ms=3138.45 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=59.99 host_hz=0.00 gsq_wait_ms=3.09
+[gsw-split] window=5.00 job_ms=2971.9 vu_ms=2547.9 kick_ms=0.0 vif_ms=424.0 runs=207512 kicks=0 jobs=600 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=193.8 chains=600 chain_kb=337090 max_chain_ms=0.84
+[gsw-chain-seg] lt1k=212648/23798KB lt16k=19200/83371KB ge16k=5100/227484KB
+[gsw-idle] window=5.00 idle_ms=2024.4 waits=600 | <0.1ms 0/0.0ms <1ms 297/124.0ms <4ms 6/14.0ms >=4ms 297/1886.5ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 8:1 9:52 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.57 taken=0.12 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.55 taken=0.06 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207508 runs 2451.3 ms (culled 35418, kicks 415016) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14700 x 3.10 us, rec 0 x 0.00 us; 7ab32108 nat 73500 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 92096 x 22.01 us, rec 0 x 0.00 us; misc nat 27212 x 5.82 us, rec 0 x 0.00 us; misc by entry: kind11 5100 x 12.37 us kind12 3600 x 6.05 us kind15 14100 x 2.08 us kind16 812 x 4.21 us kind17 300 x 26.93 us kind18 2400 x 9.47 us kind20 900 x 10.99 us;
+[chain-stream] chains=2389 pieces=9292 partial=6904
+[gow-speed-hist] field/10 counts: 8:1 9:52 10:8
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.59 taken=0.12 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.59 taken=0.04 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:51 10:9
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.995 under1=51 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.43 taken=0.23 lag_dropped_ms=0
+[gs-gl] window=5.02 busy_ms=1207.5 lock_wait_ms=0.6 chunks=5001 clut=413.7ms/16087 begintx=27.7ms/1787 upload=87.2ms/1787 texflush=21.3ms/7151 sync=6.7ms/596 present=115.2ms/301 state=2.4ms/20215 vrun=108.6ms/9536 pad=4.9ms/124553 ?=410.4ms/115247
+[gs-hw-cpu] draw_ms=398.8 stream_ms=108.4 vertices=6288009 draw_calls=18005 pre_ms=78.6 state_ms=11.4 tex_ms=88.3 post_ms=104.9 tex_decodes=0 tex_revalidated=2085 clut_ms=133.1 cluts=16086 clut_kept=596 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2384 barrier_tris=9536 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-stage-run] runs=125245 prims=52797 kicks=6537657 queue_ms=157.0 fast=6190545 check=0 diffs=0
+[gow-fclk-long] fields=3.90 wall_fields=4.44 pre=4.46 added=0.00 vs=2650 ms ee=6 vu=8 gs=72 iop=1 gwait=66 gsq=0 | waits vbs=0 vbe=0 dmac=0 ext=0 alarm=0 dl=0 pace=66
+[gs-dk] draws=33946 submits=287 presents=287 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=54.5 state=26245 rt=5870 program=25305 ubo_push=15306 ubo_kb=750 ubo_bind=50014 tex_bind=30848 vtx_state=5055 vtx_buf=5089 barriers=13112
+[gs-dk-time] acquire_ms=42.1 present_submit_ms=53.9 submit_ms=14.7 buf_new=0 buf_reused=49
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=1 allocs=162 slots=163 free_slots=0 ring=0
+[gs-hw-present] full=287 collect_only=14 flush_pending_ms=13.9 rest_ms=100.3 readpixels_ms=0.0
+[gow-perf] t=45.01 window=5.00 ee_ms=1599.09 vu_ms=2512.23 gs_ms=1429.11 iop_ms=238.91 guest_wait_ms=3161.71 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=59.40 host_hz=0.00 gsq_wait_ms=2.49
+[gsw-split] window=5.00 job_ms=2950.4 vu_ms=2530.2 kick_ms=0.0 vif_ms=420.2 runs=205436 kicks=0 jobs=594 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=191.1 chains=594 chain_kb=333720 max_chain_ms=0.90
+[gsw-chain-seg] lt1k=210521/23561KB lt16k=19008/82538KB ge16k=5049/225209KB
+[gsw-idle] window=5.00 idle_ms=2046.0 waits=594 | <0.1ms 0/0.0ms <1ms 296/112.9ms <4ms 6/17.8ms >=4ms 292/1915.3ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 6:1 8:2 9:47 10:7 23:1
+[gow-speed] frames=58 wall=1.02 game=1.015 speed=0.999 delta_min=0.0167 delta_max=0.0651
+[gow-fclk] reads=58 caught=0 added=0.00 max=0.00 t0_rate=0.989 under1=51 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.51 taken=0.61 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:52 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=51 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.52 taken=0.08 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 205433 runs 2429.9 ms (culled 35064, kicks 410866) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14553 x 3.14 us, rec 0 x 0.00 us; 7ab32108 nat 72765 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 91176 x 22.06 us, rec 0 x 0.00 us; misc nat 26939 x 5.75 us, rec 0 x 0.00 us; misc by entry: kind11 5049 x 11.95 us kind12 3564 x 6.05 us kind15 13959 x 2.09 us kind16 803 x 4.19 us kind17 297 x 26.79 us kind18 2376 x 9.54 us kind20 891 x 10.99 us;
+[chain-stream] chains=2686 pieces=10458 partial=7773
+[gow-speed-hist] field/10 counts: 8:1 9:52 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=55 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.53 taken=0.15 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.53 taken=0.04 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.995 under1=51 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.51 taken=0.26 lag_dropped_ms=0
+[gs-gl] window=5.00 busy_ms=1221.5 lock_wait_ms=0.6 chunks=5041 clut=419.2ms/16200 begintx=28.0ms/1800 upload=88.0ms/1800 texflush=21.8ms/7200 sync=6.8ms/600 present=117.3ms/300 state=2.4ms/20356 vrun=109.8ms/9600 pad=4.9ms/125483 ?=414.0ms/116117
+[gs-stage-run] runs=126129 prims=53277 kicks=6579652 queue_ms=149.0 fast=6230161 check=0 diffs=0
+[gs-hw-cpu] draw_ms=408.4 stream_ms=114.1 vertices=6360041 draw_calls=18204 pre_ms=79.3 state_ms=11.6 tex_ms=89.8 post_ms=106.7 tex_decodes=0 tex_revalidated=2108 clut_ms=134.4 cluts=16263 clut_kept=603 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2408 barrier_tris=9632 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-dk] draws=34301 submits=294 presents=294 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=55.6 state=26530 rt=5937 program=25574 ubo_push=15467 ubo_kb=758 ubo_bind=50546 tex_bind=31174 vtx_state=5110 vtx_buf=5147 barriers=13244
+[gs-dk-time] acquire_ms=42.8 present_submit_ms=54.5 submit_ms=14.9 buf_new=1 buf_reused=48
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[gs-hw-present] full=294 collect_only=7 flush_pending_ms=16.3 rest_ms=101.7 readpixels_ms=0.0
+[gow-perf] t=50.01 window=5.00 ee_ms=1619.91 vu_ms=2533.53 gs_ms=1368.79 iop_ms=245.24 guest_wait_ms=3135.38 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=59.99 host_hz=0.00 gsq_wait_ms=3.21
+[gsw-split] window=5.00 job_ms=2976.6 vu_ms=2551.4 kick_ms=0.0 vif_ms=425.2 runs=207512 kicks=0 jobs=600 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=193.4 chains=600 chain_kb=337090 max_chain_ms=0.85
+[gsw-chain-seg] lt1k=212648/23798KB lt16k=19200/83371KB ge16k=5100/227484KB
+[gsw-idle] window=5.00 idle_ms=2019.7 waits=600 | <0.1ms 0/0.0ms <1ms 295/112.8ms <4ms 6/10.2ms >=4ms 299/1896.7ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 8:1 9:51 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=55 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.55 taken=0.04 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 7:1 9:52 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.993 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.55 taken=0.38 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207510 runs 2442.8 ms (culled 35418, kicks 415020) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14700 x 3.30 us, rec 0 x 0.00 us; 7ab32108 nat 73500 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 92098 x 21.86 us, rec 0 x 0.00 us; misc nat 27212 x 5.89 us, rec 0 x 0.00 us; misc by entry: kind11 5100 x 12.77 us kind12 3600 x 6.05 us kind15 14100 x 2.07 us kind16 812 x 4.25 us kind17 300 x 26.91 us kind18 2400 x 9.47 us kind20 900 x 11.08 us;
+[chain-stream] chains=2986 pieces=11632 partial=8647
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.56 taken=0.09 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:55 10:6
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.56 taken=0.12 lag_dropped_ms=0
+[gow-fclk-long] fields=4.47 wall_fields=5.03 pre=5.04 added=0.00 vs=3198 ms ee=22 vu=8 gs=5 iop=1 gwait=58 gsq=0 | waits vbs=0 vbe=0 dmac=0 ext=0 alarm=0 dl=0 pace=58
+[gow-speed-hist] field/10 counts: 6:2 8:1 9:46 10:7 11:1 23:1
+[gow-speed] frames=58 wall=1.02 game=1.020 speed=1.003 delta_min=0.0167 delta_max=0.0667
+[gow-fclk] reads=57 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=49 over4=1 paid=0.47 debt=0.00 catchup=1 credit=0.75 taken=0.57 lag_dropped_ms=0
+[gs-gl] window=5.00 busy_ms=1207.5 lock_wait_ms=0.6 chunks=4991 clut=414.1ms/16038 begintx=27.7ms/1782 upload=88.0ms/1782 texflush=21.2ms/7128 sync=6.8ms/594 present=114.4ms/300 state=2.4ms/20152 vrun=108.9ms/9504 pad=4.9ms/124203 ?=409.8ms/114937
+[gs-stage-run] runs=124441 prims=52569 kicks=6491450 queue_ms=142.4 fast=6146639 check=0 diffs=0
+[gs-hw-cpu] draw_ms=400.5 stream_ms=109.4 vertices=6265145 draw_calls=17951 pre_ms=79.6 state_ms=11.3 tex_ms=88.4 post_ms=104.8 tex_decodes=0 tex_revalidated=2079 clut_ms=132.2 cluts=16038 clut_kept=594 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2376 barrier_tris=9504 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-dk] draws=33949 submits=288 presents=288 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=54.8 state=26244 rt=5878 program=25309 ubo_push=15327 ubo_kb=751 ubo_bind=50022 tex_bind=30848 vtx_state=5056 vtx_buf=5088 barriers=13112
+[gs-dk-time] acquire_ms=42.0 present_submit_ms=53.5 submit_ms=14.8 buf_new=0 buf_reused=47
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[gs-hw-present] full=288 collect_only=13 flush_pending_ms=14.4 rest_ms=99.8 readpixels_ms=0.0
+[gow-perf] t=55.01 window=5.00 ee_ms=1620.38 vu_ms=2505.09 gs_ms=1350.70 iop_ms=239.94 guest_wait_ms=3140.20 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=59.39 host_hz=0.00 gsq_wait_ms=3.54
+[gsw-split] window=5.00 job_ms=2942.7 vu_ms=2522.6 kick_ms=0.0 vif_ms=420.1 runs=205436 kicks=0 jobs=594 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=191.1 chains=594 chain_kb=333718 max_chain_ms=0.92
+[gsw-chain-seg] lt1k=210515/23559KB lt16k=19008/82538KB ge16k=5049/225209KB
+[gsw-idle] window=5.00 idle_ms=2053.7 waits=594 | <0.1ms 0/0.0ms <1ms 296/111.5ms <4ms 4/9.5ms >=4ms 294/1932.7ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 8:1 9:49 10:10
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.995 under1=50 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.76 taken=0.26 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:53 10:8
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.77 taken=0.04 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 205431 runs 2424.3 ms (culled 35061, kicks 410862) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14553 x 3.07 us, rec 0 x 0.00 us; 7ab32108 nat 72764 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 91177 x 22.00 us, rec 0 x 0.00 us; misc nat 26937 x 5.78 us, rec 0 x 0.00 us; misc by entry: kind11 5049 x 12.20 us kind12 3564 x 6.03 us kind15 13959 x 2.06 us kind16 803 x 4.24 us kind17 297 x 26.91 us kind18 2375 x 9.48 us kind20 890 x 11.02 us;
+[chain-stream] chains=3283 pieces=12794 partial=9512
+[gow-speed-hist] field/10 counts: 8:1 9:51 10:9
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.78 taken=0.16 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.78 taken=0.09 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:52 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=55 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.79 taken=0.06 lag_dropped_ms=0
+[gs-gl] window=5.00 busy_ms=1222.0 lock_wait_ms=0.6 chunks=5047 clut=421.2ms/16206 begintx=27.8ms/1801 upload=87.4ms/1801 texflush=21.4ms/7201 sync=6.7ms/600 present=116.4ms/300 state=2.4ms/20362 vrun=109.6ms/9600 pad=5.0ms/125617 ?=414.6ms/116253
+[gs-hw-cpu] draw_ms=406.0 stream_ms=112.2 vertices=6333349 draw_calls=18144 pre_ms=80.2 state_ms=11.5 tex_ms=89.2 post_ms=105.7 tex_decodes=0 tex_revalidated=2102 clut_ms=134.0 cluts=16219 clut_kept=601 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2403 barrier_tris=9612 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-stage-run] runs=125813 prims=53226 kicks=6559806 queue_ms=149.3 fast=6211248 check=0 diffs=0
+[gs-hw-present] full=291 collect_only=10 flush_pending_ms=14.2 rest_ms=101.9 readpixels_ms=0.0
+[gs-dk] draws=34390 submits=292 presents=292 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=55.4 state=26584 rt=5955 program=25633 ubo_push=15531 ubo_kb=761 ubo_bind=50662 tex_bind=31250 vtx_state=5124 vtx_buf=5158 barriers=13288
+[gs-dk-time] acquire_ms=42.9 present_submit_ms=54.9 submit_ms=15.0 buf_new=0 buf_reused=50
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=1 allocs=162 slots=163 free_slots=0 ring=0
+[switch-log] sd writes=133 bytes=108211 avg_ms=4.79 max_ms=67.20 dropped=0
+[gow-perf] t=60.01 window=5.00 ee_ms=1624.97 vu_ms=2541.28 gs_ms=1361.67 iop_ms=249.55 guest_wait_ms=3128.11 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=59.99 host_hz=0.00 gsq_wait_ms=4.17
+[gsw-split] window=5.00 job_ms=2984.4 vu_ms=2559.4 kick_ms=0.0 vif_ms=425.0 runs=207492 kicks=0 jobs=600 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=193.4 chains=600 chain_kb=337085 max_chain_ms=0.82
+[gsw-chain-seg] lt1k=212568/23794KB lt16k=19200/83371KB ge16k=5100/227484KB
+[gsw-idle] window=5.00 idle_ms=2011.8 waits=600 | <0.1ms 0/0.0ms <1ms 297/115.4ms <4ms 7/17.4ms >=4ms 296/1879.0ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 9:55 10:6
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.80 taken=0.09 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=56 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.80 taken=0.01 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207489 runs 2454.4 ms (culled 35410, kicks 414978) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14700 x 3.40 us, rec 0 x 0.00 us; 7ab32108 nat 73487 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 92100 x 21.99 us, rec 0 x 0.00 us; misc nat 27202 x 5.84 us, rec 0 x 0.00 us; misc by entry: kind11 5100 x 12.44 us kind12 3600 x 6.04 us kind15 14100 x 2.07 us kind16 802 x 4.20 us kind17 300 x 26.92 us kind18 2400 x 9.58 us kind20 900 x 11.04 us;
+[chain-stream] chains=3583 pieces=13971 partial=10389
+[gow-speed-hist] field/10 counts: 9:53 10:8
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.992 under1=51 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.81 taken=0.40 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 7:1 9:54 10:6
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=55 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.81 taken=0.01 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:52 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gs-gl] window=5.00 busy_ms=1216.5 lock_wait_ms=0.6 chunks=5044 clut=420.1ms/16203 begintx=27.8ms/1800 upload=87.4ms/1800 texflush=21.2ms/7200 sync=8.0ms/600 present=113.3ms/300 state=2.3ms/20338 vrun=109.1ms/9600 pad=5.0ms/125497 ?=412.8ms/116130
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=51 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.82 taken=0.15 lag_dropped_ms=0
+[gs-hw-cpu] draw_ms=403.8 stream_ms=110.5 vertices=6332983 draw_calls=18116 pre_ms=79.5 state_ms=11.4 tex_ms=89.4 post_ms=105.6 tex_decodes=0 tex_revalidated=2100 clut_ms=134.1 cluts=16208 clut_kept=600 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2404 barrier_tris=9616 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-stage-run] runs=125720 prims=53100 kicks=6560352 queue_ms=145.4 fast=6211992 check=0 diffs=0
+[gs-hw-present] full=287 collect_only=13 flush_pending_ms=12.7 rest_ms=100.4 readpixels_ms=0.0
+[gs-dk] draws=34144 submits=287 presents=287 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=55.0 state=26388 rt=5904 program=25446 ubo_push=15404 ubo_kb=755 ubo_bind=50292 tex_bind=31052 vtx_state=5087 vtx_buf=5123 barriers=13200
+[gs-dk-time] acquire_ms=42.2 present_submit_ms=53.9 submit_ms=14.8 buf_new=0 buf_reused=49
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=1 allocs=162 slots=163 free_slots=0 ring=0
+[gow-perf] t=65.01 window=5.00 ee_ms=1624.12 vu_ms=2532.37 gs_ms=1364.04 iop_ms=246.62 guest_wait_ms=3129.43 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=60.00 host_hz=0.00 gsq_wait_ms=3.02
+[gsw-split] window=5.00 job_ms=2973.7 vu_ms=2550.3 kick_ms=0.0 vif_ms=423.5 runs=207488 kicks=0 jobs=600 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=192.5 chains=600 chain_kb=337084 max_chain_ms=0.87
+[gsw-chain-seg] lt1k=212552/23793KB lt16k=19200/83371KB ge16k=5100/227484KB
+[gsw-idle] window=5.00 idle_ms=2022.5 waits=600 | <0.1ms 0/0.0ms <1ms 296/113.3ms <4ms 6/12.5ms >=4ms 298/1896.7ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 8:1 9:53 10:7
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.83 taken=0.01 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:55 10:6
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.83 taken=0.12 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207247 runs 2435.4 ms (culled 35331, kicks 414494) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14676 x 3.06 us, rec 0 x 0.00 us; 7ab32108 nat 73293 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 92100 x 21.85 us, rec 0 x 0.00 us; misc nat 27178 x 5.81 us, rec 0 x 0.00 us; misc by entry: kind11 5100 x 12.34 us kind12 3600 x 6.02 us kind15 14100 x 2.06 us kind16 778 x 4.31 us kind17 300 x 26.90 us kind18 2400 x 9.49 us kind20 900 x 11.00 us;
+[chain-stream] chains=3883 pieces=15150 partial=11268
+[gow-speed-hist] field/10 counts: 8:1 9:50 10:10
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=51 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.82 taken=0.14 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:54 10:7
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.85 taken=0.06 lag_dropped_ms=0
+[gs-gl] window=5.00 busy_ms=1214.3 lock_wait_ms=0.6 chunks=5032 clut=417.7ms/16139 begintx=28.1ms/1793 upload=87.3ms/1793 texflush=20.9ms/7175 sync=6.9ms/598 present=115.2ms/300 state=2.3ms/20280 vrun=108.6ms/9568 pad=5.0ms/125035 ?=412.9ms/115696
+[gow-speed-hist] field/10 counts: 6:1 8:1 9:49 10:7 16:1
+[gow-speed] frames=59 wall=1.00 game=0.994 speed=0.994 delta_min=0.0167 delta_max=0.0276
+[gs-hw-cpu] draw_ms=402.3 stream_ms=110.8 vertices=6307207 draw_calls=18045 pre_ms=79.0 state_ms=11.4 tex_ms=88.5 post_ms=105.4 tex_decodes=0 tex_revalidated=2091 clut_ms=133.6 cluts=16119 clut_kept=597 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2385 barrier_tris=9540 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-stage-run] runs=125293 prims=52923 kicks=6535961 queue_ms=141.7 fast=6188786 check=0 diffs=0
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.984 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.51 taken=0.94 lag_dropped_ms=0
+[gs-hw-present] full=289 collect_only=11 flush_pending_ms=14.1 rest_ms=100.9 readpixels_ms=0.0
+[gs-dk] draws=34163 submits=290 presents=290 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=55.0 state=26418 rt=5905 program=25463 ubo_push=15437 ubo_kb=756 ubo_bind=50326 tex_bind=31074 vtx_state=5090 vtx_buf=5126 barriers=13200
+[gs-dk-time] acquire_ms=42.6 present_submit_ms=54.3 submit_ms=14.9 buf_new=0 buf_reused=49
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=1 allocs=162 slots=163 free_slots=0 ring=0
+[gow-perf] t=70.01 window=5.00 ee_ms=1627.26 vu_ms=2535.14 gs_ms=1344.94 iop_ms=245.29 guest_wait_ms=3127.54 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=59.79 host_hz=0.00 gsq_wait_ms=3.17
+[gsw-split] window=5.00 job_ms=2976.0 vu_ms=2553.1 kick_ms=0.0 vif_ms=422.9 runs=206820 kicks=0 jobs=598 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=193.6 chains=598 chain_kb=335968 max_chain_ms=0.86
+[gsw-chain-seg] lt1k=211941/23720KB lt16k=19136/83093KB ge16k=5083/226726KB
+[gsw-idle] window=5.00 idle_ms=2020.4 waits=598 | <0.1ms 0/0.0ms <1ms 297/115.7ms <4ms 6/11.6ms >=4ms 295/1893.1ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gow-speed-hist] field/10 counts: 9:53 10:7
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.52 taken=0.04 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 8:1 9:51 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.52 taken=0.18 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207003 runs 2451.9 ms (culled 35369, kicks 414006) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14675 x 3.12 us, rec 0 x 0.00 us; 7ab32108 nat 73414 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 91793 x 22.08 us, rec 0 x 0.00 us; misc nat 27121 x 5.86 us, rec 0 x 0.00 us; misc by entry: kind11 5083 x 12.58 us kind12 3588 x 6.05 us kind15 14053 x 2.07 us kind16 809 x 4.23 us kind17 299 x 27.04 us kind18 2392 x 9.54 us kind20 897 x 11.06 us;
+[chain-stream] chains=4183 pieces=16323 partial=12141
+[gow-speed-hist] field/10 counts: 9:54 10:6
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.999 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.53 taken=0.01 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 9:52 10:9
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=50 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.54 taken=0.15 lag_dropped_ms=0
+[gs-gl] window=5.00 busy_ms=1216.5 lock_wait_ms=0.6 chunks=5052 clut=419.0ms/16200 begintx=28.0ms/1800 upload=86.7ms/1800 texflush=21.2ms/7200 sync=6.8ms/600 present=115.3ms/300 state=2.4ms/20356 vrun=108.5ms/9600 pad=4.9ms/125466 ?=414.2ms/116095
+[gs-hw-cpu] draw_ms=403.7 stream_ms=111.4 vertices=6329246 draw_calls=18132 pre_ms=79.6 state_ms=11.4 tex_ms=88.4 post_ms=105.7 tex_decodes=0 tex_revalidated=2100 clut_ms=134.7 cluts=16207 clut_kept=601 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2400 barrier_tris=9600 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gs-stage-run] runs=125696 prims=53100 kicks=6556891 queue_ms=146.8 fast=6208603 check=0 diffs=0
+[gow-speed-hist] field/10 counts: 7:1 9:50 10:9
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.994 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.55 taken=0.34 lag_dropped_ms=0
+[gs-hw-present] full=290 collect_only=10 flush_pending_ms=14.4 rest_ms=100.8 readpixels_ms=0.0
+[gow-perf] t=75.01 window=5.00 ee_ms=1626.79 vu_ms=2531.63 gs_ms=1339.16 iop_ms=244.45 guest_wait_ms=3129.86 upload_ms=0.00 host_wait_ms=0.00 guest_flip_hz=59.99 host_hz=0.00 gsq_wait_ms=3.63
+[gsw-split] window=5.00 job_ms=2974.2 vu_ms=2549.3 kick_ms=0.0 vif_ms=424.9 runs=207512 kicks=0 jobs=600 async_wait_ms=0.0 async_waits=0
+[gsw-chain] window=5.00 chain_ms=193.6 chains=600 chain_kb=337090 max_chain_ms=0.90
+[gsw-chain-seg] lt1k=212648/23798KB lt16k=19200/83371KB ge16k=5100/227484KB
+[gsw-idle] window=5.00 idle_ms=2022.1 waits=600 | <0.1ms 0/0.0ms <1ms 296/115.2ms <4ms 5/12.2ms >=4ms 299/1894.7ms
+[gs-stage] window=5.00 full_waits=0 full_ms=0.0
+[gs-dk] draws=34393 submits=291 presents=291 waits=0 wait_ms=0.0 uploads=0 upload_kb=0 textures=162
+[gs-dk-binds] draw_ms=55.3 state=26590 rt=5947 program=25638 ubo_push=15510 ubo_kb=760 ubo_bind=50672 tex_bind=31262 vtx_state=5123 vtx_buf=5159 barriers=13288
+[gs-dk-time] acquire_ms=42.8 present_submit_ms=53.9 submit_ms=14.9 buf_new=0 buf_reused=49
+[gs-dk-img] chunks=1 chunk_mb=32 used_kb=21820 dedicated=0 dedicated_kb=0 garbage=0 allocs=162 slots=163 free_slots=0 ring=0
+[gow-speed-hist] field/10 counts: 9:54 10:7
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.996 under1=52 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.55 taken=0.18 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 8:1 9:51 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.56 taken=0.04 lag_dropped_ms=0
+[vu1nat-run] window=5.00 native 207493 runs 2444.9 ms (culled 35413, kicks 414986) | recompiled 0 runs 0.0 ms + other entries 0 runs 0.0 ms | not offered 0 | decline attempts 0.00 ms | 3d0d1206 nat 14691 x 3.16 us, rec 0 x 0.00 us; 7ab32108 nat 73490 x 3.00 us, rec 0 x 0.00 us; 6df5c750 nat 92100 x 21.91 us, rec 0 x 0.00 us; misc nat 27212 x 5.89 us, rec 0 x 0.00 us; misc by entry: kind11 5100 x 12.74 us kind12 3600 x 6.05 us kind15 14100 x 2.06 us kind16 812 x 4.19 us kind17 300 x 26.93 us kind18 2400 x 9.54 us kind20 900 x 11.01 us;
+[chain-stream] chains=4483 pieces=17497 partial=13015
+[gow-speed-hist] field/10 counts: 9:52 10:8
+[gow-speed] frames=60 wall=1.00 game=1.000 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=61 caught=0 added=0.00 max=0.00 t0_rate=0.998 under1=54 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.57 taken=0.06 lag_dropped_ms=0
+[gow-speed-hist] field/10 counts: 8:1 9:54 10:6
+[gow-speed] frames=61 wall=1.02 game=1.017 speed=1.000 delta_min=0.0167 delta_max=0.0167
+[gow-fclk] reads=60 caught=0 added=0.00 max=0.00 t0_rate=0.997 under1=53 over4=0 paid=0.00 debt=0.00 catchup=1 credit=0.57 taken=0.12 lag_dropped_ms=0
+[gow-fclk-long] fields=4.75 wall_fields=5.29 pre=5.30 added=0.00 vs=4727 ms ee=24 vu=8 gs=5 iop=1 gwait=61 gsq=0 | waits vbs=0 vbe=0 dmac=0 ext=0 alarm=0 dl=0 pace=62
+[gs-gl] window=5.00 busy_ms=1209.7 lock_wait_ms=0.6 chunks=5005 clut=416.3ms/16045 begintx=27.7ms/1783 upload=87.3ms/1783 texflush=21.3ms/7129 sync=6.7ms/594 present=114.2ms/300 state=2.4ms/20160 vrun=108.7ms/9504 pad=5.0ms/124311 ?=410.7ms/115040
+[gs-stage-run] runs=124466 prims=52569 kicks=6493079 queue_ms=154.2 fast=6148193 check=0 diffs=0
+[gs-hw-cpu] draw_ms=401.4 stream_ms=111.3 vertices=6270245 draw_calls=17972 pre_ms=78.4 state_ms=11.3 tex_ms=88.3 post_ms=104.8 tex_decodes=0 tex_revalidated=2084 clut_ms=133.0 cluts=16069 clut_kept=594 park_hits=0 park_adds=0 park_drops=0 parked=0 parked_mb=0.0
+[gs-hw-wrap] barrier_batches=2384 barrier_tris=9536 grouped_batches=0 grouped_tris=0 groups=0 not_flat=0 mixed=0 many=0 big=0 odd=0 formula=0
+[gow-speed-hist] field/10 counts: 6:1 7:1 9:46 10:7 11:1 23:1
+[gow-speed] frames=57 wall=1.00 game=1.002 speed=1.002 delta_min=0.0167 delta_max=0.0667

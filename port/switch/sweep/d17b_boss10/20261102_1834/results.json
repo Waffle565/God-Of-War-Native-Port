@@ -1,0 +1,66 @@
+[
+ {
+  "name": "boss_hydra1",
+  "kind": "boss",
+  "fail": [],
+  "slow": [],
+  "warn": [],
+  "shots": [
+   "boss_hydra1\\shots\\s005_75.jpg",
+   "boss_hydra1\\shots\\s009_135.jpg",
+   "boss_hydra1\\shots\\s013_195.jpg"
+  ],
+  "run_s": 210,
+  "load_s": 59.5,
+  "fps": [
+   48.4,
+   51.3
+  ],
+  "fps_series": [
+   54.4,
+   53.8,
+   50.2,
+   54.0,
+   55.0,
+   52.0,
+   48.4,
+   49.4,
+   49.2,
+   51.2,
+   50.8,
+   51.4,
+   51.4,
+   51.0,
+   51.6,
+   51.0,
+   52.2,
+   50.4,
+   50.6,
+   50.6,
+   50.0,
+   51.4,
+   50.4,
+   49.8,
+   51.8,
+   51.2,
+   52.4,
+   52.0,
+   51.8
+  ],
+  "speed": 0.999,
+  "zones_seen": [
+   "Athn01A",
+   "Athn01B",
+   "?(zone=0)",
+   "Athn01B",
+   "Athn01C",
+   "Athn01B",
+   "Athn01C",
+   "Athn01B",
+   "Athn01C",
+   "Athn01B",
+   "Athn01C",
+   "Athn01B"
+  ]
+ }
+]

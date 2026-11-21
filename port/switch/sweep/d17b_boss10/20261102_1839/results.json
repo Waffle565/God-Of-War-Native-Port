@@ -1,0 +1,26 @@
+[
+ {
+  "name": "boss_clones",
+  "kind": "boss",
+  "fail": [],
+  "slow": [],
+  "warn": [],
+  "shots": [
+   "boss_clones\\gow_warp_1_ATHN08B_0.png",
+   "boss_clones\\shots\\s005_75.jpg",
+   "boss_clones\\shots\\s009_135.jpg",
+   "boss_clones\\shots\\s013_195.jpg"
+  ],
+  "run_s": 210,
+  "load_s": 0.8,
+  "fps": [
+   51.4,
+   58.6
+  ],
+  "speed": 1.0,
+  "zones_seen": [
+   "?(zone=11d99b0",
+   "athn08b"
+  ]
+ }
+]

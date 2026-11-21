@@ -78,3 +78,49 @@ D: is cleaned too: useless material there is deleted, not kept. Deleted from `D:
   identical memory-card images / screenshots inside separate runs; they stay (part of each worktree / run record).
 - `D:\wsl-backup` holds one tar (`ubuntu-20261023.tar`, 9.6 GB, the newest): kept. Folders on D: outside the archive
   belong to the user and are never cleaned. `port/switch/logs/dclean_plan.txt` lists every path.
+
+## 2026-11-21 cleanup (gow1-tidy) - plan, written before anything was moved
+GoW1 is paused (GoW II is the main focus); this pass only touches GoW1 material. Untouched: the GoW II repo, the
+WSL trees and ELFs of GoW II (`/root/src-gow2*`, `src-gpu*`, `src-ee3`, `src-clip`, `src-gstx`, `src-hw`, `*-switch-build`,
+`elf_update_*.elf`, `vu1h`, `vrec`, `g2*`, `ee2-out-*`, `piper-train`, `.debug`), `tools/` (GoW II imports
+switch_ftp.py / switch_bot.py / switch_mtp.py / switch_lib.sh from it), the credentials files, saves and memory cards.
+
+Delete (regenerable or superseded, named by no current step):
+- `ext/PS2Recomp/out/switch` (838 MB): the 2026-10-08 CMake/ninja Switch build of the old PAL tree; the Switch
+  build is done in WSL now (switch-env-setup.md). `ext/PS2Recomp-kl/out/CMakeCache.dbg.bak`.
+- `port/switch/nsp/out/update_boss10`, `update_boss18`: boss-test packages, their checks are recorded
+  (port/switch/sweep/d17b_boss10 / d17b_boss18).
+- WSL: `/root/elf_dips22.keep` (739 MB, the dips22 ELF; no default uses it any more), `/root/k10tl` (k10-era logs),
+  `/root/nvd` (Oct 24 coverage / RAM dumps, named by no doc).
+
+Archive to `D:\Claude Archive\GoW-Archive` (same relative paths):
+- `port/switch/nsp/out/update_dips37c` (second rollback; `update_dips40` stays as the first one).
+- `port/output/`, `port/output-kl/` (PAL generated code of 2026-10-09; the PAL tree ext/PS2Recomp is dormant; or
+  regenerate with port/gow.toml / gow-kl.toml).
+- `port/zones_spd.out`, `port/natiop3_shadow1.txt` (old PC run output), `port/switch/docs/switch.md` (a 2026-10-14
+  draft, superseded by docs/switch.md).
+- WSL: `wsl/root-gow1-20261121.tar.gz` = the GoW1 side trees `/root/src-head`, `src-nv1`, `src-nv2`, `src-vgk9`,
+  `src-vgpu`, `src-boss`, `src-crash`, `src-crash2`, `src-icons`, `src-sws`, `src-h5`, `src-k9base`, `src-iop`,
+  `natvu1x`, the `vu1pregen-*` sets and the patch originals `dips*-orig` / `bugs1-orig` (docs and some scripts name
+  them; untar to `/root` before using one). Kept in WSL: `/root/src-mlang` (the GoW1 Switch tree = default + kx1 + ntx),
+  `ntx-orig`, `saves-orig`, `dt`, `nsp-tools`.
+
+Commit (useful, small, text; no private addresses inside, checked): `port/switch/nsp/make_update_to.sh`,
+`port/natiop3_gate.sh`, `port/natiop4_gate.sh`, `port/vu1cyc|vu1disp|vu1fast|vu1jr/` (scripts of the archived
+worktrees, storage.md above), `port/switch/gltest/`, `port/switch/fogenv/`, `port/switch/logs/clean2_plan.txt`,
+the text results (txt/log/json/md) of the current-default checks `port/switch/logs/chk40`, `d18`, `saves_test` and
+`port/switch/sweep/boot_dips40*`, `mov_dips40*`, `c40l_*`, `d17l_*`, `d17b_*`.
+
+Keep in place, git-ignored (user data, game code or referenced by docs/scripts): `Account icons/` (user images),
+`log switch/` (the user's console logs, tools/switch_log_summary.py), `port/switch/boss_cards/` (cards for
+tools/switch_sweep.py), `port/switch/saves_backup/`, `port/switch/icons/`, `port/vu1_micro/` and `port/iop_mods/`
+(dumped game code named by the VU1 / IOP docs), `port/switch/logs/default_env/` (written by tools/switch_default.sh),
+and the screenshots (jpg/png) of console runs under `port/switch/sweep/` and `port/switch/logs/` (the result text is
+committed; screenshots already tracked stay tracked).
+
+Kept, not touched: the console packages `update_dips40s` (default), `update_dips40` (rollback), `update_dips41`
+(kx1 candidate, not installed), `lang_nx2/`; all five ext worktrees (each has unmerged commits or edits, see above);
+`ext/PS2Recomp-kl/out/build-pc` (the PC oracle build used by the PC tools); `disc/`, `disc-usa/`, `iso-usa/`, `ref/`,
+`dist/` (game data / references / PC release).
+Note: the WSL disk `ext4.vhdx` is not sparse, so space freed inside WSL is not returned to C: until the disk is
+compacted (needs `wsl --shutdown`, i.e. no agent running; `Optimize-VHD` or `diskpart compact vdisk`).

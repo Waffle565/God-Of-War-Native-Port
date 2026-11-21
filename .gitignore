@@ -37,3 +37,19 @@ gemini-work/requests/dis/
 # FTP login of the console (sys-ftpd), local only
 port/switch/ftp_cred.txt
 port/switch/bot_ip.txt
+
+# User data and dumped game code kept in place (docs/storage.md)
+Account icons/
+log switch/
+port/switch/boss_cards/
+port/switch/saves_backup/
+port/switch/icons/
+port/vu1_micro/
+port/iop_mods/
+*.mcd
+# Console run output: the result text is committed, screenshots stay local (already tracked ones stay tracked)
+port/switch/logs/default_env/
+port/switch/sweep/**/*.jpg
+port/switch/sweep/**/*.png
+port/switch/logs/**/*.jpg
+port/switch/logs/**/*.png

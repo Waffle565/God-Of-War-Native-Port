@@ -1,0 +1,28 @@
+[
+ {
+  "name": "PAND02B",
+  "kind": "level",
+  "fail": [],
+  "slow": [],
+  "warn": [
+   "Kratos died after the warp (fall from the warp point)"
+  ],
+  "shots": [
+   "PAND02B\\gow_warp_1_PAND02B_0.png",
+   "PAND02B\\shots\\s004_60.jpg",
+   "PAND02B\\shots\\s007_105.jpg",
+   "PAND02B\\shots\\s010_150.jpg"
+  ],
+  "run_s": 150,
+  "load_s": 1.4,
+  "fps": [
+   49.0,
+   52.4
+  ],
+  "speed": 0.999,
+  "zones_seen": [
+   "Athn01A",
+   "Pand02B"
+  ]
+ }
+]

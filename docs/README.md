@@ -19,7 +19,9 @@ The user wants the game **totally playable**; work continues until then. Game da
 
 | File | Contents |
 |---|---|
-| [status.md](status.md) | Where the port stands right now, the active task, the ordered next steps. **Read first.** |
+| [status.md](status.md) | Where the port stands right now (console default, PC build), what is open, how to resume. **Read first.** |
+| [history/](history/) | Dated session handoffs moved unchanged out of status.md (status-2026-10.md, status-2026-11.md) and the finished 2026-10-13 standby notes (standby-2026-10-13/). |
+| [performance.md](performance.md) | Speed work toward 60 fps (PC and Switch): baseline, levers, measurements, per-package changes, the latest perf handoff. |
 | [build-and-run.md](build-and-run.md) | Toolchain, recompile pipeline, build configurations and their cost, how to run, PC release folder, tools. |
 | [diagnostics.md](diagnostics.md) | Debug env vars, trace tools and the debugging methods that worked. |
 | [benchmark.md](benchmark.md) | Deterministic fight benchmark (`GOW_BENCH`): fixed frame step + seed + per-frame pad script, console runner, per-scene report. |
@@ -56,16 +58,19 @@ The user wants the game **totally playable**; work continues until then. Game da
       docs/                this documentation
       iso-usa/             the USA ISO (tools/zones.py, perf_run.sh); other ISOs are archived on D: (storage.md)
       disc/                all 16 disc files extracted + .disc_layout/.disc_meta + imgui.ini (runtime cwd)
-      port/gow.toml        recompiler config        port/functions.csv  function map (tools/find_functions.py)
-      port/output/         generated C++ (regenerated, never edited)
-      port/overrides/      game-specific runtime code (god_of_war_overrides.cpp)
-      port/*.log, *.png    run logs / screenshots (scratch)
-      disc-usa/            USA disc extracted + IOP_MOD/ + Mcd001.ps2 (copy of the user's card)
-      ext/PS2Recomp-kl/    PS2Recomp worktree with KIexster's 68 patches (USA primary target)
-      ref/                 reference material: proto/ (Hydra Battle demo prototype), pcsx2/ (PCSX2 2.8.2)
-      tools/               project scripts (see build-and-run.md)
-      ext/PS2Recomp/       PS2Recomp clone with our (uncommitted) changes
-      LOG.md               pointer to these docs
+      port/gow.toml        PAL recompiler config    port/functions.csv  function map (tools/find_functions.py)
+      port/usa/            USA recompiler configs (recomp*.toml)   port/output-usa/  generated C++ (never edited)
+      port/overrides-usa/  game-specific runtime code of the USA build (port/overrides/: the PAL one)
+      port/switch/         Switch build: patches (*.patch on /root/src-mlang), nsp/ (packaging; nsp/out/ = console
+                           packages), sweep/ + logs/ (console run records), boss_cards/, saves_backup/ (user saves)
+      port/vu1*/, ...      scripts and records of earlier work trees (storage.md)
+      disc-usa/            USA disc extracted + IOP_MOD/ + play.mcd, Mcd001.ps2 (copies of the user's card)
+      ext/PS2Recomp-kl/    PS2Recomp worktree, branch gow-usa-kl (USA PC runtime); -switch, -vu1gpu, -vu1disp: the
+                           Switch branches (switch-env-setup.md); ext/PS2Recomp/: the repository (old PAL tree)
+      ref/                 reference material: pcsx2/, pcsx2-src/, citron/, other-recomp-git/ (KIexster), saves/
+      tools/               project scripts (build-and-run.md); GoW II's scripts import switch_ftp/bot/mtp/lib from here
+      dist/                PC release folder (data/ = hard links to disc-usa/)
+      README.md            the GitHub page
 
 ## Rules for working on this project
 
@@ -74,4 +79,5 @@ The user wants the game **totally playable**; work continues until then. Game da
 - Prefer generic fixes in PS2Recomp (runtime/IOP/recompiler) over game hacks; game-specific code goes only in
   `port/overrides/god_of_war_overrides.cpp` and is documented in game-internals.md.
 - Never run two builds of `out/build` at the same time (they corrupt each other; see build-and-run.md).
-- performance.md — speed work toward 60 fps: baseline, levers, measurements
+- status.md holds only the current state; when a session ends, its dated handoff goes into the newest
+  history/status-YYYY-MM.md and status.md is updated to the new state.

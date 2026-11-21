@@ -1,0 +1,18 @@
+==> /root/vu1h/b_q1.log <==
+-rwxr-xr-x 1 root root 22697712 Nov  2 18:49 /root/vu1h/q1
+
+==> /root/vu1h/b_q1a.log <==
+-rwxr-xr-x 1 root root 19026352 Nov  2 18:51 /root/vu1h/q1a
+diff x86: 0
+diff a64: 0
+diff fd: 0
+[vu1nat-nat] native vs oracle: packets differ 0, memory differs 0, registers differ 2; next run changed 0 of 2 tested
+[vu1nat-nat] native vs oracle: packets differ 0, memory differs 0, registers differ 3; next run changed 0 of 3 tested
+[vu1nat-nat] run 1741: packets ok (3920 / 3920 B), mem qw differ 1, regs:
+[vu1nat-nat] native vs oracle: packets differ 0, memory differs 1, registers differ 0; next run changed 0 of 1 tested
+[vu1nat-nat] native vs oracle: packets differ 0, memory differs 0, registers differ 1; next run changed 0 of 1 tested
+diff a64: 56
+EXACT_DONE
+diff x86 exact vs n1: 0
+diff a64 exact vs n1: 0
+HB17_DONE

@@ -1,0 +1,6 @@
+[sweep] package update_dips40s
+[sweep] 15:32:30 movies_SEMO01
+[sweep] movies_SEMO01 PASS  
+[sweep] default restored
+[sweep] exefs md5 a9bd347c = default
+[sweep] report port/switch/sweep/mov_dips40s\20261106_1532\report.md

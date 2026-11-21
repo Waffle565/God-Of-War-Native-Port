@@ -1,0 +1,21 @@
+transfer: ftp
+29807260 bytes -> atmosphere/contents/0100D0D0600A0000/exefs/main
+992 bytes -> atmosphere/contents/0100D0D0600A0000/exefs/main.npdm
+239 bytes -> switch/gow/env.txt
+122862 bytes -> port/switch/sweep/boot_dips40s/boot1/log.txt
+boot1: 0 error-like lines, 1411 lines
+239 bytes -> switch/gow/env.txt
+122968 bytes -> port/switch/sweep/boot_dips40s/boot2/log.txt
+boot2: 0 error-like lines, 1412 lines
+239 bytes -> switch/gow/env.txt
+122971 bytes -> port/switch/sweep/boot_dips40s/boot3/log.txt
+boot3: 0 error-like lines, 1412 lines
+239 bytes -> switch/gow/env.txt
+122931 bytes -> port/switch/sweep/boot_dips40s/boot4/log.txt
+boot4: 0 error-like lines, 1412 lines
+transfer: ftp
+29807260 bytes -> atmosphere/contents/0100D0D0600A0000/exefs/main
+992 bytes -> atmosphere/contents/0100D0D0600A0000/exefs/main.npdm
+239 bytes -> switch/gow/env.txt
+console default: update_dips40s + env.txt (FAILGT=1)
+BOOT_DONE

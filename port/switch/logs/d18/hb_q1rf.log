@@ -1,0 +1,18 @@
+## q1r
+diff x86: 0
+diff a64: 0
+diff fd: 0
+[vu1nat-nat] native vs oracle: packets differ 0, memory differs 0, registers differ 2; next run changed 0 of 2 tested
+[vu1nat-nat] native vs oracle: packets differ 0, memory differs 0, registers differ 3; next run changed 0 of 3 tested
+[vu1nat-nat] run 1741: packets ok (3920 / 3920 B), mem qw differ 1, regs:
+[vu1nat-nat] native vs oracle: packets differ 0, memory differs 0, registers differ 1; next run changed 0 of 1 tested
+HB17_DONE
+## q1f
+diff x86: 0
+diff a64: 0
+diff fd: 0
+[vu1nat-nat] native vs oracle: packets differ 0, memory differs 0, registers differ 2; next run changed 0 of 2 tested
+[vu1nat-nat] native vs oracle: packets differ 0, memory differs 0, registers differ 3; next run changed 0 of 3 tested
+[vu1nat-nat] run 1741: packets ok (3920 / 3920 B), mem qw differ 1, regs:
+[vu1nat-nat] native vs oracle: packets differ 0, memory differs 0, registers differ 1; next run changed 0 of 1 tested
+HB17_DONE

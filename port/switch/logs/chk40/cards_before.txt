@@ -1,0 +1,9 @@
+== <uid>
+-rw-rw-rw- 1 3DS 3DS 7 Jan 25 2025 user.txt
+== <uid>
+-rw-rw-rw- 1 3DS 3DS 8650752 Jan 25 2025 play.mcd
+-rw-rw-rw- 1 3DS 3DS 10 Jan 25 2025 user.txt
+== <uid>
+-rw-rw-rw- 1 3DS 3DS 8650752 Jan 25 2025 play.mcd
+-rw-rw-rw- 1 3DS 3DS 6 Jan 25 2025 user.txt
+-rw-rw-rw- 1 3DS 3DS 8650752 Jan 24 2025 play.mcd

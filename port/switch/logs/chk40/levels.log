@@ -1,0 +1,20 @@
+=== lev ATHN06C dips37c 15:47:19
+[sweep] ATHN06C PASS  
+[sweep] exefs md5 a9bd347c = default
+=== lev ATHN06C dips40s 15:51:36
+[sweep] ATHN06C PASS  
+[sweep] exefs md5 a9bd347c = default
+=== lev ATHN01D dips37c 15:55:49
+[sweep] ATHN01D PASS  
+[sweep] exefs md5 a9bd347c = default
+=== lev ATHN01D dips40s 16:00:37
+[sweep] ATHN01D PASS  
+[sweep] exefs md5 a9bd347c = default
+=== lev PAND02B dips37c 16:05:25
+[sweep] PAND02B PASS Kratos died after the warp (fall from the warp point) 
+[sweep] exefs md5 a9bd347c = default
+=== lev PAND02B dips40s 16:10:15
+[sweep] PAND02B PASS Kratos died after the warp (fall from the warp point) 
+[sweep] exefs md5 a9bd347c = default
+=== stop before ATRET01B dips37c 16:15:04
+=== done 16:15:04
