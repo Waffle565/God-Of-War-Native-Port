@@ -178,3 +178,24 @@ D: archive: reorganized into the layout at the top of this file (`gamedata\gow1|
 of one copy (5.1 GB); two empty folders removed. D: free 80.5 -> 83.8 GB (after +1.75 GB of new WSL tars). Outside the
 archive, left alone (the user's): `D:\Games\` (210 GB), `D:\3uTools9\` (3.3 GB), `D:\wsl-backup\ubuntu-20261023.tar`
 (8.9 GB, the only WSL backup).
+
+## disk-c2 pass (2026-11-28): C: at 53-60 GB free, WSL compaction script
+Free before -> after (without compaction): C: ~58 -> 81 GB, D: 75 -> 69 GB. WSL ext4 used 102 -> 78 GB; the VHDX
+(189.9 GB) is not compacted yet: the GoW II script `port/hw/wsl_compact.ps1` does it (busy check, optional safe
+cleanup, `wsl --shutdown`, optional `--resize`, diskpart compact, `--set-sparse`), documented in the GoW II repo's
+docs/wsl.md. It needs admin and stops WSL, so it is run by the user when no agent works; it should give back ~110 GB.
+Proposed max size: `-MaxSize 200GB`.
+- WSL, deleted: `/root/gpu13-switch-build` (17 GB, build tree of the merged gow2-gpu16 / gpu17 lineage; `src-gpu13`
+  stays), `/root/vu1h/obj_*` (119 object dirs, 3.7 GB) + `*.dis` disassembly listings (1 GB) + sed temp files (the
+  harness binaries stay), `/tmp` entries older than 2 days (old ELF copies, `.s`, `.rec`, `.bin` dumps; the Piper
+  `*.onnx` voices kept), apt cache; then `fstrim`.
+- WSL, kept (in use or named by scripts): `mile-switch-build` (default builder + meshcpu agent), `gpu20-switch-build`
+  (status.md recipe), `gow2-iop-build` (tools/switch/build_iop_sw.sh), `gow2-switch-build`, `g2sw`, the four ELFs
+  (sh24 default, sh20, gpu25b, mcpu1), `piper-train` + `.cache/uv` (the user's).
+- Windows `%TEMP%`: everything older than 2 days deleted (10.7 GB) except `%TEMP%\claude`; there only session folders
+  with no file newer than 7 days were removed (the current ones untouched); 17.2 GB in all.
+- GoW II repo, archived to `D:\Claude Archive\GoW-Archive\gow2\port\...` (same relative paths, 6.0 GB, 309 entries):
+  run output with no file newer than 2 days in `port/gen/shots` + `runs` (shared tee.sh output), `port/gpu17/runs` +
+  `shots`, `port/cmp/runs` + `shots`. Untouched: `port/fullcheck`, `port/pcsx2cmp` (FC_* runs and the menucheck
+  runners `bin_*`), `port/meshcpu`, `ext/PS2Recomp-gen`, `ext/PS2Recomp-cmp` (gow2-full, fullcheck's build), the
+  console packages, cards, docs.
