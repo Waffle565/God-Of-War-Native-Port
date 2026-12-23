@@ -50,7 +50,7 @@ The user wants the game **totally playable**; work continues until then. Game da
 | [storage.md](storage.md) | What is kept in the repo folder vs the HDD archive `D:\Claude Archive\GoW-Archive` (game archives, ISOs, regional discs, old runs/logs/packages) and the cleanup policy. |
 | [credits.md](credits.md) | Code taken from other ports (KIexster/god-of-war-recomp): which of his patches, what they fix, where they went. |
 | [prior-work-web.md](prior-work-web.md) | ps2-web-recomp (snuri00, GoW II in the browser) compared fix by fix with our runtime: what we lack, what applies to GoW1. |
-| [gow2-port-back.md](gow2-port-back.md) | Audit (2026-11-28): which GoW II native work (GS exactness fixes, GS thread on the GPU, EE register locals, bit-exact VU1, packet path, GPU mesh families, console / PC locks) applies to GoW1, runtime divergence (gow1-switch is an ancestor of gow2-switch), effort / risk / benefit and the recommended order. |
+| [gow2-port-back.md](gow2-port-back.md) | Audit (2026-11-28): which GoW II native work (GS exactness fixes, GS thread on the GPU, EE register locals, bit-exact VU1, packet path, GPU mesh families, console / PC locks) applies to GoW1, runtime divergence (gow1-switch is an ancestor of gow2-switch), effort / risk / benefit and the recommended order; section 7: what was ported (2026-12-23: runtime pools + invocation stacks moved out of the game heap into the EE kernel area with the `[rt-mem]` guard, the IRX code census `GOW_IRX_CENSUS`; GoW1's own kernel-area writes; the Switch test package and the queued PC / console checks). |
 | [gemini-helper.md](gemini-helper.md) | Read-only helper agent (`agy`/Gemini) to offload log/dump analysis: when and how to call it. |
 
 ## Project layout

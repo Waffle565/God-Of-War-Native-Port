@@ -1,0 +1,569 @@
+diff --git a/ps2xIOP/src/emulator/iop_emulator.cpp b/ps2xIOP/src/emulator/iop_emulator.cpp
+index b1dcad0..4faa485 100644
+--- a/ps2xIOP/src/emulator/iop_emulator.cpp
++++ b/ps2xIOP/src/emulator/iop_emulator.cpp
+@@ -476,6 +476,7 @@ namespace ps2x::iop::detail
+                 return false;
+             if (cpu.pc == kThreadReturnSentinel || cpu.pc == kCallReturnSentinel)
+             {
++                censusInInterp = false;
+                 cpu.stopped = true;
+                 return false;
+             }
+@@ -508,10 +509,13 @@ namespace ps2x::iop::detail
+                     importDispatchSeconds += std::chrono::duration<double>(std::chrono::steady_clock::now() - dispatchStart).count();
+                 ++totalInstructions;
+                 ++totalCycles;
++                if (irxCensus)
++                    censusImport(*import, cpu.gpr[31]);
+                 if (disposition == ImportDisposition::JumpToGuest)
+                     return true;
+                 cpu.pc = cpu.gpr[31];
+                 cpu.branchPending = false;
++                censusResume = physicalAddress(cpu.pc);
+                 return !cpu.stopped;
+             }
+ 
+@@ -524,6 +528,8 @@ namespace ps2x::iop::detail
+                     cpu.gpr[0] = 0u;
+                     cpu.pc = cpu.gpr[31];
+                     cpu.branchPending = false;
++                    censusResume = physicalAddress(cpu.pc);
++                    censusInInterp = false;
+                     ++totalInstructions;
+                     ++totalCycles;
+                     return !cpu.stopped;
+@@ -537,7 +543,11 @@ namespace ps2x::iop::detail
+                 for (const NativeRange &range : nativeRanges)
+                     if (physical >= range.lo && physical < range.hi)
+                     {
++                        if (irxCensus && physical != censusResume)
++                            censusEntry(range.lo, range.hi, range.module->name, physical, cpu.gpr[31]);
+                         const uint32_t executed = range.module->run(cpu, memory, nativeBudget);
++                        censusResume = physicalAddress(cpu.pc);
++                        censusInInterp = false;
+                         if (executed == 0u)
+                             break;
+                         totalInstructions += executed;
+@@ -548,6 +558,13 @@ namespace ps2x::iop::detail
+                     }
+             }
+             ++interpretedInstructions;
++            if (irxCensus && !censusInInterp)
++            {
++                censusInInterp = true;
++                const uint32_t physical = physicalAddress(cpu.pc);
++                if (physical != censusResume)
++                    censusInterpEntry(physical, cpu.gpr[31]);
++            }
+ 
+             // GOW-Port: muestreo del PC del IOP (PS2X_IOP_PC_EVERY=<instrucciones>), leido una vez al crear el IOP.
+             if (pcEvery != 0ULL && totalInstructions % pcEvery == 0ULL)
+@@ -1120,6 +1137,147 @@ namespace ps2x::iop::detail
+         std::vector<NativeRange> nativeRanges;
+         std::unordered_map<uint32_t, const IopNativeOverride *> nativeOverrides; // physical address -> handler
+ 
++        // GOW-Port (gow1-irxcensus, GoW II's IRXCODE judge adapted, GoW1 docs/gow2-port-back.md "Ported"): which IRX
++        // code GoW1 still runs. GoW1's IOP runs 989snd / SMPD / the drivers as IRX code compiled ahead of time
++        // (src/native/iopn_*.cpp), with native C++ only for LIBSD / mc2_d / sio2 (iop_native_overrides.cpp); code with no
++        // compiled form goes through the interpreter. Nothing here can hang the way GoW II's PS2X_IOP_NO_IRX build did
++        // (no IRX body = a stopped call), so GoW II's fail-soft (gow2-iopnat dd78ee5 `irxReachedAt`) has no GoW1
++        // counterpart yet: it comes with the GoW II runtime. GOW_IRX_CENSUS=1 (or PS2X_IOP_NATIVE_STATS=1) counts
++        //  - entries: compiled IRX code entered at a function start (a JAL target of the module, or $ra outside the
++        //    module: RPC server functions, thread entries, callbacks, interrupt handlers), not the resumes after an
++        //    import / budget slice; `jal=0` marks an entry that is no JAL target (pointer-called, or an interrupt return);
++        //  - imports: per calling function (the module's JAL target at or below the call's $ra) and import;
++        //  - interpreted: entries into IRX code with no compiled form.
++        // Each new key is logged once (`[irx-census] new ...`, at most 2048), the cumulative table every 60 s
++        // (`[irx-census] table`). Off: no cost but one predictable branch per IOP step.
++        const bool irxCensus = [] {
++            const char *v = std::getenv("GOW_IRX_CENSUS");
++            if (v)
++                return v[0] != '0';
++            return std::getenv("PS2X_IOP_NATIVE_STATS") != nullptr;
++        }();
++        uint32_t censusResume = 0xFFFFFFFFu; // physical pc where the last native / host step left off (a resume, not an entry)
++        bool censusInInterp = false;
++        struct CensusModule
++        {
++            std::string name;
++            uint32_t lo = 0, hi = 0;
++            std::vector<uint32_t> functions; // sorted JAL targets inside [lo, hi)
++        };
++        std::map<uint32_t, CensusModule> censusModules; // by lo
++        std::map<std::string, uint64_t> censusCounts;   // key -> count (cumulative)
++        unsigned censusNewLogged = 0;
++        std::chrono::steady_clock::time_point censusLast = std::chrono::steady_clock::now();
++
++        CensusModule *censusModule(uint32_t physical)
++        {
++            auto it = censusModules.upper_bound(physical);
++            if (it == censusModules.begin())
++                return nullptr;
++            --it;
++            return physical < it->second.hi ? &it->second : nullptr;
++        }
++        CensusModule &censusAddModule(const std::string &name, uint32_t lo, uint32_t hi)
++        {
++            CensusModule &m = censusModules[lo];
++            if (m.name == name && m.hi == hi)
++                return m;
++            m = CensusModule{name, lo, hi, {}};
++            for (uint32_t a = lo; a + 4u <= hi; a += 4u)
++            {
++                const uint32_t w = memory.read32(a);
++                if ((w >> 26) == 3u)
++                {
++                    const uint32_t t = ((a + 4u) & 0xF0000000u) | ((w & 0x03FFFFFFu) << 2);
++                    if (t >= lo && t < hi)
++                        m.functions.push_back(t);
++                }
++            }
++            std::sort(m.functions.begin(), m.functions.end());
++            m.functions.erase(std::unique(m.functions.begin(), m.functions.end()), m.functions.end());
++            return m;
++        }
++        void censusCount(std::string key)
++        {
++            uint64_t &n = censusCounts[key];
++            if (n++ == 0u && censusNewLogged < 2048u)
++            {
++                ++censusNewLogged;
++                log(LogLevel::Info, "[irx-census] new " + key);
++            }
++            const auto now = std::chrono::steady_clock::now();
++            if (now - censusLast >= std::chrono::seconds(60))
++            {
++                censusLast = now;
++                std::vector<std::pair<uint64_t, const std::string *>> rows;
++                for (const auto &[k, c] : censusCounts)
++                    rows.emplace_back(c, &k);
++                std::sort(rows.begin(), rows.end(), [](const auto &a, const auto &b) { return a.first > b.first; });
++                std::ostringstream out;
++                out << "[irx-census] table keys=" << rows.size();
++                log(LogLevel::Info, out.str());
++                for (size_t i = 0; i < rows.size() && i < 400u; ++i)
++                {
++                    std::ostringstream row;
++                    row << "[irx-census]   " << rows[i].first << ' ' << *rows[i].second;
++                    log(LogLevel::Info, row.str());
++                }
++            }
++        }
++        static std::string censusHex(uint32_t v)
++        {
++            char b[16];
++            std::snprintf(b, sizeof(b), "0x%x", v);
++            return b;
++        }
++        std::string censusWhere(uint32_t physical)
++        {
++            if (const CensusModule *m = censusModule(physical))
++                return m->name + "+" + censusHex(physical - m->lo);
++            for (const auto &[id, module] : modules)
++            {
++                const uint32_t lo = physicalAddress(module.base);
++                if (physical >= lo && physical < lo + module.size)
++                    return module.name + "+" + censusHex(physical - lo);
++            }
++            if (physical == (kCallReturnSentinel & 0x1FFFFFFFu) || physical == (kThreadReturnSentinel & 0x1FFFFFFFu))
++                return "host";
++            return censusHex(physical);
++        }
++        void censusEntry(uint32_t lo, uint32_t hi, const char *name, uint32_t physical, uint32_t ra)
++        {
++            CensusModule *m = censusModule(physical);
++            if (!m)
++                m = &censusAddModule(name, lo, hi);
++            const uint32_t raPhys = physicalAddress(ra);
++            const bool jal = std::binary_search(m->functions.begin(), m->functions.end(), physical);
++            if (!jal && raPhys >= m->lo && raPhys < m->hi)
++                return; // a resume inside a function of this module (interrupt return, scheduler switch)
++            censusCount("entry " + m->name + "+" + censusHex(physical - m->lo) + (jal ? " jal=1" : " jal=0") + " from " +
++                        (ra == kCallReturnSentinel || ra == kThreadReturnSentinel ? std::string("host") : censusWhere(raPhys)));
++        }
++        void censusImport(const IopImportCall &import, uint32_t ra)
++        {
++            const uint32_t raPhys = physicalAddress(ra);
++            CensusModule *m = censusModule(raPhys);
++            if (!m)
++            {
++                for (const NativeRange &range : nativeRanges)
++                    if (raPhys >= range.lo && raPhys < range.hi)
++                        m = &censusAddModule(range.module->name, range.lo, range.hi);
++                if (!m)
++                    return; // an import called from interpreted code is counted by its interpreted entry
++            }
++            auto f = std::upper_bound(m->functions.begin(), m->functions.end(), raPhys - 8u);
++            const std::string fn = f == m->functions.begin() ? std::string("?") : censusHex(*(f - 1) - m->lo);
++            censusCount("import " + m->name + "+" + fn + " " + import.library + ":" + std::to_string(import.ordinal));
++        }
++        void censusInterpEntry(uint32_t physical, uint32_t ra)
++        {
++            censusCount("interpreted " + censusWhere(physical) + " from " +
++                        (ra == kCallReturnSentinel || ra == kThreadReturnSentinel ? std::string("host") : censusWhere(physicalAddress(ra))));
++        }
++
+         // IopNativeServices (for the native IRX overrides)
+         void callGuestLater(uint32_t function, uint32_t gp, uint32_t a0, uint32_t a1, uint64_t delayCycles) override
+         {
+diff --git a/ps2xRuntime/src/lib/Kernel/EeScheduler.cpp b/ps2xRuntime/src/lib/Kernel/EeScheduler.cpp
+index ab55a4e..c151e32 100644
+--- a/ps2xRuntime/src/lib/Kernel/EeScheduler.cpp
++++ b/ps2xRuntime/src/lib/Kernel/EeScheduler.cpp
+@@ -11,6 +11,9 @@
+ #include <limits>
+ #include <stdexcept>
+ 
++// gow2-ram (ps2_runtime.cpp): map of the runtime's own EE RAM (kernel area) + invocation stack canary check
++void ps2RuntimeCheckGuestAreas(uint8_t *rdram);
++
+ extern std::atomic<uint32_t> g_gowCurFn;
+ std::atomic<uint64_t> g_gowWaitNs[8], g_gowWaitCnt[8]; // GOW_EE_SAMPLE: EE idle waits by wake-up cause (EeEventType, 6 = deadline, 7 = pacing sleep) // ps2_runtime.cpp (GOW_EE_SAMPLE)
+ 
+@@ -2189,6 +2192,8 @@ void EeScheduler::processEvent(const EeEvent &event)
+         ps2_gs_display::latchDisplay(m_runtime.memory()); // what this field scans out, before the VBlank handler rewrites it
+         ++m_vsyncTick;
+         m_runtime.memory().gs().vsyncTick.store(m_vsyncTick, std::memory_order_release);
++        if ((m_vsyncTick & 15u) == 0u)
++            ps2RuntimeCheckGuestAreas(m_rdram); // gow2-ram: runtime EE RAM map + invocation stack canaries
+         if ((m_vsyncTick & 1u) != 0u)
+         {
+             m_runtime.memory().gs().csr.fetch_or(0x2000ull, std::memory_order_acq_rel);
+diff --git a/ps2xRuntime/src/lib/Kernel/Syscalls/Helpers/State.h b/ps2xRuntime/src/lib/Kernel/Syscalls/Helpers/State.h
+index d6b7549..711ff43 100644
+--- a/ps2xRuntime/src/lib/Kernel/Syscalls/Helpers/State.h
++++ b/ps2xRuntime/src/lib/Kernel/Syscalls/Helpers/State.h
+@@ -242,21 +242,31 @@ inline std::filesystem::path g_host_cwd;
+ inline std::filesystem::path g_cdrom_cwd;
+ inline std::string g_ps2_cwd_device = "host0";
+ 
++// GOW-Port (gow2-fullcheck5): the runtime's own guest pools (RPC packets, dummy RPC server descriptors, TLS, boot
++// mode) live in the EE kernel area (0x30000-0x61000: zero in the GoW II RAM dumps, the game cannot use kernel RAM).
++// They were at 0x01F00000-0x01F31000, inside the game's own memory: GoW II keeps level data there, so a dummy server
++// descriptor's `buf` became game data and sceSifCallRpc copied 989snd's command buffer to it (RHOD50: into a VIF1
++// packet at 0xE7015F -> garbage VIFcodes, EE waits forever at 0x186e94), and the port wrote the descriptor fields
++// (client, rpc_number, recvbuf, ...) into game data.
++// GoW1 (gow1-pools, GoW1 docs/gow2-port-back.md "Ported"): same defect, GoW1's game heap runs from the .bss end
++// 0x35E3A8 to 0x1FF7FF8, so 0x01F00000-0x01F31000 was heap. GoW1's own kernel-area writes (static scan of
++// SCUS_973.99: the SDK init's Copy syscalls 0x299610 / 0x2997a0 / 0x2997b8 / 0x29a9b0) are 0x74000-0x747A8,
++// 0x75000-0x75330, 0x76000-0x76740 and 0x82000-0x82028: none in 0x30000-0x61000.
+ static constexpr uint32_t kRpcPacketSize = 64;
+-static constexpr uint32_t kRpcPacketPoolBase = 0x01F00000;
++static constexpr uint32_t kRpcPacketPoolBase = 0x00030000;
+ static constexpr uint32_t kRpcPacketPoolBytes = 0x00010000;
+ static constexpr uint32_t kRpcPacketPoolCount = kRpcPacketPoolBytes / kRpcPacketSize;
+-static constexpr uint32_t kRpcServerPoolBase = 0x01F10000;
++static constexpr uint32_t kRpcServerPoolBase = 0x00040000;
+ static constexpr uint32_t kRpcServerPoolBytes = 0x00010000;
+ static constexpr uint32_t kRpcServerStride = 0x80;
+ static constexpr uint32_t kRpcServerPoolCount = kRpcServerPoolBytes / kRpcServerStride;
+ 
+-static constexpr uint32_t kTlsPoolBase = 0x01F20000;
++static constexpr uint32_t kTlsPoolBase = 0x00050000;
+ static constexpr uint32_t kTlsPoolBytes = 0x00010000;
+ static constexpr uint32_t kTlsBlockSize = 0x100;
+ static constexpr uint32_t kTlsPoolCount = kTlsPoolBytes / kTlsBlockSize;
+ 
+-static constexpr uint32_t kBootModePoolBase = 0x01F30000;
++static constexpr uint32_t kBootModePoolBase = 0x00060000;
+ static constexpr uint32_t kBootModePoolBytes = 0x00001000;
+ 
+ static constexpr uint32_t kSifRpcModeNowait = 0x01;
+diff --git a/ps2xRuntime/src/lib/Kernel/Syscalls/RPC.cpp b/ps2xRuntime/src/lib/Kernel/Syscalls/RPC.cpp
+index 22a021f..f0edaaf 100644
+--- a/ps2xRuntime/src/lib/Kernel/Syscalls/RPC.cpp
++++ b/ps2xRuntime/src/lib/Kernel/Syscalls/RPC.cpp
+@@ -612,6 +612,13 @@ namespace ps2_syscalls
+                 {
+                     rpcCopyToRdram(rdram, receiveBuffer, sendBuf, std::min(sendSize, receiveSize));
+                     copiedFallback = true;
++                    static unsigned shownCopy = 0; // gow2-fullcheck5 (diagnostic): the unhandled-call fallback copy
++                    if (shownCopy < 8u)
++                    {
++                        ++shownCopy;
++                        std::fprintf(stderr, "[rpc-fallback] sid=%x fn=%x unhandled: send %08x+%x copied to recv %08x+%x\n", sid,
++                                     rpcNum, sendBuf, sendSize, receiveBuffer, receiveSize);
++                    }
+                 }
+                 else if (!handled)
+                 {
+diff --git a/ps2xRuntime/src/lib/ps2_iop_host.cpp b/ps2xRuntime/src/lib/ps2_iop_host.cpp
+index c4861b6..da390a0 100644
+--- a/ps2xRuntime/src/lib/ps2_iop_host.cpp
++++ b/ps2xRuntime/src/lib/ps2_iop_host.cpp
+@@ -9,6 +9,8 @@
+ #include "ps2_iop_thread.h"
+ 
+ #include <algorithm>
++#include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+ #include <filesystem>
+ #include <iostream>
+@@ -172,6 +174,26 @@ bool PS2IopHostAdapter::writeGuest(uint32_t address, const void *source, size_t
+     if (size != 0)
+     {
+         uint8_t *const rdram = m_activeRdram ? m_activeRdram : m_runtime.memory().getRDRAM();
++        // GOW_EEW_WATCH=<lo hex>:<hi hex> (diagnostic, gow2-fullcheck5): log IOP-side writes into that EE range
++        static const uint64_t watch = [] {
++            const char *e = std::getenv("GOW_EEW_WATCH");
++            if (!e) return uint64_t(0);
++            char *end = nullptr;
++            const uint64_t lo = std::strtoull(e, &end, 16);
++            const uint64_t hi = (end && *end == ':') ? std::strtoull(end + 1, nullptr, 16) : lo + 16u;
++            return (hi << 32) | lo;
++        }();
++        if (watch && address < (watch >> 32) && address + size > (watch & 0xFFFFFFFFu))
++        {
++            static unsigned shown = 0;
++            if (shown++ < 64u)
++            {
++                const uint8_t *s = static_cast<const uint8_t *>(source);
++                std::fprintf(stderr, "[eew-watch] IOP write ee=%08x size=%zx bytes %02x %02x %02x %02x %02x %02x %02x %02x\n",
++                             address, size, s[0], size > 1 ? s[1] : 0, size > 2 ? s[2] : 0, size > 3 ? s[3] : 0,
++                             size > 4 ? s[4] : 0, size > 5 ? s[5] : 0, size > 6 ? s[6] : 0, size > 7 ? s[7] : 0);
++            }
++        }
+         ps2TraceGuestRangeWrite(rdram, address, static_cast<uint32_t>(size), "IopHost::writeGuest", nullptr);
+         std::memcpy(destination, source, size);
+     }
+diff --git a/ps2xRuntime/src/lib/ps2_runtime.cpp b/ps2xRuntime/src/lib/ps2_runtime.cpp
+index 2164e49..a6635b8 100644
+--- a/ps2xRuntime/src/lib/ps2_runtime.cpp
++++ b/ps2xRuntime/src/lib/ps2_runtime.cpp
+@@ -256,6 +256,34 @@ namespace
+     // they would overwrite those pools silently. They now stop above them; running out is an explicit error.
+     constexpr uint32_t kRuntimePoolsEnd = 0x01F31000u;
+ 
++    // GOW-Port (gow2-ram): the interrupt / callback (EE invocation) stacks live in the EE kernel area, like the real
++    // kernel's own stacks: the game cannot use kernel RAM (0x0-0x80000). They grew down from below the main thread's
++    // stack (0x01FE8000 in GoW II) to 0x01F31000, inside the game's own memory (same class as the RPC pools fixed by
++    // c9f467b, docs/fullcheck.md). Kernel area used by the runtime: syscall table mirror 0x11D80-0x12180 + probe 0x2F0,
++    // RPC packet / server / TLS / boot-mode pools 0x30000-0x61000 (Kernel/Syscalls/Helpers/State.h); the stacks take the
++    // two free ranges below. Not 0x74000-0x80000: GoW II copies 0x330 bytes of its own code (ELF 0x2DDA60, an SDK kernel
++    // patch) to 0x75000 (RAM dumps, docs/runtime-ram.md). Each stack's lowest 64 bytes hold a canary, checked every 16
++    // vsyncs (ps2RuntimeCheckGuestAreas).
++    // GoW1 (gow1-ram): same ranges. GoW1 copies SDK kernel patches with the Copy syscall to 0x74000-0x747A8,
++    // 0x75000-0x75330, 0x76000-0x76740 and 0x82000-0x82028 (static scan of SCUS_973.99, callers 0x299610 / 0x2997a0 /
++    // 0x2997b8 / 0x29a9b0): all above the second arena's top 0x74000 (a stack writes only below its top). Before, GoW1's
++    // stacks grew down from below its main stack (0x1FF8000) into the game heap (0x35E3A8-0x1FF7FF8).
++    struct RuntimeStackArena
++    {
++        uint32_t lo;
++        uint32_t hi;
++    };
++    constexpr RuntimeStackArena kRuntimeStackArenas[] = {{0x00014000u, 0x00030000u}, {0x00062000u, 0x00074000u}};
++    constexpr size_t kRuntimeStackArenaCount = sizeof(kRuntimeStackArenas) / sizeof(kRuntimeStackArenas[0]);
++    constexpr uint32_t kRuntimeStackCanary = 0x5AC4B1D7u;
++    constexpr uint32_t kRuntimeStackCanaryBytes = 64u;
++    size_t g_runtimeStackArena = 0u;               // guarded by m_asyncCallbackStackMutex
++    std::mutex g_runtimeStackBasesMutex;
++    std::vector<uint32_t> g_runtimeStackBases;      // guarded by g_runtimeStackBasesMutex
++    std::atomic<uint32_t> g_runtimePrivateHeapLo{0u}, g_runtimePrivateHeapHi{0u};
++    std::atomic<uint32_t> g_runtimeStackCount{0u};
++    std::atomic<uint32_t> g_runtimeLoadedLo{0xFFFFFFFFu}, g_runtimeLoadedHi{0u};
++
+     constexpr uint32_t COP0_CAUSE_EXCCODE_MASK = 0x0000007Cu;
+     constexpr uint32_t COP0_CAUSE_BD = 0x80000000u;
+     constexpr uint32_t COP0_STATUS_EXL = 0x00000002u;
+@@ -585,8 +613,14 @@ PS2Runtime::PS2Runtime()
+     m_guestHeapLimit = std::min(kGuestHeapHardLimit, PS2_RAM_SIZE);
+     m_guestHeapSuggestedBase = kGuestHeapDefaultBase;
+     m_guestHeapConfigured = false;
+-    m_asyncCallbackStackFloor = std::min(kRuntimePoolsEnd, PS2_RAM_SIZE);
+-    m_asyncCallbackStackTop = PS2_RAM_SIZE;
++    m_asyncCallbackStackFloor = kRuntimeStackArenas[0].lo;
++    m_asyncCallbackStackTop = kRuntimeStackArenas[0].hi;
++    g_runtimeStackArena = 0u;
++    {
++        std::lock_guard<std::mutex> stackLock(g_runtimeStackBasesMutex);
++        g_runtimeStackBases.clear();
++    }
++    g_runtimeStackCount.store(0u, std::memory_order_relaxed);
+ }
+ 
+ void PS2Runtime::setDebugUiCallbacks(DebugUiCallback initCallback,
+@@ -1258,6 +1292,11 @@ bool PS2Runtime::loadELF(const std::string &elfPath)
+         if (!scratch)
+         {
+             maxLoadedRdramEnd = std::max(maxLoadedRdramEnd, static_cast<uint32_t>(segmentMemEnd));
++            const uint32_t segLo = ph.vaddr & PS2_RAM_MASK;
++            if (segLo < g_runtimeLoadedLo.load(std::memory_order_relaxed))
++                g_runtimeLoadedLo.store(segLo, std::memory_order_relaxed);
++            if (static_cast<uint32_t>(segmentMemEnd) > g_runtimeLoadedHi.load(std::memory_order_relaxed))
++                g_runtimeLoadedHi.store(static_cast<uint32_t>(segmentMemEnd), std::memory_order_relaxed);
+         }
+ 
+         if (ph.flags & 0x1u) // PF_X
+@@ -1307,9 +1346,15 @@ bool PS2Runtime::loadELF(const std::string &elfPath)
+     }
+     {
+         std::lock_guard<std::mutex> lock(m_asyncCallbackStackMutex);
+-        const uint32_t hardLimit = std::min(kGuestHeapHardLimit, PS2_RAM_SIZE);
+-        m_asyncCallbackStackFloor = std::min(std::max({hardLimit, suggestedHeapBase, kRuntimePoolsEnd}), PS2_RAM_SIZE);
+-        m_asyncCallbackStackTop = PS2_RAM_SIZE;
++        (void)kRuntimePoolsEnd;
++        m_asyncCallbackStackFloor = kRuntimeStackArenas[0].lo;
++        m_asyncCallbackStackTop = kRuntimeStackArenas[0].hi;
++        g_runtimeStackArena = 0u;
++        {
++            std::lock_guard<std::mutex> stackLock(g_runtimeStackBasesMutex);
++            g_runtimeStackBases.clear();
++        }
++        g_runtimeStackCount.store(0u, std::memory_order_relaxed);
+     }
+ 
+     LoadedModule module;
+@@ -2464,6 +2509,8 @@ void PS2Runtime::setPrivateGuestHeap(uint32_t base, uint32_t limit)
+     std::lock_guard<std::mutex> lock(m_guestHeapMutex);
+     m_privateGuestHeapBase = base;
+     m_privateGuestHeapLimit = limit;
++    g_runtimePrivateHeapLo.store(base, std::memory_order_relaxed);
++    g_runtimePrivateHeapHi.store(limit, std::memory_order_relaxed);
+     // Si el heap ya existe y no tiene bloques en uso, se mueve ya; si no, al siguiente SetupHeap.
+     const bool inUse = std::any_of(m_guestHeapBlocks.begin(), m_guestHeapBlocks.end(),
+                                    [](const GuestHeapBlock &block) { return !block.free; });
+@@ -2476,13 +2523,16 @@ void PS2Runtime::setPrivateGuestHeap(uint32_t base, uint32_t limit)
+ void PS2Runtime::limitAsyncCallbackStackTop(uint32_t top)
+ {
+     std::lock_guard<std::mutex> lock(m_asyncCallbackStackMutex);
++    // GOW-Port (gow2-ram): the stacks are in the kernel area now (kRuntimeStackArenas), always below a guest main
++    // thread stack; the main stack's bottom only has to stay clear of them.
+     top &= ~(kGuestHeapDefaultAlignment - 1u);
+     if (top > m_asyncCallbackStackFloor && top < m_asyncCallbackStackTop)
+     {
+         m_asyncCallbackStackTop = top;
+     }
+-    std::cerr << "[stack] pilas de interrupciones por debajo de 0x" << std::hex << m_asyncCallbackStackTop
+-              << " (suelo 0x" << m_asyncCallbackStackFloor << ")" << std::dec << std::endl;
++    std::cerr << "[stack] interrupt / callback stacks in the EE kernel area 0x" << std::hex << kRuntimeStackArenas[0].lo
++              << "-0x" << kRuntimeStackArenas[0].hi << " + 0x" << kRuntimeStackArenas[1].lo << "-0x"
++              << kRuntimeStackArenas[1].hi << " (main thread stack bottom 0x" << top << ")" << std::dec << std::endl;
+ }
+ 
+ uint32_t PS2Runtime::reserveAsyncCallbackStack(uint32_t size, uint32_t alignment)
+@@ -2500,27 +2550,94 @@ uint32_t PS2Runtime::reserveAsyncCallbackStack(uint32_t size, uint32_t alignment
+     }
+ 
+     std::lock_guard<std::mutex> lock(m_asyncCallbackStackMutex);
+-    uint32_t top = m_asyncCallbackStackTop;
+-    if (top > PS2_RAM_SIZE)
+-    {
+-        top = PS2_RAM_SIZE;
+-    }
+-    top &= ~(kGuestHeapDefaultAlignment - 1u);
+-
+-    if (top <= allocSize)
++    for (;;)
+     {
+-        return 0u;
++        uint32_t top = m_asyncCallbackStackTop & ~(kGuestHeapDefaultAlignment - 1u);
++        uint32_t base = top > allocSize ? ((top - allocSize) & ~(normalizedAlignment - 1u)) : 0u;
++        if (top > allocSize && base >= m_asyncCallbackStackFloor && base < top)
++        {
++            m_asyncCallbackStackTop = base;
++            uint8_t *rdram = m_memory.getRDRAM();
++            // a range the game has written to (kernel patches) is not taken: reported and skipped
++            if (rdram && std::any_of(rdram + base, rdram + top, [](uint8_t v) { return v != 0u; }))
++            {
++                std::fprintf(stderr, "[rt-mem] ERROR: kernel-area stack range 0x%05x-0x%05x is not empty (game data): skipped\n",
++                             base, top);
++                continue;
++            }
++            if (rdram)
++            {
++                for (uint32_t off = 0u; off < kRuntimeStackCanaryBytes; off += 4u)
++                    std::memcpy(rdram + base + off, &kRuntimeStackCanary, 4u);
++            }
++            {
++                std::lock_guard<std::mutex> stackLock(g_runtimeStackBasesMutex);
++                g_runtimeStackBases.push_back(base);
++            }
++            const uint32_t n = g_runtimeStackCount.fetch_add(1u, std::memory_order_relaxed) + 1u;
++            std::fprintf(stderr, "[rt-mem] invocation stack %u: 0x%05x-0x%05x (kernel area)\n", n, base, top);
++            return top - 0x10u;
++        }
++        if (g_runtimeStackArena + 1u >= kRuntimeStackArenaCount)
++        {
++            std::fprintf(stderr, "[rt-mem] ERROR: kernel-area stack arenas exhausted after %u stacks of 0x%x bytes\n",
++                         g_runtimeStackCount.load(std::memory_order_relaxed), allocSize);
++            return 0u;
++        }
++        ++g_runtimeStackArena;
++        m_asyncCallbackStackFloor = kRuntimeStackArenas[g_runtimeStackArena].lo;
++        m_asyncCallbackStackTop = kRuntimeStackArenas[g_runtimeStackArena].hi;
+     }
++}
+ 
+-    uint32_t base = top - allocSize;
+-    base &= ~(normalizedAlignment - 1u);
+-    if (base < m_asyncCallbackStackFloor || base >= top)
++// GOW-Port (gow2-ram): guard for the runtime's own guest RAM (called every vsync by the game overrides). The first call
++// prints the map of runtime-owned EE RAM and checks it against the loaded ELF; every call checks the stack canaries
++// (an overrun = a stack deeper than 16 KB, reported once per stack). GOW_RTMEM_CHECK=0 skips the canary checks.
++void ps2RuntimeCheckGuestAreas(uint8_t *rdram)
++{
++    static bool mapped = false;
++    static const bool check = [] {
++        const char *v = std::getenv("GOW_RTMEM_CHECK");
++        return !(v && v[0] == '0');
++    }();
++    if (!rdram)
++        return;
++    if (!mapped)
++    {
++        mapped = true;
++        const uint32_t lo = g_runtimeLoadedLo.load(std::memory_order_relaxed), hi = g_runtimeLoadedHi.load(std::memory_order_relaxed);
++        std::fprintf(stderr, "[rt-mem] runtime EE RAM: syscall mirror 0x11d80-0x12180, pools 0x30000-0x61000, stacks "
++                             "0x%05x-0x%05x + 0x%05x-0x%05x, private heap 0x%x-0x%x; ELF 0x%x-0x%x\n",
++                     kRuntimeStackArenas[0].lo, kRuntimeStackArenas[0].hi, kRuntimeStackArenas[1].lo,
++                     kRuntimeStackArenas[1].hi, g_runtimePrivateHeapLo.load(std::memory_order_relaxed), g_runtimePrivateHeapHi.load(std::memory_order_relaxed), lo, hi);
++        if (lo < 0x00080000u)
++            std::fprintf(stderr, "[rt-mem] ERROR: the ELF loads into the EE kernel area (0x%x)\n", lo);
++        if (g_runtimePrivateHeapHi.load(std::memory_order_relaxed) > lo && g_runtimePrivateHeapLo.load(std::memory_order_relaxed) < hi)
++            std::fprintf(stderr, "[rt-mem] ERROR: the private guest heap overlaps the ELF\n");
++    }
++    if (!check)
++        return;
++    static std::vector<uint8_t> reported;
++    std::lock_guard<std::mutex> lock(g_runtimeStackBasesMutex);
++    reported.resize(g_runtimeStackBases.size(), 0u);
++    for (size_t i = 0; i < g_runtimeStackBases.size(); ++i)
+     {
+-        return 0u;
++        if (reported[i])
++            continue;
++        const uint32_t base = g_runtimeStackBases[i];
++        for (uint32_t off = 0u; off < kRuntimeStackCanaryBytes; off += 4u)
++        {
++            uint32_t w;
++            std::memcpy(&w, rdram + base + off, 4u);
++            if (w != kRuntimeStackCanary)
++            {
++                std::fprintf(stderr, "[rt-mem] ERROR: invocation stack %zu (0x%05x) overran its 16 KB (canary +0x%x = 0x%08x)\n",
++                             i + 1u, base, off, w);
++                reported[i] = 1u;
++                break;
++            }
++        }
+     }
+-
+-    m_asyncCallbackStackTop = base;
+-    return top - 0x10u;
+ }
+ 
+ // GOW-Port: GOW_IO_HIST=<s>: hardware register accesses by (op, address, pc, ra) for <s> seconds after the first
+diff --git a/ps2xTest/src/ps2_gs_tests.cpp b/ps2xTest/src/ps2_gs_tests.cpp
+index c4192c1..dfd293f 100644
+--- a/ps2xTest/src/ps2_gs_tests.cpp
++++ b/ps2xTest/src/ps2_gs_tests.cpp
+@@ -4124,7 +4124,7 @@ void register_ps2_gs_tests()
+                      "VSync callback should receive a positive tick value");
+             t.Equals(g_gsSyncCallbackGp.load(std::memory_order_acquire), kGsCallbackGp,
+                      "callback invocation should preserve the registered GP");
+-            t.IsTrue(g_gsSyncCallbackSp.load(std::memory_order_acquire) >= 0x01F00000u,
++            t.IsTrue(g_gsSyncCallbackSp.load(std::memory_order_acquire) < 0x00080000u, // gow1-ram: kernel-area stack arenas
+                      "callback invocation should use the reserved async stack pool");
+             t.IsTrue(g_gsSyncCallbackSp.load(std::memory_order_acquire) != kGsCallbackCallerSp,
+                      "callback invocation must not reuse the caller stack");

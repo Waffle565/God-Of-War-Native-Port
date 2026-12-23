@@ -161,3 +161,35 @@ Why this order:
 - Whether the gow2-vu1b exact paths make GoW1's native blocks slower on the A57.
 - GoW1-only module contents (322 vs 247; about 220 not in GoW II) and how many of their runs the packet path would
   decline.
+
+## 7. Ported (2026-12-23, agent gow1-pb): runtime RAM fixes + IRX census
+Branches in the ext repo that holds gow1-switch (`God Of War II/ext/PS2Recomp`), worktree
+`ext/PS2Recomp-g1pb` (GoW1 repo, git-ignored). All off gow1-switch 11e5db1 (= `/root/src-mlang`: the seven touched files
+were checked md5-identical). Full diff for the WSL tree: `port/switch/pb1.patch` (gow1-switch..gow1-pb).
+
+| Branch / commit | GoW II source | What | GoW1 adaptation |
+|---|---|---|---|
+| `gow1-pools` 6b07b93 | c9f467b (RHOD50 / Zeus hang) | RPC packet / dummy RPC server / TLS / boot-mode pools from 0x01F00000-0x01F31000 to the EE kernel area 0x30000-0x61000; `[rpc-fallback]` (first 8 unhandled-call copies) and `GOW_EEW_WATCH=<lo>:<hi>` diagnostics | Same defect in GoW1: its game heap is 0x35E3A8-0x1FF7FF8 (game-internals.md), so the pools were heap. The old PAL tree's `GuestReservedLayout` (runtime-changes.md) had fixed this, the USA / Switch tree had lost it. Code unchanged from c9f467b, GoW1 comment added |
+| `gow1-ram` 7feaeaa | 0c0c031 + 318391f (gow2-ram) | Interrupt / callback (EE invocation) stacks from below the main stack to the kernel arenas 0x14000-0x30000 + 0x62000-0x74000 (16 KB each, 7 + 4); `[rt-mem]` map at the first check, canary in each stack's lowest 64 bytes checked every 16 vsyncs (`GOW_RTMEM_CHECK=0` skips), non-empty range reported and skipped, arenas exhausted = explicit error | GoW1's stacks grew down from 0x1FF8000 into its heap. Same ranges as GoW II (keeps the later move to the GoW II runtime a no-op). ps2xTest's callback-stack check now expects the kernel area (GoW II left it stale) |
+| `gow1-irxcensus` ea14392 | dd78ee5's fail-soft (`irxReachedAt`) + the fullcheck IRXCODE judge | `GOW_IRX_CENSUS=1` (also on with `PS2X_IOP_NATIVE_STATS=1`): `[irx-census] new entry <module>+<off> jal=<0/1> from <caller>`, `new import <module>+<function> <lib>:<ordinal>`, `new interpreted <where> from <caller>` once per key, `[irx-census] table` (cumulative, top 400) every 60 s | **The fail-soft itself does not apply to GoW1 yet.** GoW1's IOP runs 989snd / SMPD / dbcman / ds2u_d / sio2 / mc2_d as IRX code compiled ahead of time (`ps2xIOP/src/native/iopn_*.cpp`), native C++ only for LIBSD, mc2_d page I/O and sio2 (`iop_native_overrides.cpp`), and the interpreter for anything without a compiled form. There is no `PS2X_IOP_NO_IRX` build, so reaching IRX code never stops a call (GoW II's hang); it just runs. GoW1 gets the fail-soft with the GoW II runtime. The census is the GoW1 equivalent of the IRXCODE judge: the list of IRX functions still to transcribe |
+| `gow1-pb` 18a8f24 | - | merge of the three (the Switch test package) | - |
+
+### GoW1's own kernel-area use (static scan of SCUS_973.99, capstone)
+- The SDK init copies kernel patches with the `Copy` syscall (0x5A; the runtime's `Copy` memcpys into RAM):
+  0x2A4B88 -> 0x80074000 (0x7A8 bytes, call 0x299610), 0x2A5350 -> 0x80076000 (0x740, 0x2997a0),
+  0x2A5A90 -> 0x00082000 (0x28, 0x2997b8), 0x2A5B20 -> 0x80075000 (0x330, 0x29a9b0; the same blob as GoW II's 0x75000
+  patch). The three callers 0x2995c8 / 0x299748 / 0x29a970 are each called once from 0x2994xx (SDK init).
+  So GoW1 writes 0x74000-0x747A8, 0x75000-0x75330, 0x76000-0x76740 and 0x82000-0x82028.
+- No game store uses `$zero` as base, and no `lui 0x8000-0x8007` is followed by a store through that register
+  (the 166 such `lui`s are sign-bit masks).
+- Runtime-owned: probe words 0x2F0 / 0x2F8, syscall table mirror 0x11D80-0x12180 (SetSyscall, syscall 0x74), pools
+  0x30000-0x61000, stacks 0x14000-0x30000 + 0x62000-0x74000, private heap 0xA0000-0xFF000 (gow_overrides.cpp).
+  Free of GoW1's writes; the second arena ends where GoW1's first patch begins (a stack writes only below its top).
+- **Unverified at run time**: no GoW1 RAM dump was taken (PC runs paused). The PC check below confirms it.
+
+### Build (WSL, -j1)
+- Tree `/root/src-g1pb` = `/root/src-mlang` + pb1.patch, build `/root/gow-switch-g1pb`, script `port/g1pb/build_g1pb.sh <tag>`.
+- VU1 blocks: `/root/vu1pregen-t4`, extracted from `D:\Claude Archive\GoW-Archive\wsl\gow1\root-gow1-20261121.tar.gz`.
+  No GoW1 pregen set was left in WSL, and the dips40s build folder is gone. t4 is the default generator since k10e, and
+  the nv1 / nv2 / k11d console builds used it. Which set the dips40s build used is **not recorded**; the archived
+  natvu1 worktree has t2. So compare fps against dips40s in paired runs, not against old numbers.
