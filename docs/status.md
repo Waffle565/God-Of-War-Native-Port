@@ -34,3 +34,12 @@ Other docs that cite "status.md <date>" refer to those files.
 ## How to resume
 Read docs/README.md, then this file, then the last section of history/status-2026-11.md and the handoff at the end
 of docs/performance.md. Storage (what is on C:, what is archived on D:): docs/storage.md.
+
+## GoW II port-back (agent gow1-pb, 2026-12-23)
+- Ported: c9f467b (runtime pools out of the game heap into the kernel area 0x30000-0x61000), gow2-ram (invocation
+  stacks to 0x14000-0x30000 + 0x62000-0x74000, `[rt-mem]` guard, + `GOW_RTMEM_SCAN`), and an IRX census
+  (`GOW_IRX_CENSUS=1`). GoW II's fail-soft has nothing to catch in GoW1 yet: its IRX code is compiled.
+- Branches: ext gow1-pools / gow1-ram / gow1-irxcensus / gow1-pb, in `God Of War II/ext/PS2Recomp`, worktree
+  `ext/PS2Recomp-g1pb`.
+- Packages built, not run: `update_g1pb1` (md5 f4ceb459) and its A/B base `update_g1base` (0cf08238).
+- Pending: the PC and console checks. Details and commands: docs/gow2-port-back.md section 7.
