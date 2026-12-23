@@ -199,3 +199,10 @@ Proposed max size: `-MaxSize 200GB`.
   `shots`, `port/cmp/runs` + `shots`. Untouched: `port/fullcheck`, `port/pcsx2cmp` (FC_* runs and the menucheck
   runners `bin_*`), `port/meshcpu`, `ext/PS2Recomp-gen`, `ext/PS2Recomp-cmp` (gow2-full, fullcheck's build), the
   console packages, cards, docs.
+
+## disk-list phase 3 (2026-12-23, GoW II agent disk-list, manager-approved)
+`ext/PS2Recomp-kl/out/build-pc` (GoW1 PC build of the default line, 3.4 GB, 2120 files; branch gow-usa-kl clean, no process
+using it) moved to `D:\Claude Archive\GoW-Archive\gow1\ext\PS2Recomp-kl\out\build-pc` (per-file copy, md5 + size checked,
+then deleted). Its runner exe is also in `port/g1pb/bin_kl`; `port/g1pb/pcrun_kl.sh` copies from build-pc, so copy the folder
+back from D: before rerunning it. Also moved by that agent (phase 2): `port/switch/nsp/out/update_dips40`, `update_dips41` ->
+`D:\...\gow1\port\switch\nsp\out\`. Details: the GoW II repo's docs/storage.md "disk-list phase 2 / 3".
