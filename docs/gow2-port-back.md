@@ -193,3 +193,57 @@ were checked md5-identical). Full diff for the WSL tree: `port/switch/pb1.patch`
   No GoW1 pregen set was left in WSL, and the dips40s build folder is gone. t4 is the default generator since k10e, and
   the nv1 / nv2 / k11d console builds used it. Which set the dips40s build used is **not recorded**; the archived
   natvu1 worktree has t2. So compare fps against dips40s in paired runs, not against old numbers.
+- Result: built clean (0 errors; the 24 warnings are old ones, none in the touched files).
+  - **`update_g1pb1`**: ext gow1-pb 18a8f24 = pb1.patch, exefs `main` md5 f4ceb459, ELF `/root/elf_g1pb1.elf`.
+  - **`update_g1base`**: the A/B base, the same tree and blocks without pb1.patch (dips40s + kx1 + ntx), md5 0cf08238,
+    ELF `/root/elf_g1base.elf`, script `port/g1pb/build_base.sh`.
+  - Both packages are in `port/switch/nsp/out/` (git-ignored). Neither was run.
+  - Build copies removed after the build (`/root/src-g1pb`, `/root/gow-switch-g1pb` 4.7 GB, `/root/vu1pregen-t4`).
+    The two ELFs stay for symbols.
+- Added after the package: gow1-ram 66f983a, `GOW_RTMEM_SCAN=<n>[,<n>...]`. At those guard checks (one per 16 vsyncs) it
+  logs the non-zero 4 KB pages of 0x0-0x100000 as runs, so GoW1's real kernel-area use can be checked without a RAM
+  dump tool. gow1-pb 15decde, `port/switch/pb2.patch`. It is in the PC build below, not in update_g1pb1.
+
+### Queued checks (not run: PC game runs paused, console booked by GoW II)
+**PC** (one run at a time, minimized, GoW II's lock `God Of War II/port/hw/pc_lock.sh`; GoW1 has none):
+1. Build a PC exe of gow1-pb. Copy the generated inputs from WSL into the worktree (they are git-ignored), then configure
+   and build:
+   `wsl -u root -e sh -c "cd /root/src-mlang && tar cf - ps2xRuntime/src/runner ps2xIOP/src/native ps2xRuntime/src/lib/gs/gpu/gs_dk_shaders_gen.cpp" | tar xf - -C ext/PS2Recomp-g1pb --skip-old-files`
+   Then `git -C ext/PS2Recomp-g1pb status --short` must show no tracked change.
+   Configure with the options of `ext/PS2Recomp-kl/out/build-pc/CMakeCache.txt` (logs OFF, `PS2X_VU1_MICROCODE_DIR`,
+   `PS2X_VU1_GENERATOR_SOURCE`; docs/build-and-run.md "New PC build folder"):
+   `cmake -S ext/PS2Recomp-g1pb -B ext/PS2Recomp-g1pb/out/build-pc -G "Visual Studio 18 2026" -A x64 ...` and
+   `cmake --build ext/PS2Recomp-g1pb/out/build-pc --config RelWithDebInfo --target ps2EntryRunner -- /m:1`.
+2. From `disc-usa/`, with `GOW_AUDIO_OUT=0 GOW_PC_NOPAD=1 GOW_IRX_CENSUS=1 GOW_RTMEM_SCAN=40,225,900`, run
+   `ext/PS2Recomp-g1pb/out/build-pc/ps2xRuntime/RelWithDebInfo/ps2EntryRunner.exe <abs>/disc-usa/SCUS_973.99`:
+   - title, menu, Load of the Olympus save, ~2 min of gameplay;
+   - then `python -I tools/zones.py --secs 200` pointed at this exe, or the same runs by hand.
+3. Judge each run:
+   - the `[rt-mem]` map is printed;
+   - `[rt-mem] invocation stack n: 0x2c000-...` (kernel area);
+   - there is no `[rt-mem] ERROR`;
+   - the `[rt-mem] scan` runs lie only in 0x00000-0x01000, 0x11000-0x13000, the stacks, 0x30000-0x61000,
+     0x74000-0x77000, 0x82000-0x83000 and 0xA0000-0xFF000. **Anything else is a GoW1 write: move the ranges before
+     shipping**;
+   - no `[rpc-fallback]` that the base does not have;
+   - save / load and the movies behave as on gow-usa-kl;
+   - the `[irx-census] table` gives the IRX function list (section 7, "Open").
+
+**Console** (handheld; take the console lock; restore the default after: `tools/switch_default.sh`):
+1. `python -I tools/switch_sweep.py --levels --only ATHN01D,PAND02B,ATHN06C,ATRET01B --package update_g1pb1`, the same
+   with `--package update_g1base`, interleaved, 2-3 rounds. Judge the fps of g1pb1 against g1base, not against dips40s
+   (the VU1 blocks may differ).
+2. Boss items (`--boss --only <Hydra, Ares...>`) and the movies (`--movies --only SEMO01`) with update_g1pb1.
+3. Title boot + Load from the main menu (the GoW II hang class: the game state must leave "Loading").
+4. In every log: the `[rt-mem]` map and stacks at 0x2c000.., no `[rt-mem] ERROR`.
+5. One census run, `--env GOW_IRX_CENSUS=1` (log cost only), to get the console's IRX entry list.
+6. If g1pb1 is no worse than g1base: make it the default (`tools/switch/default_env.txt` unchanged), with update_dips40s
+   as the rollback.
+
+### Open
+- **IRX census list: not produced yet** (it needs one PC or console run, above). By construction it will show every
+  989snd / SMPD path, because GoW1 transcribed none of them to native C++ (only LIBSD / mc2_d / sio2). GoW II's native
+  989snd / SMPD (iop-native.md, iop_native_snd989*.cpp, iop_native_smpd.cpp) is the source for those transcriptions once
+  GoW1 is on the GoW II runtime: GoW II ported GoW1's natiop2 with remapped offsets.
+- The fail-soft (GoW II dd78ee5) arrives with the GoW II runtime. Before turning on `PS2X_IOP_IRX=OFF` for GoW1, the
+  census must show zero IRX entries in 989snd / SMPD.
