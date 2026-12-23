@@ -11,7 +11,7 @@ model: the SPU2 register-level model and the IOP's SPU DMA channels were removed
   playing list 0x1b718 / 0x1b7d4, voice-end callback 0x6cb4 (mask part; the "sound ends" part declines, `L1952`).
   sceSdGetSwitch is modelled (`getSwitch`: last value set in this call, else SoundEngine); LIBSD getters (#6 / #8 /
   #10) are no longer recorded for the shadows (pure). No new stub (grain 1 runs inside 0x4748).
-- Verified only partly: shadow slots 0 + 3 (port/natiop9_gate.sh, port/natiop9/s1): **0 mismatches**, 60 fps,
+- Verified only partly: shadow slots 0 + 3 (port/natiop9_gate.sh, port/natiop9/s1; the natiop run folders were deleted from the D: archive 2026-12-23, disk-d2, docs/storage.md: rerun the gate script): **0 mismatches**, 60 fps,
   speed 1.00; slot 0 block declines 531 -> 40 (L100005 30, L1952 9, L100007 1). NOT yet run: shadow slots 1 / 2 / 4,
   native gate n1, sound correlation, aarch64 compile (/root/iop_a64.sh). Do these first.
 - Next: then grain 5 (0x5dbc), the stop 0xf1dc (+ 0x6cb4's free path 0x2374 / 0xe888), and the rest of nat-iop8's list.

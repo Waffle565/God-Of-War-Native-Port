@@ -40,6 +40,9 @@ the two boxes are greyed out and English is used.
   subtitles; same MPEG layout and 640x480 video as the USA ones, longer pictures). Text in `R_PERMJ`/`R_SHELLJ`.
 - **Korea** (SCKA-30002, `disc-kor/`): Korean text (`msgsK.txt`, UTF-8), English voices (9 VAGs differ), subtitled
   movies.
+- The extracted `disc-asia/`, `disc-jpn/`, `disc-kor/` copies were deleted from the D: archive 2026-12-23 (identical to
+  the ISOs, docs/storage.md disk-d2): `python -I tools/iso_extract.py <archive>\gamedata\gow1\iso-jpn\<iso> disc-jpn --layout`
+  recreates one.
 - Japanese and Korean **text** are not offered: those discs replace the font and HUD art (`GOWJ_*`/`HUDJ*`,
   `GOWK_*`/`HUDK*` instead of `GodOfWar_0`/`HUD*`) and draw multi-byte text with code the USA executable lacks.
   The Japanese dub is offered as Voices "Japanese" (lang_pack.py `--ja`).

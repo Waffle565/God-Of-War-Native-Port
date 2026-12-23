@@ -117,6 +117,8 @@ oracle trace (savetest with `PS2X_TRACE_RPC=800013 PS2X_IOP_TRACE_DMA=1`; the fi
 - Zone gate slots 0-4 native `port/natiop/v/gate-native2/20261024_214229` against the IRX gate
   `port/natiop/v/gate-irx/20261024_210449` as baseline: 5/5 ok, 60 fps, game speed 1.01, no capture changed (pad walk
   in every zone). In the IRX gate slot 3 exited early once (code 1, after gameplay start; not seen natively).
+  (The `port/natiop/v` run folders were deleted from the D: archive 2026-12-23, disk-d2: the results are the text
+  above. The oracle trace in `natiop-20261024\` is kept.)
 - IOP time (`PS2X_IOP_NATIVE_STATS=1`, mean of the last 8 windows of 5 s, slots 1 / 2 / 4; slot 0 windows differ in
   content, slot 3's IRX run died): IOP total 161 / 133 / 131 ms (IRX) vs 178 / 145 / 128 ms (native), i.e. the same
   within run-to-run noise; IOP instructions 5.41 / 3.21 / 3.43 M vs 5.37 / 3.18 / 3.39 M (-0.7 to -1.0 %: the

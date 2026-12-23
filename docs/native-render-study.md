@@ -577,7 +577,8 @@ All off by default. Runtime (ext `ps2xRuntime`):
 Recorded with the PC build of ext 42f2f0a (out/build-pc of the worktree; `GOW_VIF1_REC_N=3000`): `pcfight.vifrec`
 (gameplay, bench frames ~600-700 = the heavy 10-20 s scene; 3000 consecutive runs, 3.9 MB VIF stream) and
 `pcmenu.vifrec` (title / main menu, 3000 runs, 5.0 MB stream). Copies: WSL `/root/nrs/`, archive
-`D:\Claude Archive\GoW-Archive\natvu1-2026-10-24\` (game data: keep out of git). Oracle dump of the fight:
+`D:\Claude Archive\GoW-Archive\natvu1-2026-10-24\` (game data: keep out of git; since 2026-12-23 these recordings are only in
+`wsl\gow1\root-gow1-recs-20261121.tar.gz` as `nrs/*.vifrec`, docs/storage.md disk-d2). Oracle dump of the fight:
 `/root/nrs/pcfe.dump` (exact interpreter, REPLAY_DUMP format).
 - **EE readback (step 0): none.** `GOW_EE_VUACC=1` over the fight run (160 s: boot, menus, gameplay) and the menu
   run (95 s): no EE load or store reached VU0 / VU1 memory, the VIF0 / VIF1 registers or the VIF FIFOs (no
@@ -1336,7 +1337,9 @@ or on the OLYMP04 recording: a recording where their loops run. (3) the 1-ULP sc
 (4) the PC bench and the console bench of the OFF build (the zone gate above passed); (5) the dead VU1 code
 under OFF (ps2_vu1_native.inl block cache, HLE kernels, compiled programs) behind `#if PS2X_VU1_ORACLE`.
 
-**Tools / data** (scratch, archived in `D:\Claude Archive\GoW-Archive\natvu1-2026-10-25\nat-vu1k\`): `census.py`,
+**Tools / data** (scratch, archived in `D:\Claude Archive\GoW-Archive\natvu1-2026-10-25\nat-vu1k\`; since 2026-12-23
+(disk-d2) the large `.vifrec` copies in the natvu1 archive folders are gone, they are byte-equal to `/root/nrs` in
+`wsl\gow1\root-gow1-recs-20261121.tar.gz`; scripts, logs and the small `dumps\` stay): `census.py`,
 `recheck.sh`, `add_own.py`, `runx.py`, `fnv.py`, the census dumps (`dumps/<job>.vifrec`) and the twelve 3000-run
 recordings (`rec/<zone>.vifrec`); WSL harness `/root/vu1h/nvk` (build.sh nvk /root/natvu1k ...), dumps under
 `/root/nrs/nk/`.

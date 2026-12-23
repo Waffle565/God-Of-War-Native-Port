@@ -20,9 +20,9 @@ The archive root has a `README.md` that says what is where. Top level:
 
 | Folder | What |
 |---|---|
-| `gamedata\gow1\` | GoW1 game data: the original archives, `iso\`, `iso-asia\`, `iso-jpn\`, `iso-kor\`, `disc-asia\`, `disc-jpn\`, `disc-kor\`, `proto\` (was `gamedata\ref\proto\`) |
+| `gamedata\gow1\` | GoW1 game data: the prototype archive, `iso\`, `iso-asia\`, `iso-jpn\`, `iso-kor\`, `proto\` (was `gamedata\ref\proto\`). The Asia / Japan / Korea zips and `disc-asia\`, `disc-jpn\`, `disc-kor\` were byte-identical copies of the ISOs and were deleted 2026-12-23 (disk-d2, below) |
 | `gamedata\gow2\` | GoW II game data: `iso\` (was `gamedata\ref\gow2\`), `demo\` (was `gamedata\ref\gow2demo\`), all GoW II zips (was `gamedata\` + `gamedata\gow2-regions\`) |
-| `gow1\` | everything GoW1 archived from the repo: `port\`, `ext\`, `repo\`, `scratchpad\`, `natiop-20261024\`, `natvu1-2026-10-24\`, `natvu1-2026-10-25\`, `MOVED_LIST_first_pass.txt` (all were at the archive root) |
+| `gow1\` | everything GoW1 archived from the repo: `port\`, `ext\`, `repo\`, `scratchpad\`, `natiop-20261024\`, `natvu1-2026-10-24\`, `natvu1-2026-10-25\`, `MOVED_LIST_first_pass.txt` (all were at the archive root). Since 2026-12-23 (disk-d2) the natvu1 folders hold only scripts, logs and the 34 small `nat-vu1k\dumps` recordings: their large `.vifrec` files were byte-identical to `/root/nrs` in `wsl\gow1\root-gow1-recs-20261121.tar.gz` and were deleted |
 | `gow2\port\` | GoW II run material (was `port\gow2\`, see the GoW II repo's docs/storage.md) |
 | `cards\gow2\` | GoW II's distinct memory-card images by MD5 + `index.txt` (was `port\gow2\_cards\`) |
 | `wsl\gow1\`, `wsl\gow2\` | tars of WSL `/root` trees (below) |
@@ -38,12 +38,12 @@ GoW1 material (paths relative to `gow1\` unless they start with `gamedata\` or `
 
 | Path | What |
 |---|---|
-| `gamedata/gow1/*.zip`, `*.7z` | The original game archives: Asia, Japan, Korea, the 2004-12-23 prototype (God of War II (USA).zip is in `gamedata/gow2/`). |
+| `gamedata/gow1/*.7z` | The 2004-12-23 prototype archive. The Asia / Japan / Korea zips were deleted 2026-12-23 (disk-d2): each held one ISO with the CRC32 and size of the loose ISO in `iso-*`. |
 | `gamedata/gow1/iso/` | The European redump ISO (`disc/` holds it extracted; docs/disc.md). |
 | `gamedata/gow1/iso-asia/`, `iso-jpn/`, `iso-kor/` | Regional ISOs. |
-| `gamedata/gow1/disc-asia/`, `disc-jpn/`, `disc-kor/` | Regional discs extracted (docs/settings.md "Other regional discs"). `disc-jpn/` is the Japanese dub source for `tools/lang_pack.py --ja` / `tools/pc_release/make_pc_folder.ps1`: copy it back to the repo root before building a language pack with Japanese voices. |
+| (deleted) `gamedata/gow1/disc-asia/`, `disc-jpn/`, `disc-kor/` | Regional discs extracted (docs/settings.md "Other regional discs"); deleted 2026-12-23 (disk-d2) after every file (both layers) and `.disc_layout` / `.disc_meta` matched the ISO. `disc-jpn/` is the Japanese dub source for `tools/lang_pack.py --ja` / `tools/pc_release/make_pc_folder.ps1`: recreate it in the repo root with `python -I tools/iso_extract.py "<archive>\gamedata\gow1\iso-jpn\God of War (Japan).iso" disc-jpn --layout` (same for asia / kor). |
 | `gamedata/gow2/iso/`, `gamedata/gow2/demo/` | God of War II and its demo (ISO + extracted files), reference only. |
-| `port/natiop*/`, `port/core1/`, `port/natpc/` | Native IOP / core 1 gate runs (2026-10-19..26) named in sound.md, memory-card.md, switch-deko3d.md: logs, traces, captures. |
+| `port/core1/`, `port/natpc/` | Native IOP / core 1 gate runs (2026-10-19..26) named in sound.md, memory-card.md, switch-deko3d.md: logs, traces, captures. `port/natiop`, `natiop2..9` (gate run folders, 11.6 GB) were deleted 2026-12-23 (disk-d2): output only, no script reads them, results are in sound.md / memory-card.md; `port/natiop*_gate.sh` reruns them. |
 | `port/switch/logs/`, `port/switch/sweep/`, `port/switch/sweep_movlang/`, `port/switch/shots/` | Console logs, sweep reports and screenshots older than 2 days at cleanup time (git-tracked ones stay in the repo too). |
 | `port/switch/nsp/out/` | `base_20261018_v0.nsp` (the full 10-18 NSP, needed as `REUSE_NSP` for a control-only package, docs/switch.md), old language pack `lang_nx/` (superseded by `lang_nx2/`), the former defaults `update_bugs1`, `update_mlangfog1`, `gow_icon_v65536.nsp`. No other console package is archived. |
 | `port/switch/nsp/out/update_crash2d` | sw-crash2's diagnostic package (docs/game-internals.md, crash2_diag.patch). |
@@ -51,7 +51,7 @@ GoW1 material (paths relative to `gow1\` unless they start with `gamedata\` or `
 | `port/zones_spd*/`, `port/switch/sweep_dips/`, `port/pcsx2state/` | Old PC zone-speed runs (status.md 2026-10-22), an old dips sweep, the PCSX2 state dump (diagnostics.md). |
 | `repo/`, `port/`, `scratchpad/`, `nat*/`, `switch/` | Earlier cleanup passes (2026-10-24/25): big run logs, VU1 work trees, old packages; `MOVED_LIST_first_pass.txt` lists them. |
 
-| `ext/PS2Recomp-kl-*` (2026-11-08 pass, sw-clean3) | The side git worktrees of `ext/PS2Recomp` (natiop*, natvu1*, natpc, natspd, core1, dkdraw, iopthr, swdeko, swee*, swpresent, swstall, swvu1*, vu1cyc, vu1fast, vu1hle, vu1jr, vu1par, vu1split), moved whole (sources, untracked generated files, `out/vu1pregen`, any uncommitted edits). Their branches `agent/*` stay in `ext/PS2Recomp/.git`; the worktree entries were pruned. To use one again: `git -C ext/PS2Recomp worktree add ext/PS2Recomp-kl-<wt> agent/<branch>` (or copy the folder back and run `git worktree repair` in it). Scripts that name them (port/vu1jr, port/vu1fast, port/vu1cyc `hb.sh`/`build_pc.sh`, port/natiop*_gate.sh, tools/switch_stall/swb.sh) need the folder back first. |
+| `ext/PS2Recomp-kl-*` (2026-11-08 pass, sw-clean3) | The side git worktrees of `ext/PS2Recomp` (natiop*, natvu1*, natpc, natspd, core1, dkdraw, iopthr, swdeko, swee*, swpresent, swstall, swvu1*, vu1cyc, vu1fast, vu1hle, vu1jr, vu1par, vu1split), moved whole (sources, untracked generated files, `out/vu1pregen`, any uncommitted edits). Their branches `agent/*` stay in `ext/PS2Recomp/.git`; the worktree entries were pruned. To use one again: `git -C ext/PS2Recomp worktree add ext/PS2Recomp-kl-<wt> agent/<branch>` (or copy the folder back and run `git worktree repair` in it). Scripts that name them (port/vu1jr, port/vu1fast, port/vu1cyc `hb.sh`/`build_pc.sh`, port/natiop*_gate.sh, tools/switch_stall/swb.sh) need the folder back first. 2026-12-23 (disk-d2): the 12 copies identical to their branch tip were deleted (natspd, natvu1d/e/f/h/i/k/m/q, swpresent, swstall, swvu1: `git worktree add` recreates them, generated files rerun); the 19 with uncommitted edits stay. |
 | `gamedata/gow1/proto/` | `ref/proto` (the 2004-12-23 Hydra demo prototype extracted: ISO + files/), also in `gamedata/gow1/God of War (Dec 23, 2004 prototype).7z`. |
 | `wsl/gow1/root-gow1-20261121.tar.gz` (+ `.list.txt`) | WSL GoW1 side trees (gow1-tidy pass below). |
 | `wsl/gow1/root-gow1-recs-20261121.tar.gz` | WSL `/root/nrs` (the VU1 recordings `*.vifrec` + `nk/`, `nq/`, dumps named by native-render-study.md and `tools/vu1_nat/nca.sh` / `nc8.sh` / `ent.sh`), `/root/fight.rec`, `menu.rec`, `q_*.rec`, `ic*_*.rec` (vu1-gpu.md), `hle_menu.dump`, `ref_menu.dump`, and the October harness result texts `/root/vu1h/*.txt` (`nca_*` etc., performance.md). Untar in `/root` before running those tools. |
@@ -206,3 +206,27 @@ using it) moved to `D:\Claude Archive\GoW-Archive\gow1\ext\PS2Recomp-kl\out\buil
 then deleted). Its runner exe is also in `port/g1pb/bin_kl`; `port/g1pb/pcrun_kl.sh` copies from build-pc, so copy the folder
 back from D: before rerunning it. Also moved by that agent (phase 2): `port/switch/nsp/out/update_dips40`, `update_dips41` ->
 `D:\...\gow1\port\switch\nsp\out\`. Details: the GoW II repo's docs/storage.md "disk-list phase 2 / 3".
+
+## disk-d2 pass (2026-12-23, GoW II agent disk-d2, user-approved via the PC manager)
+D: free 71.7 -> 147.8 GB (+76.1). Every check ran at low CPU / background I/O priority, one read at a time; before each
+delete a process command-line check and a rename lock test. Deleted, all inside `D:\Claude Archive\GoW-Archive`:
+- `gamedata\gow1\God of War (Asia).zip`, `(Japan).zip`, `- Yeonghonui Banyeokja (Korea).zip`: each holds one ISO whose
+  central-directory CRC32 + size equal the loose ISO (Asia 535a8dbb, Japan deb57fa0, Korea 80b78078; md5 of the loose
+  ISOs: af7b7563..., 44bcba5c..., 58585812...).
+- `gamedata\gow1\disc-asia\`, `disc-jpn\`, `disc-kor\`: all 16 files (layer 0 by the ISO9660 table, PART2.PAK through the
+  layer-1 descriptor as tools/iso_extract.py reads it) size + md5 equal to the ISO, and `.disc_layout` / `.disc_meta`
+  regenerated by `iso_extract.write_layout` byte-equal. Recreate with `tools/iso_extract.py <iso> <dir> --layout`.
+- `gow1\port\natiop`, `natiop2..9`, `natiop3_shadow1.txt` (11.6 GB of gate run output, mostly `mix.raw` captures): no
+  script reads them (the gate scripts only write there), results are in sound.md / memory-card.md.
+- 42 `.vifrec` files in `gow1\natvu1-2026-10-24\`, `natvu1-2026-10-25\` (2.8 GB), each md5-equal to a recording in
+  `wsl\gow1\root-gow1-recs-20261121.tar.gz` (`nrs/`, `nrs/nk/`, `nrs/nq/`).
+- `gow1\ext\PS2Recomp-kl-{natspd, natvu1d, natvu1e, natvu1f, natvu1h, natvu1i, natvu1k, natvu1m, natvu1q, swpresent,
+  swstall, swvu1}`: tracked files equal to the tip of their `agent/*` branch (temporary index + `update-index --refresh`),
+  no untracked non-ignored file; the ignored part was generated output (`out/`, iopn sources, shader gen).
+Kept: `natiop-20261024\oracle1-core1-exe-trace` (57 MB, the first DBCMAN / MC2 oracle trace memory-card.md cites); the
+34 small `nat-vu1k\dumps\*.vifrec` not in the tar and the natvu1 scripts / logs; the 19 archived worktrees with
+uncommitted edits (`core1, dkdraw, iopthr, natiop, natiop2, natvu1, swdeko, swee4, swee5, swvu1b, vu1cyc, vu1fast,
+vu1hle, vu1jr, vu1par, vu1split`: only `ps2xRuntime/src/runner/register_functions.cpp` modified, most likely
+the generated registration list, natvu1 also an untracked `mc2_ecc_table.inc`; `natiop-pc` 8 files + `mc2_ecc_table.inc`, `natpc` 4 + `ps2_window_win.cpp`,
+`swee` 28 files); `ext\PS2Recomp-kl\out\build-pc` (disk-list phase 3); `port\switch\nsp\out\base_20261018_v0.nsp`
+(the installed title's program and the `REUSE_NSP`, manager decision); all ISOs, the prototype, `cards\`, `wsl-backup`.
