@@ -1,0 +1,4 @@
+start 12:48:48 ram 12
+-rwxr-xr-x 1 lovas 197609 197564416 Dec 23 12:53 ext/PS2Recomp-g1pb/out/build-pc/ps2xRuntime/RelWithDebInfo/ps2EntryRunner.exe
+BUILD_OK
+BEXIT=0

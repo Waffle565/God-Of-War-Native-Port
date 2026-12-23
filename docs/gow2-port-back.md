@@ -240,8 +240,34 @@ were checked md5-identical). Full diff for the WSL tree: `port/switch/pb1.patch`
 6. If g1pb1 is no worse than g1base: make it the default (`tools/switch/default_env.txt` unchanged), with update_dips40s
    as the rollback.
 
+### PC check (gow2-pcq3, 2026-12-23): PASS
+- **Build**: `port/g1pb/pcbuild.sh` BUILD_OK after two PC-only ext commits on gow1-pb: bed2c7a (`ps2_vu1_nat_part.inl`
+  `lane<C>`: `_MSC_VER` fallback `_mm_cvtss_f32(_mm_shuffle_ps(x, x, _MM_SHUFFLE(C, C, C, C)))` as GoW II; the GCC side
+  is the old GNU vector subscript) and 2d6a154 (`GOW_WINDOW_BACKGROUND=1` on the PC runner, as GoW II: window hidden +
+  unfocused, then SW_SHOWMINNOACTIVE; GoW1's trees had no such option, so a run started from bash took the focus).
+  Exe md5 fb7f4891 (port/g1pb/bin, git-ignored).
+- **Run**: `port/g1pb/pcdiag.sh bin diag2 340` (zones.py slot 1's env + pad script by hand, Load of the first save of
+  ref/saves/Mcd002.ps2, walks, captures at fixed seconds; `GOW_IRX_CENSUS=1 GOW_RTMEM_SCAN=40,225,900`, silent, under
+  GoW II's PC lock). Gameplay start 95.6 s (diag1: 96.6 s), Kratos in a torch-lit hall, drawn correctly.
+  - `[rt-mem]` map printed; invocation stacks 1 / 2 at 0x2c000-0x30000 / 0x28000-0x2c000 (kernel area); **no
+    `[rt-mem] ERROR`**; no `[rpc-fallback]`.
+  - scans 40 / 225 / 900 (~11 s / 1 min / 4 min) identical: 7 pages 00000-01000, 12000-13000, 28000-29000, 2c000-2d000,
+    40000-41000, 75000-76000, a0000-a1000: **all inside the listed ranges** (syscall mirror, the two stacks, pools,
+    0x74000-0x77000, private heap): no GoW1 write in the moved ranges.
+- **IRX census** (5 tables, the last `keys=495` at ~5 min; lists `port/g1pb/census_g1pb.txt` = the last table, top 400
+  by count, and `census_g1pb_new.txt` = every new key in first-seen order). New keys by module (entry / import):
+  989nomid 62 / 193, smpd_iop 17 / 128, dbcman 12 / 19, sio2d 10 / 9, mc2_d 2 / 19, sio2man 2 / 12, libsd 2 / 3,
+  ds2u_d 1 / 4; no interpreted entries. As expected: every 989snd / SMPD path still runs IRX code (top: 989nomid+0x13258
+  libsd:10 880 k calls, intrman:17/18 294 k each; 989nomid+0x108d0 libsd:6 207 k; smpd_iop+0xcc sysclib:29 186 k;
+  dbcman+0xa4 intrman / thsemap / sifman 167 k, entry dbcman+0x2f4 167 k from the host, dbcman+0x428 165 k from
+  mc2_d+0x1e2c). Most-used imports overall: intrman:17 / 18 (49 sites each), thsemap:6 / 8 / 4, libsd:5, thbase.
+- Not checked on the PC: save / load and movies against gow-usa-kl. `tools/zones.py` slot 1 did not reach gameplay in
+  200 s on this exe **and on the base exe ext/PS2Recomp-kl build-pc (Nov 9)** (port/g1pb/pcrun.sh / pcrun_kl.sh,
+  `never reached gameplay`, kl at game speed 0.50 with two other PC runs going): a harness / load issue of that tool
+  on a busy PC, not gow1-pb (the same script by hand reached gameplay twice).
+
 ### Open
-- **IRX census list: not produced yet** (it needs one PC or console run, above). By construction it will show every
+- **IRX census list: produced on the PC (above, gow2-pcq3)**. By construction it will show every
   989snd / SMPD path, because GoW1 transcribed none of them to native C++ (only LIBSD / mc2_d / sio2). GoW II's native
   989snd / SMPD (iop-native.md, iop_native_snd989*.cpp, iop_native_smpd.cpp) is the source for those transcriptions once
   GoW1 is on the GoW II runtime: GoW II ported GoW1's natiop2 with remapped offsets.

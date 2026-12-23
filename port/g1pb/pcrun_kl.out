@@ -1,0 +1,9 @@
+zone slot 1 ...
+   FAIL ['never reached gameplay', 'no captures'] ['game speed 0.50x real time']
+# Zone check 20261223_122529
+
+| slot | gameplay start | fps (last windows) | game speed (mean, min-max) | captures | result |
+|---|---|---|---|---|---|
+| 1 | None | 30.5, 30.0, 25.2, 30.6 | 0.50 (0.30-0.67) | 0 | FAIL: never reached gameplay; no captures (game speed 0.50x real time) |
+report: port/g1pb/zones_kl\20261223_122529\report.md
+ZEXIT=1

@@ -1,0 +1,495 @@
+[irx-census] new entry sio2man_irx+0x634 jal=0 from host
+[irx-census] new import sio2man_irx+0x5ec loadcore:6
+[irx-census] new import sio2man_irx+0x5c0 thevent:4
+[irx-census] new import sio2man_irx+0x5ec thbase:4
+[irx-census] new import sio2man_irx+0x5ec intrman:17
+[irx-census] new import sio2man_irx+0x5ec intrman:4
+[irx-census] new import sio2man_irx+0x5ec intrman:6
+[irx-census] new import sio2man_irx+0x5ec intrman:18
+[irx-census] new import sio2man_irx+0x5ec dmacman:33
+[irx-census] new import sio2man_irx+0x5ec dmacman:34
+[irx-census] new import sio2man_irx+0x5ec thsemap:4
+[irx-census] new import sio2man_irx+0x5ec thbase:6
+[irx-census] new entry dbcman_irx+0x0 jal=0 from host
+[irx-census] new import dbcman_irx+? loadcore:6
+[irx-census] new import dbcman_irx+? thsemap:4
+[irx-census] new import dbcman_irx+0x1f98 thbase:4
+[irx-census] new import dbcman_irx+0x1f98 thbase:6
+[irx-census] new entry sio2man_irx+0x39c jal=0 from host
+[irx-census] new import sio2man_irx+0x324 thevent:10
+[irx-census] new entry dbcman_irx+0x1d94 jal=0 from host
+[irx-census] new import dbcman_irx+0x1c5c sifman:29
+[irx-census] new import dbcman_irx+0x1c5c stdio:4
+[irx-census] new import dbcman_irx+0x1c5c sifman:5
+[irx-census] new import dbcman_irx+0x1c5c sifcmd:14
+[irx-census] new import dbcman_irx+0x1c5c thbase:20
+[irx-census] new import dbcman_irx+0x1c5c sifcmd:19
+[irx-census] new import dbcman_irx+0x1c5c sifcmd:17
+[irx-census] new import dbcman_irx+0x1c5c sifcmd:22
+[irx-census] new entry dbcman_irx+0x1e2c jal=0 from host
+[irx-census] new entry dbcman_irx+0x1ec4 jal=0 from host
+[irx-census] new entry sio2d_irx+0xe14 jal=0 from host
+[irx-census] new import sio2d_irx+0xa1c loadcore:6
+[irx-census] new import sio2d_irx+0xe7c thsemap:4
+[irx-census] new import sio2d_irx+0xe7c thbase:4
+[irx-census] new import sio2d_irx+0xe7c thbase:6
+[irx-census] new entry mc2_d_irx+0x0 jal=0 from host
+[irx-census] new import mc2_d_irx+? thbase:4
+[irx-census] new import mc2_d_irx+? thsemap:4
+[irx-census] new import mc2_d_irx+0x590 sysclib:14
+[irx-census] new import mc2_d_irx+0x590 secrman:4
+[irx-census] new import mc2_d_irx+0x590 secrman:5
+[irx-census] new import mc2_d_irx+0x1bd0 dbcman:4
+[irx-census] new entry dbcman_irx+0x158 jal=0 from mc2_d_irx+0x1cac
+[irx-census] new import mc2_d_irx+0x18e0 sio2d:6
+[irx-census] new entry sio2d_irx+0x3ac jal=0 from mc2_d_irx+0x1948
+[irx-census] new import sio2d_irx+0x198 thsemap:8
+[irx-census] new import mc2_d_irx+0x1a04 sio2d:9
+[irx-census] new entry sio2d_irx+0x70 jal=0 from mc2_d_irx+0x1a6c
+[irx-census] new entry sio2d_irx+0x70 jal=0 from mc2_d_irx+0x1a7c
+[irx-census] new entry sio2d_irx+0x70 jal=0 from mc2_d_irx+0x1a88
+[irx-census] new entry sio2d_irx+0x70 jal=0 from mc2_d_irx+0x1b18
+[irx-census] new entry sio2d_irx+0x70 jal=0 from mc2_d_irx+0x1b44
+[irx-census] new entry sio2d_irx+0x70 jal=0 from mc2_d_irx+0x1b68
+[irx-census] new import mc2_d_irx+0x320 thsemap:8
+[irx-census] new import mc2_d_irx+0x1d20 dbcman:6
+[irx-census] new entry dbcman_irx+0x1bc jal=0 from mc2_d_irx+0x1d88
+[irx-census] new import mc2_d_irx+0x320 thsemap:6
+[irx-census] new import mc2_d_irx+0x1a04 thbase:6
+[irx-census] new import sio2d_irx+0x198 thsemap:6
+[irx-census] new entry ds2u_d_irx+0x0 jal=0 from host
+[irx-census] new import ds2u_d_irx+? thevent:4
+[irx-census] new import ds2u_d_irx+? thbase:4
+[irx-census] new import ds2u_d_irx+0x1970 sio2d:6
+[irx-census] new entry sio2d_irx+0x3ac jal=0 from ds2u_d_irx+0x19b8
+[irx-census] new import ds2u_d_irx+0x1bd0 dbcman:4
+[irx-census] new entry dbcman_irx+0x158 jal=0 from ds2u_d_irx+0x1c74
+[irx-census] new entry sio2d_irx+0xae4 jal=0 from host
+[irx-census] new import sio2d_irx+0xa1c vblank:5
+[irx-census] new entry mc2_d_irx+0x418 jal=0 from host
+[irx-census] new import mc2_d_irx+0x320 vblank:5
+[irx-census] new entry libsd_irx+0xb0 jal=0 from host
+[irx-census] new import libsd_irx+? intrman:17
+[irx-census] new import libsd_irx+? loadcore:6
+[irx-census] new import libsd_irx+? intrman:18
+[irx-census] new entry 989nomid_irx+0x1ad4 jal=0 from host
+[irx-census] new import 989nomid_irx+0x1d14 sysclib:29
+[irx-census] new import 989nomid_irx+0x1e28 sysclib:36
+[irx-census] new import 989nomid_irx+0x707c loadcore:6
+[irx-census] new import 989nomid_irx+0x1eb8 stdio:4
+[irx-census] new import 989nomid_irx+0x250 sifman:29
+[irx-census] new import 989nomid_irx+0x250 sifcmd:14
+[irx-census] new import 989nomid_irx+0x250 intrman:17
+[irx-census] new import 989nomid_irx+0x250 sysmem:4
+[irx-census] new import 989nomid_irx+0x250 intrman:18
+[irx-census] new import 989nomid_irx+0x250 thsemap:4
+[irx-census] new import 989nomid_irx+0x250 thsemap:6
+[irx-census] new import 989nomid_irx+0x250 thbase:4
+[irx-census] new import 989nomid_irx+0x250 thbase:6
+[irx-census] new entry smpd_iop_irx+0x3788 jal=0 from host
+[irx-census] new import smpd_iop_irx+0x3aec intrman:17
+[irx-census] new import smpd_iop_irx+0x3aec sysmem:4
+[irx-census] new import smpd_iop_irx+0x3aec intrman:18
+[irx-census] new import smpd_iop_irx+0x3bf4 intrman:17
+[irx-census] new import smpd_iop_irx+0x3bf4 intrman:18
+[irx-census] new import smpd_iop_irx+0x359c snd989:100
+[irx-census] new entry 989nomid_irx+0x201c jal=0 from smpd_iop_irx+0x37b0
+[irx-census] new import smpd_iop_irx+0x359c snd989:93
+[irx-census] new entry 989nomid_irx+0x0 jal=0 from smpd_iop_irx+0x37bc
+[irx-census] new import smpd_iop_irx+0x359c snd989:97
+[irx-census] new entry 989nomid_irx+0x7af4 jal=0 from smpd_iop_irx+0x37d0
+[irx-census] new entry dbcman_irx+0x1c88 jal=0 from host
+[irx-census] new entry 989nomid_irx+0x18e0 jal=0 from host
+[irx-census] new import 989nomid_irx+0x250 thbase:20
+[irx-census] new import 989nomid_irx+0x250 sifcmd:19
+[irx-census] new import 989nomid_irx+0x250 sifcmd:17
+[irx-census] new import 989nomid_irx+0x250 sifcmd:22
+[irx-census] new entry 989nomid_irx+0x1a60 jal=0 from host
+[irx-census] new import dbcman_irx+0xa4 intrman:17
+[irx-census] new import dbcman_irx+0xa4 sifman:7
+[irx-census] new import dbcman_irx+0xa4 intrman:18
+[irx-census] new import dbcman_irx+0xa4 sifman:8
+[irx-census] new import sio2d_irx+0xa1c thsemap:8
+[irx-census] new import sio2d_irx+0xa1c thsemap:6
+[irx-census] new entry 989nomid_irx+0x1878 jal=0 from host
+[irx-census] new import 989nomid_irx+0xfaf0 thsemap:4
+[irx-census] new import 989nomid_irx+0xfbb0 thbase:20
+[irx-census] new import 989nomid_irx+0xfbb0 thsemap:8
+[irx-census] new import 989nomid_irx+0xfc0c thbase:20
+[irx-census] new import 989nomid_irx+0xfc0c thsemap:6
+[irx-census] new import 989nomid_irx+0x79f8 thsemap:4
+[irx-census] new import 989nomid_irx+0x79f8 sysclib:14
+[irx-census] new import 989nomid_irx+0x197d4 thsemap:4
+[irx-census] new import 989nomid_irx+0x197d4 thsemap:6
+[irx-census] new import 989nomid_irx+0x72c8 libsd:4
+[irx-census] new import 989nomid_irx+0x72c8 libsd:5
+[irx-census] new import 989nomid_irx+0x72c8 libsd:11
+[irx-census] new import 989nomid_irx+0x7504 thsemap:4
+[irx-census] new import 989nomid_irx+0x7504 thsemap:6
+[irx-census] new import 989nomid_irx+0x7504 thbase:4
+[irx-census] new import 989nomid_irx+0x7504 thbase:39
+[irx-census] new import 989nomid_irx+0x7504 timrman:4
+[irx-census] new import 989nomid_irx+0x7504 timrman:20
+[irx-census] new import 989nomid_irx+0x7504 timrman:22
+[irx-census] new import 989nomid_irx+0x7504 timrman:23
+[irx-census] new import 989nomid_irx+0x7504 thbase:6
+[irx-census] new import 989nomid_irx+0x19a64 thbase:20
+[irx-census] new import 989nomid_irx+0x19a64 intrman:17
+[irx-census] new import 989nomid_irx+0x19a64 intrman:18
+[irx-census] new import 989nomid_irx+0x19a64 thsemap:8
+[irx-census] new import 989nomid_irx+0x19bbc thbase:20
+[irx-census] new import 989nomid_irx+0x19bbc thsemap:6
+[irx-census] new import 989nomid_irx+0x1ba14 intrman:17
+[irx-census] new import 989nomid_irx+0x1ba14 libsd:5
+[irx-census] new import 989nomid_irx+0x1ba14 intrman:18
+[irx-census] new entry 989nomid_irx+0x7830 jal=0 from host
+[irx-census] new import 989nomid_irx+0x7828 thbase:24
+[irx-census] new import smpd_iop_irx+0x2db0 sysclib:14
+[irx-census] new import smpd_iop_irx+0x2db0 snd989:97
+[irx-census] new entry 989nomid_irx+0x7af4 jal=0 from smpd_iop_irx+0x332c
+[irx-census] new import smpd_iop_irx+0x2db0 thsemap:4
+[irx-census] new import smpd_iop_irx+0x8e8 sysclib:14
+[irx-census] new import smpd_iop_irx+0x584 cdvdman:6
+[irx-census] new import smpd_iop_irx+0x584 cdvdman:11
+[irx-census] new import smpd_iop_irx+0x584 cdvdman:8
+[irx-census] new import smpd_iop_irx+0x8e8 sysclib:12
+[irx-census] new import smpd_iop_irx+0x8e8 sysclib:21
+[irx-census] new import smpd_iop_irx+0xcc sysclib:23
+[irx-census] new import smpd_iop_irx+0xcc sysclib:6
+[irx-census] new import smpd_iop_irx+0x40 sysclib:21
+[irx-census] new import smpd_iop_irx+0x40 sysclib:22
+[irx-census] new import smpd_iop_irx+0xcc sysclib:21
+[irx-census] new import smpd_iop_irx+0xcc sysclib:30
+[irx-census] new import smpd_iop_irx+0x8e8 sysclib:19
+[irx-census] new import smpd_iop_irx+0xcc sysclib:29
+[irx-census] new import smpd_iop_irx+0x2d8 sysclib:29
+[irx-census] new import smpd_iop_irx+0x1a54 sysclib:14
+[irx-census] new import smpd_iop_irx+0x6ecc sysclib:14
+[irx-census] new import smpd_iop_irx+0x6460 snd989:48
+[irx-census] new entry 989nomid_irx+0x10cc8 jal=1 from smpd_iop_irx+0x64a0
+[irx-census] new import 989nomid_irx+0x10cc8 cdvdman:11
+[irx-census] new import 989nomid_irx+0x10cc8 thbase:4
+[irx-census] new import 989nomid_irx+0x10cc8 thsemap:4
+[irx-census] new import smpd_iop_irx+0x359c intrman:17
+[irx-census] new import smpd_iop_irx+0x359c intrman:18
+[irx-census] new import 989nomid_irx+0x10cc8 sysclib:14
+[irx-census] new import 989nomid_irx+0x10cc8 thbase:6
+[irx-census] new import smpd_iop_irx+0x6460 thsemap:4
+[irx-census] new import smpd_iop_irx+0x6460 thbase:4
+[irx-census] new import smpd_iop_irx+0x6460 thbase:6
+[irx-census] new import smpd_iop_irx+0x6460 cdvdman:37
+[irx-census] new import smpd_iop_irx+0x11d0 thbase:4
+[irx-census] new import smpd_iop_irx+0x11d0 thbase:6
+[irx-census] new import smpd_iop_irx+0x11d0 thsemap:4
+[irx-census] new import smpd_iop_irx+0x11d0 thbase:39
+[irx-census] new import smpd_iop_irx+0x11d0 timrman:4
+[irx-census] new import smpd_iop_irx+0x11d0 timrman:20
+[irx-census] new import smpd_iop_irx+0x11d0 timrman:22
+[irx-census] new import smpd_iop_irx+0x11d0 timrman:23
+[irx-census] new import smpd_iop_irx+0x401c snd989:75
+[irx-census] new entry 989nomid_irx+0x718c jal=0 from smpd_iop_irx+0x4050
+[irx-census] new import smpd_iop_irx+0x4528 thbase:4
+[irx-census] new import smpd_iop_irx+0x4528 thbase:6
+[irx-census] new import smpd_iop_irx+0x4528 thsemap:4
+[irx-census] new import smpd_iop_irx+0x2bc0 intrman:17
+[irx-census] new import smpd_iop_irx+0x2bc0 sifman:7
+[irx-census] new import smpd_iop_irx+0x2bc0 intrman:18
+[irx-census] new import smpd_iop_irx+0x2bc0 sifman:8
+[irx-census] new import smpd_iop_irx+0x2c88 sysclib:23
+[irx-census] new import smpd_iop_irx+0x2c88 sysmem:8
+[irx-census] new import smpd_iop_irx+0x2c88 sysmem:7
+[irx-census] new import smpd_iop_irx+0x2db0 stdio:4
+[irx-census] new entry 989nomid_irx+0x7864 jal=0 from host
+[irx-census] new import 989nomid_irx+0x7828 thbase:26
+[irx-census] new import 989nomid_irx+0x10830 thsemap:9
+[irx-census] new import 989nomid_irx+0x10830 thbase:20
+[irx-census] new import 989nomid_irx+0x10750 thbase:20
+[irx-census] new import 989nomid_irx+0x10750 thsemap:6
+[irx-census] new import 989nomid_irx+0x7828 thsemap:6
+[irx-census] new entry 989nomid_irx+0x16c44 jal=0 from host
+[irx-census] new import 989nomid_irx+0x16bcc thsemap:8
+[irx-census] new entry 989nomid_irx+0x17090 jal=0 from host
+[irx-census] new import 989nomid_irx+0x16f8c thsemap:8
+[irx-census] new entry 989nomid_irx+0x13af4 jal=0 from host
+[irx-census] new import 989nomid_irx+0x13ab4 thsemap:8
+[irx-census] new entry 989nomid_irx+0x156e4 jal=0 from host
+[irx-census] new import 989nomid_irx+0x15518 thsemap:8
+[irx-census] new entry smpd_iop_irx+0x6418 jal=0 from host
+[irx-census] new import smpd_iop_irx+0x4af4 thbase:20
+[irx-census] new import smpd_iop_irx+0x4af4 intrman:17
+[irx-census] new import smpd_iop_irx+0x4af4 intrman:18
+[irx-census] new import smpd_iop_irx+0x4af4 thsemap:8
+[irx-census] new import smpd_iop_irx+0x4bb8 thsemap:6
+[irx-census] new import smpd_iop_irx+0x5194 thsemap:8
+[irx-census] new entry smpd_iop_irx+0x643c jal=0 from host
+[irx-census] new import smpd_iop_irx+0x5548 thsemap:6
+[irx-census] new import smpd_iop_irx+0x5548 thsemap:8
+[irx-census] new entry smpd_iop_irx+0xff4 jal=0 from host
+[irx-census] new import smpd_iop_irx+0xd8c thsemap:8
+[irx-census] new entry smpd_iop_irx+0x40b0 jal=0 from host
+[irx-census] new import smpd_iop_irx+0x4064 thsemap:8
+[irx-census] new entry smpd_iop_irx+0x11a0 jal=0 from host
+[irx-census] new import smpd_iop_irx+0xd8c thsemap:7
+[irx-census] new import smpd_iop_irx+0xd8c cdvdman:28
+[irx-census] new import 989nomid_irx+0xdba8 intrman:17
+[irx-census] new import 989nomid_irx+0xdba8 libsd:6
+[irx-census] new import 989nomid_irx+0xdba8 libsd:5
+[irx-census] new import 989nomid_irx+0xdba8 intrman:18
+[irx-census] new import 989nomid_irx+0xde80 intrman:17
+[irx-census] new import 989nomid_irx+0xde80 intrman:18
+[irx-census] new import 989nomid_irx+0xde80 libsd:23
+[irx-census] new import 989nomid_irx+0xde80 libsd:9
+[irx-census] new import 989nomid_irx+0xae54 intrman:17
+[irx-census] new import 989nomid_irx+0xae54 libsd:26
+[irx-census] new import 989nomid_irx+0xae54 intrman:18
+[irx-census] new import 989nomid_irx+0xe2e8 libsd:31
+[irx-census] new import 989nomid_irx+0xe2e8 libsd:19
+[irx-census] new import 989nomid_irx+0xe2e8 intrman:17
+[irx-census] new import 989nomid_irx+0xe2e8 libsd:5
+[irx-census] new import 989nomid_irx+0xe2e8 libsd:11
+[irx-census] new import 989nomid_irx+0xe2e8 intrman:18
+[irx-census] new import smpd_iop_irx+0x5d70 sysclib:27
+[irx-census] new import smpd_iop_irx+0x5dfc sysclib:23
+[irx-census] new import smpd_iop_irx+0x5dfc sysclib:20
+[irx-census] new import smpd_iop_irx+0x5dfc sysclib:6
+[irx-census] new import smpd_iop_irx+0x5dfc sysclib:22
+[irx-census] new import smpd_iop_irx+0x5bc0 sysclib:19
+[irx-census] new import smpd_iop_irx+0x444 sysclib:23
+[irx-census] new import smpd_iop_irx+0x444 sysclib:6
+[irx-census] new import smpd_iop_irx+0x444 sysclib:21
+[irx-census] new import smpd_iop_irx+0x444 sysclib:29
+[irx-census] new import smpd_iop_irx+0x5bc0 thsemap:6
+[irx-census] new import smpd_iop_irx+0x5f5c sysclib:23
+[irx-census] new import smpd_iop_irx+0x5f5c sysclib:20
+[irx-census] new import smpd_iop_irx+0x5f5c sysclib:6
+[irx-census] new import smpd_iop_irx+0x12fc sysclib:14
+[irx-census] new import smpd_iop_irx+0x5194 sysclib:23
+[irx-census] new import smpd_iop_irx+0x5194 thbase:43
+[irx-census] new import smpd_iop_irx+0x1cb4 cdvdman:11
+[irx-census] new import smpd_iop_irx+0x1cb4 cdvdman:13
+[irx-census] new import smpd_iop_irx+0x1cb4 cdvdman:6
+[irx-census] new import smpd_iop_irx+0x1cb4 cdvdman:8
+[irx-census] new import smpd_iop_irx+0x5194 thsemap:6
+[irx-census] new entry smpd_iop_irx+0x4dec jal=0 from host
+[irx-census] new import smpd_iop_irx+0x4d84 cdvdman:8
+[irx-census] new import smpd_iop_irx+0x6460 thsemap:6
+[irx-census] new import smpd_iop_irx+0x6460 thsemap:8
+[irx-census] new import smpd_iop_irx+0x41e4 thsemap:6
+[irx-census] new import smpd_iop_irx+0x41e4 sysclib:30
+[irx-census] new import smpd_iop_irx+0x4064 sifcmd:23
+[irx-census] new import smpd_iop_irx+0x4064 snd989:129
+[irx-census] new entry 989nomid_irx+0x83dc jal=1 from smpd_iop_irx+0x4178
+[irx-census] new import 989nomid_irx+0x83dc sysclib:14
+[irx-census] new import smpd_iop_irx+0x359c sysmem:4
+[irx-census] new import 989nomid_irx+0x83dc sysclib:12
+[irx-census] new import smpd_iop_irx+0x4064 thbase:33
+[irx-census] new import 989nomid_irx+0x9da4 thsemap:9
+[irx-census] new import 989nomid_irx+0x9a1c intrman:17
+[irx-census] new import 989nomid_irx+0x9a1c libsd:26
+[irx-census] new import 989nomid_irx+0x9a1c libsd:17
+[irx-census] new import 989nomid_irx+0x9a1c intrman:18
+[irx-census] new import 989nomid_irx+0x9df8 thsemap:8
+[irx-census] new entry 989nomid_irx+0x78bc jal=0 from host
+[irx-census] new import 989nomid_irx+0x7828 thsemap:7
+[irx-census] new import 989nomid_irx+0x9e48 intrman:17
+[irx-census] new import 989nomid_irx+0x9e48 intrman:18
+[irx-census] new import smpd_iop_irx+0x4064 snd989:15
+[irx-census] new entry 989nomid_irx+0xa3c0 jal=1 from smpd_iop_irx+0x41c4
+[irx-census] new import smpd_iop_irx+0x29e4 snd989:26
+[irx-census] new entry 989nomid_irx+0xce20 jal=1 from smpd_iop_irx+0x2ad8
+[irx-census] new import smpd_iop_irx+0x6ecc sifcmd:23
+[irx-census] new import 989nomid_irx+0xe23c intrman:17
+[irx-census] new import 989nomid_irx+0xe23c libsd:5
+[irx-census] new import 989nomid_irx+0xe23c intrman:18
+[irx-census] new entry dbcman_irx+0x1bcc jal=0 from host
+[irx-census] new import mc2_d_irx+0x1e1c thsemap:8
+[irx-census] new import mc2_d_irx+0x1f74 sysclib:14
+[irx-census] new import mc2_d_irx+0x1ddc dbcman:8
+[irx-census] new entry dbcman_irx+0x31c jal=0 from mc2_d_irx+0x1dfc
+[irx-census] new import dbcman_irx+0xa4 thsemap:8
+[irx-census] new import dbcman_irx+0xa4 sifman:32
+[irx-census] new import mc2_d_irx+0x1e1c thsemap:6
+[irx-census] new entry dbcman_irx+0x2f4 jal=0 from host
+[irx-census] new import dbcman_irx+0xa4 thsemap:7
+[irx-census] new import mc2_d_irx+0x1e1c dbcman:9
+[irx-census] new entry dbcman_irx+0x428 jal=0 from mc2_d_irx+0x1e2c
+[irx-census] new import mc2_d_irx+0x2b98 sysclib:12
+[irx-census] new entry smpd_iop_irx+0x46b4 jal=1 from smpd_iop_irx+0x54bc
+[irx-census] new import smpd_iop_irx+0x6460 snd989:67
+[irx-census] new entry 989nomid_irx+0xeea0 jal=1 from smpd_iop_irx+0x6710
+[irx-census] new import 989nomid_irx+0x105cc thbase:20
+[irx-census] new import 989nomid_irx+0x105cc intrman:17
+[irx-census] new import 989nomid_irx+0x105cc intrman:18
+[irx-census] new import 989nomid_irx+0x105cc thsemap:8
+[irx-census] new import smpd_iop_irx+0x4064 snd989:77
+[irx-census] new entry 989nomid_irx+0x71cc jal=0 from smpd_iop_irx+0x409c
+[irx-census] new import smpd_iop_irx+0x6460 snd989:68
+[irx-census] new entry 989nomid_irx+0xf00c jal=1 from smpd_iop_irx+0x6730
+[irx-census] new import smpd_iop_irx+0x2db0 snd989:114
+[irx-census] new entry 989nomid_irx+0xcb78 jal=1 from smpd_iop_irx+0x31ac
+[irx-census] new import 989nomid_irx+0xe558 intrman:17
+[irx-census] new import 989nomid_irx+0xe558 intrman:18
+[irx-census] new import smpd_iop_irx+0x2db0 snd989:115
+[irx-census] new entry 989nomid_irx+0xd414 jal=1 from smpd_iop_irx+0x2e74
+[irx-census] new import smpd_iop_irx+0x2db0 sysclib:30
+[irx-census] new import smpd_iop_irx+0x617c sysclib:19
+[irx-census] new import smpd_iop_irx+0x572c sysclib:27
+[irx-census] new import smpd_iop_irx+0x572c sysclib:6
+[irx-census] new import 989nomid_irx+0xe7e4 intrman:17
+[irx-census] new import 989nomid_irx+0xe7e4 intrman:18
+[irx-census] new import 989nomid_irx+0x1ad54 intrman:17
+[irx-census] new import 989nomid_irx+0x1ad54 intrman:18
+[irx-census] new import 989nomid_irx+0xe888 intrman:17
+[irx-census] new import 989nomid_irx+0xe888 intrman:18
+[irx-census] new import smpd_iop_irx+0x2170 snd989:49
+[irx-census] new entry 989nomid_irx+0x115b0 jal=1 from smpd_iop_irx+0x2264
+[irx-census] new import 989nomid_irx+0x180e8 intrman:17
+[irx-census] new import 989nomid_irx+0x180e8 intrman:18
+[irx-census] new import 989nomid_irx+0x19d60 intrman:17
+[irx-census] new import 989nomid_irx+0x19d60 libsd:5
+[irx-census] new import 989nomid_irx+0x19d60 libsd:8
+[irx-census] new import 989nomid_irx+0x19d60 libsd:7
+[irx-census] new import 989nomid_irx+0x19d60 intrman:18
+[irx-census] new import 989nomid_irx+0x189b4 intrman:17
+[irx-census] new import 989nomid_irx+0x189b4 intrman:18
+[irx-census] new import 989nomid_irx+0x182b0 intrman:17
+[irx-census] new import 989nomid_irx+0x182b0 intrman:18
+[irx-census] new import 989nomid_irx+0x115b0 thsemap:6
+[irx-census] new import 989nomid_irx+0x13ab4 intrman:17
+[irx-census] new import 989nomid_irx+0x13ab4 intrman:18
+[irx-census] new import smpd_iop_irx+0x1784 snd989:41
+[irx-census] new entry 989nomid_irx+0x2b48 jal=1 from smpd_iop_irx+0x18c0
+[irx-census] new import 989nomid_irx+0x15124 sysclib:12
+[irx-census] new import 989nomid_irx+0x15124 thsemap:6
+[irx-census] new import smpd_iop_irx+0x1784 snd989:32
+[irx-census] new entry 989nomid_irx+0xcef8 jal=1 from smpd_iop_irx+0x18d0
+[irx-census] new import 989nomid_irx+0x15518 intrman:17
+[irx-census] new import 989nomid_irx+0x19288 intrman:17
+[irx-census] new import 989nomid_irx+0x19288 intrman:18
+[irx-census] new import 989nomid_irx+0x15518 intrman:18
+[irx-census] new import 989nomid_irx+0x14fec thsemap:6
+[irx-census] new import 989nomid_irx+0x15518 thsemap:6
+[irx-census] new import 989nomid_irx+0x18214 intrman:17
+[irx-census] new import 989nomid_irx+0x18214 intrman:18
+[irx-census] new import 989nomid_irx+0x16bcc intrman:17
+[irx-census] new import 989nomid_irx+0x16bcc libsd:26
+[irx-census] new import 989nomid_irx+0x16bcc intrman:18
+[irx-census] new import 989nomid_irx+0x16f8c intrman:17
+[irx-census] new import 989nomid_irx+0x16f8c libsd:17
+[irx-census] new import 989nomid_irx+0x16f8c intrman:18
+[irx-census] new entry 989nomid_irx+0x7994 jal=0 from host
+[irx-census] new import 989nomid_irx+0x17494 thsemap:6
+[irx-census] new import 989nomid_irx+0x17890 intrman:17
+[irx-census] new import 989nomid_irx+0x17890 libsd:5
+[irx-census] new import 989nomid_irx+0x17890 libsd:8
+[irx-census] new import 989nomid_irx+0x17890 libsd:7
+[irx-census] new import 989nomid_irx+0x17890 libsd:9
+[irx-census] new import 989nomid_irx+0x17890 intrman:18
+[irx-census] new entry 989nomid_irx+0x105cc jal=1 from 989nomid_irx+0xcf2c
+[irx-census] new import smpd_iop_irx+0x1784 snd989:117
+[irx-census] new entry 989nomid_irx+0xd4fc jal=1 from smpd_iop_irx+0x18e8
+[irx-census] new import smpd_iop_irx+0x1784 snd989:36
+[irx-census] new entry 989nomid_irx+0xd330 jal=1 from smpd_iop_irx+0x1904
+[irx-census] new import smpd_iop_irx+0x1784 snd989:38
+[irx-census] new entry 989nomid_irx+0xd394 jal=1 from smpd_iop_irx+0x1920
+[irx-census] new import smpd_iop_irx+0x2170 snd989:28
+[irx-census] new entry 989nomid_irx+0xd688 jal=1 from smpd_iop_irx+0x22b4
+[irx-census] new import 989nomid_irx+0x125ec intrman:17
+[irx-census] new import 989nomid_irx+0x125ec libsd:5
+[irx-census] new import 989nomid_irx+0x125ec intrman:18
+[irx-census] new entry smpd_iop_irx+0x46b4 jal=1 from smpd_iop_irx+0x5104
+[irx-census] new import 989nomid_irx+0x1a878 intrman:17
+[irx-census] new import 989nomid_irx+0x1a878 libsd:7
+[irx-census] new import 989nomid_irx+0x1a878 intrman:18
+[irx-census] new import 989nomid_irx+0x13258 intrman:17
+[irx-census] new import 989nomid_irx+0x13258 libsd:10
+[irx-census] new import 989nomid_irx+0x13258 intrman:18
+[irx-census] new import 989nomid_irx+0x13258 libsd:9
+[irx-census] new import smpd_iop_irx+0x26bc snd989:25
+[irx-census] new entry 989nomid_irx+0xcdd4 jal=1 from smpd_iop_irx+0x2740
+[irx-census] new import 989nomid_irx+0x18e6c intrman:17
+[irx-census] new import 989nomid_irx+0x18e6c libsd:5
+[irx-census] new import 989nomid_irx+0x18e6c intrman:18
+[irx-census] new import 989nomid_irx+0x1c6e8 intrman:17
+[irx-census] new import 989nomid_irx+0x1c6e8 libsd:5
+[irx-census] new import 989nomid_irx+0x1c6e8 intrman:18
+[irx-census] new import smpd_iop_irx+0x2448 snd989:25
+[irx-census] new entry 989nomid_irx+0xcdd4 jal=1 from smpd_iop_irx+0x267c
+[irx-census] new import 989nomid_irx+0x12e90 thsemap:6
+[irx-census] new import 989nomid_irx+0x17494 intrman:17
+[irx-census] new import 989nomid_irx+0x17494 libsd:9
+[irx-census] new import 989nomid_irx+0x17494 intrman:18
+[irx-census] new entry 989nomid_irx+0x18be4 jal=1 from 989nomid_irx+0x18ee8
+[irx-census] new entry 989nomid_irx+0x1c634 jal=1 from 989nomid_irx+0x19090
+[irx-census] new entry 989nomid_irx+0x1bf48 jal=1 from 989nomid_irx+0x18fe4
+[irx-census] new import 989nomid_irx+0x1a374 intrman:17
+[irx-census] new import 989nomid_irx+0x1a374 libsd:5
+[irx-census] new import 989nomid_irx+0x1a374 libsd:8
+[irx-census] new import 989nomid_irx+0x1a374 libsd:7
+[irx-census] new import 989nomid_irx+0x1b5dc libsd:13
+[irx-census] new entry libsd_irx+0x38a0 jal=0 from 989nomid_irx+0x1b62c
+[irx-census] new import 989nomid_irx+0x1a374 libsd:9
+[irx-census] new import 989nomid_irx+0x1a374 intrman:18
+[irx-census] new import 989nomid_irx+0x108d0 libsd:6
+[irx-census] new import smpd_iop_irx+0x359c snd989:25
+[irx-census] new entry 989nomid_irx+0xcdd4 jal=1 from smpd_iop_irx+0x36b4
+[irx-census] new import smpd_iop_irx+0x359c snd989:41
+[irx-census] new entry 989nomid_irx+0x2b48 jal=1 from smpd_iop_irx+0x3624
+[irx-census] new import smpd_iop_irx+0x359c snd989:32
+[irx-census] new entry 989nomid_irx+0xcef8 jal=1 from smpd_iop_irx+0x3634
+[irx-census] new import 989nomid_irx+0x650c intrman:17
+[irx-census] new import 989nomid_irx+0x650c libsd:5
+[irx-census] new import 989nomid_irx+0x650c intrman:18
+[irx-census] new import 989nomid_irx+0x1ac34 intrman:17
+[irx-census] new import 989nomid_irx+0x1ac34 intrman:18
+[irx-census] new import 989nomid_irx+0x1a990 intrman:17
+[irx-census] new import 989nomid_irx+0x1a990 libsd:7
+[irx-census] new import 989nomid_irx+0x1a990 intrman:18
+[irx-census] new entry smpd_iop_irx+0x26bc jal=1 from smpd_iop_irx+0x1188
+[irx-census] new entry smpd_iop_irx+0x46b4 jal=1 from smpd_iop_irx+0x1180
+[irx-census] new entry 989nomid_irx+0x13258 jal=1 from 989nomid_irx+0x12f2c
+[irx-census] new entry 989nomid_irx+0xf5b0 jal=1 from 989nomid_irx+0x10ba0
+[irx-census] new entry 989nomid_irx+0x10cac jal=1 from 989nomid_irx+0x294c
+[irx-census] new import 989nomid_irx+0x13258 libsd:6
+[irx-census] new import 989nomid_irx+0x169b4 thsemap:6
+[irx-census] new entry 989nomid_irx+0xcdec jal=0 from smpd_iop_irx+0x2740
+[irx-census] new entry 989nomid_irx+0x10830 jal=1 from 989nomid_irx+0x1092c
+[irx-census] new entry 989nomid_irx+0x11cf4 jal=1 from 989nomid_irx+0x13228
+[irx-census] new entry 989nomid_irx+0x392c jal=1 from 989nomid_irx+0xe49c
+[irx-census] new entry 989nomid_irx+0x18214 jal=1 from 989nomid_irx+0x13580
+[irx-census] new import smpd_iop_irx+0x19b4 snd989:29
+[irx-census] new entry 989nomid_irx+0xcd84 jal=1 from smpd_iop_irx+0x19e8
+[irx-census] new import 989nomid_irx+0x12a84 intrman:17
+[irx-census] new import 989nomid_irx+0x12a84 intrman:18
+[irx-census] new import 989nomid_irx+0x18424 intrman:17
+[irx-census] new import 989nomid_irx+0x18424 intrman:18
+[irx-census] new import 989nomid_irx+0x18378 intrman:17
+[irx-census] new import 989nomid_irx+0x18378 intrman:18
+[irx-census] new import 989nomid_irx+0x12a84 libsd:5
+[irx-census] new import 989nomid_irx+0x12a84 thsemap:6
+[irx-census] new import smpd_iop_irx+0x41e4 snd989:11
+[irx-census] new entry 989nomid_irx+0x97fc jal=1 from smpd_iop_irx+0x4434
+[irx-census] new import 989nomid_irx+0xa24c intrman:17
+[irx-census] new import 989nomid_irx+0xa24c intrman:18
+[irx-census] new import smpd_iop_irx+0x41e4 snd989:15
+[irx-census] new entry 989nomid_irx+0xa3c0 jal=1 from smpd_iop_irx+0x443c
+[irx-census] new entry smpd_iop_irx+0x4908 jal=1 from smpd_iop_irx+0x2cf0
+[irx-census] new import smpd_iop_irx+0x572c sysclib:22
+[irx-census] new entry 989nomid_irx+0x13790 jal=1 from 989nomid_irx+0x13718
+[irx-census] new entry 989nomid_irx+0x1bf48 jal=1 from 989nomid_irx+0x6798
+[irx-census] new import smpd_iop_irx+0x359c snd989:117
+[irx-census] new entry 989nomid_irx+0xd4fc jal=1 from smpd_iop_irx+0x35d0
+[irx-census] new import smpd_iop_irx+0x2db0 snd989:29
+[irx-census] new entry 989nomid_irx+0xcd84 jal=1 from smpd_iop_irx+0x3584
+[irx-census] new entry smpd_iop_irx+0x1550 jal=1 from smpd_iop_irx+0x5110
+[irx-census] new import 989nomid_irx+0xf86c intrman:17
+[irx-census] new import 989nomid_irx+0xf86c intrman:18
+[irx-census] new entry smpd_iop_irx+0x2088 jal=1 from smpd_iop_irx+0x15b8
+[irx-census] new entry smpd_iop_irx+0x18 jal=0 from 989nomid_irx+0x210
+[irx-census] new entry 989nomid_irx+0x6e9c jal=1 from 989nomid_irx+0x686c
+[irx-census] new entry 989nomid_irx+0x1a990 jal=1 from 989nomid_irx+0x10ba8
+[irx-census] new entry 989nomid_irx+0x1c634 jal=1 from 989nomid_irx+0x67d8
+[irx-census] new entry smpd_iop_irx+0x4bb8 jal=1 from smpd_iop_irx+0x2128
+[irx-census] new entry 989nomid_irx+0x4748 jal=1 from 989nomid_irx+0xf608
+[irx-census] new entry 989nomid_irx+0xcdf8 jal=0 from smpd_iop_irx+0x2740
+[irx-census] new entry smpd_iop_irx+0x50c4 jal=1 from smpd_iop_irx+0x5214

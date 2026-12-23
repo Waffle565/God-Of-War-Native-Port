@@ -1,0 +1,10 @@
+58c214f6640f2731b7251df7c5de4bd8 *port/g1pb/bin/ps2EntryRunner.exe
+zone slot 1 ...
+   FAIL ['never reached gameplay', 'no captures'] 
+# Zone check 20261223_121341
+
+| slot | gameplay start | fps (last windows) | game speed (mean, min-max) | captures | result |
+|---|---|---|---|---|---|
+| 1 | None | 60.1, 59.4, 59.3, 59.1 | 1.00 (0.97-1.02) | 0 | FAIL: never reached gameplay; no captures |
+report: port/g1pb/zones\20261223_121341\report.md
+ZEXIT=1

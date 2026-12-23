@@ -53,3 +53,9 @@ port/switch/sweep/**/*.jpg
 port/switch/sweep/**/*.png
 port/switch/logs/**/*.jpg
 port/switch/logs/**/*.png
+# gow2-pcq3: gow1-pb PC exe copies and run folders (port/g1pb/pcrun.sh, pcrun_kl.sh, pcdiag.sh)
+port/g1pb/bin*/
+port/g1pb/diag*/
+port/g1pb/zones*/
+port/g1pb/pc_build.log
+port/g1pb/pc_cfg.log
