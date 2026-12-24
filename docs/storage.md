@@ -51,7 +51,7 @@ GoW1 material (paths relative to `gow1\` unless they start with `gamedata\` or `
 | `port/zones_spd*/`, `port/switch/sweep_dips/`, `port/pcsx2state/` | Old PC zone-speed runs (status.md 2026-10-22), an old dips sweep, the PCSX2 state dump (diagnostics.md). |
 | `repo/`, `port/`, `scratchpad/`, `nat*/`, `switch/` | Earlier cleanup passes (2026-10-24/25): big run logs, VU1 work trees, old packages; `MOVED_LIST_first_pass.txt` lists them. |
 
-| `ext/PS2Recomp-kl-*` (2026-11-08 pass, sw-clean3) | The side git worktrees of `ext/PS2Recomp` (natiop*, natvu1*, natpc, natspd, core1, dkdraw, iopthr, swdeko, swee*, swpresent, swstall, swvu1*, vu1cyc, vu1fast, vu1hle, vu1jr, vu1par, vu1split), moved whole (sources, untracked generated files, `out/vu1pregen`, any uncommitted edits). Their branches `agent/*` stay in `ext/PS2Recomp/.git`; the worktree entries were pruned. To use one again: `git -C ext/PS2Recomp worktree add ext/PS2Recomp-kl-<wt> agent/<branch>` (or copy the folder back and run `git worktree repair` in it). Scripts that name them (port/vu1jr, port/vu1fast, port/vu1cyc `hb.sh`/`build_pc.sh`, port/natiop*_gate.sh, tools/switch_stall/swb.sh) need the folder back first. 2026-12-23 (disk-d2): the 12 copies identical to their branch tip were deleted (natspd, natvu1d/e/f/h/i/k/m/q, swpresent, swstall, swvu1: `git worktree add` recreates them, generated files rerun); the 19 with uncommitted edits stay. |
+| `ext/PS2Recomp-kl-*` (2026-11-08 pass, sw-clean3) | The side git worktrees of `ext/PS2Recomp` (natiop*, natvu1*, natpc, natspd, core1, dkdraw, iopthr, swdeko, swee*, swpresent, swstall, swvu1*, vu1cyc, vu1fast, vu1hle, vu1jr, vu1par, vu1split), moved whole (sources, untracked generated files, `out/vu1pregen`, any uncommitted edits). Their branches `agent/*` stay in `ext/PS2Recomp/.git`; the worktree entries were pruned. To use one again: `git -C ext/PS2Recomp worktree add ext/PS2Recomp-kl-<wt> agent/<branch>` (or copy the folder back and run `git worktree repair` in it). Scripts that name them (port/vu1jr, port/vu1fast, port/vu1cyc `hb.sh`/`build_pc.sh`, port/natiop*_gate.sh, tools/switch_stall/swb.sh) need the folder back first. 2026-12-23 (disk-d2): the 12 copies identical to their branch tip were deleted (natspd, natvu1d/e/f/h/i/k/m/q, swpresent, swstall, swvu1: `git worktree add` recreates them, generated files rerun); the 19 with uncommitted edits stay. 2026-12-24 (gow1-wtclean): 14 of the register_functions.cpp-only copies deleted too; left: natiop2, natvu1 (see below) and the 3 real-code copies natiop-pc, natpc, swee. |
 | `gamedata/gow1/proto/` | `ref/proto` (the 2004-12-23 Hydra demo prototype extracted: ISO + files/), also in `gamedata/gow1/God of War (Dec 23, 2004 prototype).7z`. |
 | `wsl/gow1/root-gow1-20261121.tar.gz` (+ `.list.txt`) | WSL GoW1 side trees (gow1-tidy pass below). |
 | `wsl/gow1/root-gow1-recs-20261121.tar.gz` | WSL `/root/nrs` (the VU1 recordings `*.vifrec` + `nk/`, `nq/`, dumps named by native-render-study.md and `tools/vu1_nat/nca.sh` / `nc8.sh` / `ent.sh`), `/root/fight.rec`, `menu.rec`, `q_*.rec`, `ic*_*.rec` (vu1-gpu.md), `hle_menu.dump`, `ref_menu.dump`, and the October harness result texts `/root/vu1h/*.txt` (`nca_*` etc., performance.md). Untar in `/root` before running those tools. |
@@ -230,3 +230,19 @@ vu1hle, vu1jr, vu1par, vu1split`: only `ps2xRuntime/src/runner/register_function
 the generated registration list, natvu1 also an untracked `mc2_ecc_table.inc`; `natiop-pc` 8 files + `mc2_ecc_table.inc`, `natpc` 4 + `ps2_window_win.cpp`,
 `swee` 28 files); `ext\PS2Recomp-kl\out\build-pc` (disk-list phase 3); `port\switch\nsp\out\base_20261018_v0.nsp`
 (the installed title's program and the `REUSE_NSP`, manager decision); all ISOs, the prototype, `cards\`, `wsl-backup`.
+
+## gow1-wtclean (2026-12-24, user-approved): register_functions.cpp-only worktree copies on D:
+
+Under `D:\Claude Archive\GoW-Archive\gow1\ext\` (plain folders: their `ext/PS2Recomp` worktree entries were pruned in
+2026-11, so no `git worktree remove`). Checked per copy, right before deleting, with `--git-dir=ext/PS2Recomp/.git`, the
+copy as work tree and a temporary index read from its `agent/*` branch tip: the only modified tracked file is
+`ps2xRuntime/src/runner/register_functions.cpp`, and its diff (122202 lines, all removals, every line of the form
+`g_ps2RecompiledFunctionTable[N] = sub_...; // 0x...`) is the regenerated function table, identical in size in all 16; no
+untracked non-ignored file; the ignored part is generated output (`ps2xRuntime/src/runner/*.cpp|h`, `ps2xIOP/src/native/iopn_*`,
+`gs_dk_shaders_gen.cpp`, `out/` build logs, `vu1pregen*`/`gen*`, swdeko's 2026-10-19 zone-check run). Deleted (14, 0.44 GB):
+`core1, dkdraw, iopthr, natiop, swdeko, swee4, swee5, swvu1b, vu1cyc, vu1fast, vu1hle, vu1jr, vu1par, vu1split`. To use one
+again: `git -C ext/PS2Recomp worktree add ext/PS2Recomp-kl-<wt> agent/<branch>` (branches sw-core1, sw-dkdraw, sw-iopthr,
+natiop, sw-deko3d, sw-ee4, sw-ee5, sw-vu1b, sw-vu1cyc, sw-vu1fast, sw-vu1-hle, sw-vu1jr, sw-vu1-par, sw-vu1split; all kept)
+and rerun the generators. Kept: `natiop2` (its branch `agent/natiop2` has 11 commits in no other branch: safe in the kept
+ref, but the check asked for none), `natvu1` (untracked `ps2xIOP/src/modules/mc2_ecc_table.inc`, byte-equal to the blob
+committed in 501a45b, but still an untracked hand-written file); the 3 real-code copies `natiop-pc, natpc, swee` untouched.
