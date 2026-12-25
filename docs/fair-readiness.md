@@ -161,6 +161,7 @@ for the fair".
   menu, no hbmenu: **cause not found** (G2 docs/performance.md "Launch probe lp1"); the title check stays.
   **Auto-stop proven (r23):** at a 44 C ceiling the arena fight stopped itself after 4 min (board 44.1 C three times),
   closed the save store and left through the normal exit; user saves unchanged.
+  The save written before a stop loads in the next boot, byte-exact (r26: same data fingerprint, gameplay reached).
 - **GS texture slots (from the code, G2 ext gs_dk.cpp / gs_hw_backend.cpp):** the deko3d backend has **16384 image
   descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
   render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds
