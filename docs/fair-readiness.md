@@ -141,6 +141,11 @@ for the fair".
   rising ~0.12 C per minute after minute 7 (battery ~0.07 C per minute): on that slope the board reaches the 48 C
   limit at about minute 27, so the 60-min continuous run was **not started** (coordinator's rule). Applies to
   **handheld on the charger only**; docked (dock clocks, less airflow) is NOT TESTED and expected warmer.
+- **Parts 1 and 2 probably went above 48 C unseen.** They ran at the same clocks (1785 / 460.8 / 1600, handheld on
+  the charger) for 61 and 65 min, i.e. well past the ~27 min at which the 15-min heat run's board slope reaches 48 C,
+  but update_irxfix has no meter, so no temperature was recorded. They passed for stability (no crash, hang, clock
+  drop or fps decay), not as proof that the board stays under 48 C. The meter build gets an automatic thermal stop
+  for the test runs (G2 docs/performance.md "Thermal stop"), so later long runs cannot pass the limit unseen.
 - **GS texture slots (from the code, G2 ext gs_dk.cpp / gs_hw_backend.cpp):** the deko3d backend has **16384 image
   descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
   render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds
