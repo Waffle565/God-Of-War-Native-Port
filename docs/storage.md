@@ -292,3 +292,13 @@ Candidates (sizes measured 25/12):
 
 Totals: **delete-safe 19.3 GB** (14.6 on NTFS, 4.7 inside WSL), **move to D 13.2 GB** (D: has ~133 GB free), later
 6.8 GB more once the een2 / pwr / stg1 lines close. Not counted: the ~24 GB of untrimmed VHDX blocks (shutdown / compaction).
+
+### Step 1 done (2026-12-25, manager-approved): the two PC build trees deleted
+Deleted `ext/PS2Recomp-lot1/out/build` and `ext/PS2Recomp-pwr/out/build` (GoW II repo; the empty `out/` dirs stay).
+Checked right before: (a) exe copies present, PE32+ x64 headers valid (MZ / PE, machine 0x8664), md5 equal to the tree's
+`out/build/ps2xRuntime/RelWithDebInfo/ps2EntryRunner.exe`: `port/gsl1/bin` a89190b540c99746163c9703beff6948 (= its
+`bin.md5`), `port/pwr/bin` d2cbb06217c26fcef2947eafef660437 (no recorded md5 file); no launch needed. (b) worktrees clean
+(no tracked change, no untracked non-ignored file): `gsw/lot1` cbc6d54, `gow2-pwr` ad96bcc; branches kept. (c) no Windows
+process (command line / exe path) and no WSL process or cwd uses them, rename lock test passed on both; only
+`port/gsl1/pcbuild.sh`, `port/pwr/seed.sh` + `pcbuild.sh` name them (rebuild: rerun those). The WSL cpu2 GEN build was not
+touched. C: free (df, GiB) 177.3 -> 191.7 (+14.4). Still open: the WSL leftovers and the D: moves (after the GEN build).
