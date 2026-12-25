@@ -150,6 +150,13 @@ for the fair".
   (user, 2026-12-25): every temperature here applies to it, not to a stock Switch. Estimates from stock values (tskin,
   SoC / board offsets, docs/switch-thermal-limits.md) are indicative only; our measurements count. PTM settles after
   heating past its phase change (45 C listed for PTM7950; sources and caveats in docs/switch-thermal-limits.md).
+- **Thermal stop + launch check (2026-12-25):** the meter build update_irxpwr2 stops the game by itself at a ceiling
+  (G2 docs/performance.md "Thermal stop"); first try r21 at 44 C did not fire (max board 43.9 C). Run r22 was invalid:
+  the Homebrew menu took over GoW II's title id at launch (Atmosphere default: R held at launch opens hbmenu; no
+  override_config.ini on the SD), the test keys launched the homebrew "90DNS Testing Utility" by mistake (it only
+  tests DNS; that it changed no setting is NOT verified). The test launch check now needs GoW II's title menu on
+  screen before any key and a per-run nonce in the log. **Fair relevance:** a visitor holding R while the operator
+  starts a game gets the Homebrew menu instead; the operator should start the games with nothing held.
 - **GS texture slots (from the code, G2 ext gs_dk.cpp / gs_hw_backend.cpp):** the deko3d backend has **16384 image
   descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
   render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds
