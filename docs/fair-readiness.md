@@ -173,6 +173,11 @@ for the fair".
   **Auto-stop proven (r23):** at a 44 C ceiling the arena fight stopped itself after 4 min (board 44.1 C three times),
   closed the save store and left through the normal exit; user saves unchanged.
   The save written before a stop loads in the next boot, byte-exact (r26: same data fingerprint, gameplay reached).
+  **Cold hour (r32, 2026-12-25 night):** 60 min of continuous arena fighting from a cold console (board 39 C at boot,
+  its idle floor on the charger): the board levels off from minute ~10-15 at 44-46 C, **max board 46.8 / SoC 45.6 /
+  battery 33.7 C**, computed skin 40-43 C (fan at its lowest step), full clocks, fps mean 53 (5-s min 38), no stop,
+  no hang. The earlier "rising toward 48 C" worry came from a warm start; from cold it stays ~1 C under 48. This
+  console only, handheld on the charger; docked (less airflow) still unmeasured.
 - **GS texture slots (from the code, G2 ext gs_dk.cpp / gs_hw_backend.cpp):** the deko3d backend has **16384 image
   descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
   render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds
