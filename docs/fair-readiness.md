@@ -517,6 +517,17 @@ install) is **obsolete** and will not be built. Rules for every GoW 1 session:
 - The user's own game must be saved and closed first: `sw_ready` closes whatever runs (table above).
 - `dips40s` has no `play.mcd.bak` (kx1's crash-safe write is in the not-installed dips41, G1 docs/saves.md:26-34):
   the session backup is the only copy.
+- **Positive launch check before any game key** (after G2 run r22_t_T: the Homebrew menu took over the game's title
+  id, so tile / picker / title-id checks passed; Atmosphere defaults, no override_config.ini on the SD: R held at
+  launch opens hbmenu): `python tools/switch_titlecheck.py <shot>` must report the GoW 1 title menu (exit 0) on a
+  shot taken after the picker, polled up to ~30 s; otherwise HOME-close and stop, no key. It correlates the logo's dark
+  letter outlines (clip(90 - luminance) in the logo box) with tools/switch_titlecheck_gow1.jpg. Calibration, PC only,
+  all 1457 GoW 1 console shots >= 640 px in port/: 279 title-menu shots 0.656-1.0, every other shot <= 0.213 (the
+  "no save data" message on the same fire, then gameplay); GoW II title menu -0.048, hbmenu 0.035; threshold 0.45.
+  Language independent (the logo box excludes the menu text). Also delete `switch/gow/log.txt` before the launch so
+  a stale log cannot pass the account / save-path check (GoW II adds a per-run `GOW_RUN_NONCE` env line; for GoW 1
+  that would mean an env.txt, which the rule above avoids, so the deleted log plays that role). Not yet wired into a
+  GoW 1 session script (none exists for the long runs yet).
 - GoW II sessions: start the title by its own tile, not `sw_launch`'s first tile (risk above), and the same backup
   of `switch/gow2/users/<user uid>/` when the user has GoW II saves.
 
