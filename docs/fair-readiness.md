@@ -152,11 +152,16 @@ for the fair".
   rising ~0.12 C per minute after minute 7 (battery ~0.07 C per minute): on that slope the board reaches the 48 C
   limit at about minute 27, so the 60-min continuous run was **not started** (coordinator's rule). Applies to
   **handheld on the charger only**; docked (dock clocks, less airflow) is NOT TESTED and expected warmer.
-- **Parts 1 and 2 probably went above 48 C unseen.** They ran at the same clocks (1785 / 460.8 / 1600, handheld on
-  the charger) for 61 and 65 min, i.e. well past the ~27 min at which the 15-min heat run's board slope reaches 48 C,
-  but update_irxfix has no meter, so no temperature was recorded. They passed for stability (no crash, hang, clock
-  drop or fps decay), not as proof that the board stays under 48 C. The meter build gets an automatic thermal stop
-  for the test runs (G2 docs/performance.md "Thermal stop"), so later long runs cannot pass the limit unseen.
+- **Parts 1 and 2: probably not much above 48 C, if at all (still not measured).** They ran at the same clocks
+  (1785 / 460.8 / 1600, handheld on the charger) for 61 and 65 min. update_irxfix has no meter, so no temperature
+  was recorded. At equal load and room temperature the steady temperature does not depend on the starting one, and
+  the cold hour r32 (same scene type and clocks, below) levelled off at a max board of 46.8 C, so the parts probably did
+  not exceed 48 C by much. They passed for stability (no crash, hang, clock drop or fps decay), not as a temperature
+  proof. The meter build has an automatic thermal stop for test runs (G2 docs/performance.md "Thermal stop"), so later
+  long runs cannot pass the limit unseen.
+- **Room temperature:** the r32 result holds for that night's room temperature, which was not measured. A warmer fair
+  hall raises every value by about the same number of degrees: even +10 C stays far from the sleep thresholds, but
+  the fan would spin faster. Docked play (GPU 768 MHz) is to be measured separately.
 - **This console only.** The fair console is delidded with PTM (phase-change material) instead of thermal paste
   (user, 2026-12-25): every temperature here applies to it, not to a stock Switch. Estimates from stock values (tskin,
   SoC / board offsets, docs/switch-thermal-limits.md) are indicative only; our measurements count. PTM settles after
