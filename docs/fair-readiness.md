@@ -159,6 +159,8 @@ for the fair".
   starts a game gets the Homebrew menu instead; the operator should start the games with nothing held.
   Cause probe (10 launches, half with the bot pad re-attached right before, as in r22): 10 / 10 reached the title
   menu, no hbmenu: **cause not found** (G2 docs/performance.md "Launch probe lp1"); the title check stays.
+  **Auto-stop proven (r23):** at a 44 C ceiling the arena fight stopped itself after 4 min (board 44.1 C three times),
+  closed the save store and left through the normal exit; user saves unchanged.
 - **GS texture slots (from the code, G2 ext gs_dk.cpp / gs_hw_backend.cpp):** the deko3d backend has **16384 image
   descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
   render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds
