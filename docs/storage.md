@@ -11,6 +11,11 @@ and per copy time (`<game>\<YYYY-MM-DD_HHMM>\`, each with manifest.txt: path, si
 twice and compared). **No cleanup, archive move, dedup or prune script (prune_elf.sh included) may touch, move or
 delete anything below it**; only the user decides. Made by agent sw-cpu2ab (port/cpu2ab/save_backup.py in the GoW II
 repo, LIST / RETR only over FTP).
+Complete set (2026-12-25): GoW 1 users + old play.mcd `GoW1\2026-12-25_1259`, env.txt
+`gow1-installed\2026-12-25_1310\switch_gow`, GoW 1 exefs `gow1-installed\2026-12-25_1223\exefs`, GoW II users
+`GoW2\2026-12-25_1223`. lang/ (1.24 GB, regenerable from dist / nsp/out) is kept only as a LIST manifest
+(`gow1-installed\2026-12-25_1310\switch_gow_lang_list`); `GoW1\2026-12-25_1223` and `*_INCOMPLETE_stopped` are
+partial copies (no manifest). Slow path for a resetting sys-ftpd: port/cpu2ab/save_one.py (one file per connection).
 
 ## Policy
 - **Useless** (regenerable build intermediates, superseded test packages, scratch): delete.
