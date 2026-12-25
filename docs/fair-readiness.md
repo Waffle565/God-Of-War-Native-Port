@@ -1,6 +1,8 @@
 # Fair readiness (14 January 2027): GoW 1 and GoW II on the Switch
 
-This is a desk review (agent fair-ready, 2026-12-25). It was read-only: no console use, no build, no game run. It
+This is a desk review (agent fair-ready, 2026-12-25; second pass the same day by agent fair-ready2: controller,
+HOME button, 1080p, the audio items' console coverage, GoW 1 tests on the installed build, the console test order).
+It was read-only: no console use, no build, no game run. It
 covers what the docs, logs and code say about showing both Switch ports at the fair. There, visitors play both
 games docked on a TV. Afterwards the user plays both games handheld from start to finish. Every claim cites
 file:line. Repos: **G1** = `C:\Users\lovas\Claude\God Of War` (this repo), **G2** = `C:\Users\lovas\Claude\God Of
@@ -25,12 +27,19 @@ Installed defaults:
    switch are all NOT TESTED (section "Dock mode").
 2. **The test bot's virtual controller can take player 1.** Both games read only player 1 + handheld
    (G2 ps2_pad.cpp:57-64, G1 ps2_pad.cpp:58; G2 docs/switch.md:255-257). Docked there is no handheld input, so a
-   visitor's controller that the system numbers as player 2 is ignored. Before the fair, usb-botbase must be
-   switched off, or player 1 must be checked on the Controller screen.
+   visitor's controller that the system numbers as player 2 is ignored. At the fair the user plays with **one wired
+   Pro Controller zip-tied to the table**: turn usb-botbase off, keep the Joy-Cons away, make the Pro player 1
+   (operator checklist in section "Controller at the fair"). A disconnect never pauses the game (same section).
 3. **No continuous session longer than ~8 min**, no sleep/resume and no button-mashing test, in either game
    (section "Never tested").
-4. **GoW 1: no console tests until a separate test copy exists.** The GoW 1 scripts overwrite the installed exefs and
-   env.txt, and close whatever app is running (section "Save safety").
+4. **The HOME button lets a visitor leave the game** and reach the profiles, System Settings and the home menu. The
+   games could block it (libnx calls exist, not used); non-code measures first (section "HOME button").
+5. **GoW II: 4 of the 5 natively fixed audio items never ran on the console**: PEGA30, the PEGA30 boss item, SPIR37,
+   SPIR38. The fifth (the RHOD50 boss item) did (GoW II table 1, row 3).
+- GoW 1 console tests run on the installed update_dips40s as it is (user decision 2026-12-25), on the test profile
+  "claude" with a copy of the user's save; rules in section "Save safety". The separate test copy of the first pass
+  is obsolete.
+- Console test order: section "Console test order" (dock / TV / controller items with the user, time to agree).
 
 **Normal playthrough evidence (what really reached the screen in order, not by warps):**
 - **GoW 1: USER.** The user started a real playthrough on update_dips40s and says it runs well. The point reached
@@ -49,7 +58,7 @@ Installed defaults:
 **Best demo candidates (CONSOLE-measured, handheld):**
 - **GoW II:**
   - the phase-1b fight route: 47-55 fps mean, worst 5 s window 44-52 (G2 docs/performance.md:255-263);
-  - RHOD50 gameplay: 54.5-56.8 fps (G2 docs/performance.md:258-262). Its in-engine sequence that follows runs at
+  - RHOD50 gameplay: 54.5-56.8 fps (G2 docs/performance.md:258-262). The in-engine sequence that follows runs at
     ~31 fps, so stop before it.
 - **GoW 1:** PAND04E 59.2 / 59.8 (G1 docs/switch-sweep.md:200), ATRET01B 49-57 min / 57-60 mean
   (G1 docs/performance.md:1636), the PAND02I and ARENA27 fight zones 50-55 / 57-58 (G1 docs/switch-sweep.md:208-209).
@@ -60,7 +69,7 @@ Installed defaults:
 
 **Console time (ESTIMATE, details at the end):**
 - GoW II: ~6 h.
-- GoW 1: ~6.5 h, plus ~3-4 h of desk work first for the separate test package.
+- GoW 1: ~6 h (no install step: tests run on the installed dips40s).
 - The user must be there for the dock, TV and controller items (~1.5 h of the total).
 
 ---
@@ -70,10 +79,10 @@ Installed defaults:
 ### 1. Open hangs, crashes, visible defects
 | # | what | where / route | class | source |
 |---|---|---|---|---|
-| 1 | CRASH on a forced warp into PEGA40 (JALR through a garbage vtable) | PEGA40 warped from the Rhodes or PEGA50 card. Warped from its neighbour PEGA42 it runs at 48-59 fps. The level is reached only from PEGA35 / PEGA42, so this is judged a test-hook artifact, not a port bug | PC | G2 docs/fullcheck.md:200-205, 356 |
-| 2 | DIFF vs PCSX2: animation / camera / sea phase | ATLAS247, BOG225, ISLE15, RHOD15, the BOG225 boss item (QTE poses), and the RHOD50 boss item `boss:Zeus_Blade_of_Olympus` (opening-scene camera, mad ~10) | PC | G2 docs/fullcheck.md:342, 357, 115-117 |
-| 3 | IRXCODE sites, now native in irxfix: SMPD 0x4ac8 bank 0 / -1 and the 0x5584 stream eviction | PEGA30 and its boss item, SPIR37, SPIR38, the RHOD50 boss item. On the Switch the old code lost the RPC result (sound lost, or a hang if the EE waits) | fixed on PC (4 PASS + 1 DIFF, IRX 0). **CONSOLE: these levels were never run** | G2 docs/fullcheck.md:353-360, docs/iop-native.md:2121-2142 |
-| 4 | "STREAMER ERROR OUT OF BUFFERS" -> 0x67e4 returns **-2** (no free stream slot): the native eviction path | RHOD50 boss item (13-14 times in the slow IRX-code PC runs). The native runs never reach it, so the native eviction is **not oracle-checked**. At worst one sound stream does not start | PC. CONSOLE irxfix runs: audio missing 0 / dropped 0 (fight + RHOD50) | G2 docs/iop-native.md:2129-2146, docs/performance.md:284-286 |
+| 1 | CRASH on a forced warp into PEGA40 (JALR through a garbage vtable) | PEGA40 warped from the RHOD50 or PEGA50 card. Warped from its neighbour PEGA42 it runs at 48-59 fps. The level is reached only from PEGA35 / PEGA42, so this is judged a test-hook artifact, not a port bug | PC | G2 docs/fullcheck.md:200-205, 356 |
+| 2 | DIFF vs PCSX2: animation / camera / sea phase | ATLAS247, BOG225, ISLE15, RHOD15, the BOG225 boss item (QTE poses), and the RHOD50 boss item (opening-scene camera, mad ~10) | PC | G2 docs/fullcheck.md:342, 357, 115-117 |
+| 3 | IRXCODE sites, now native in irxfix: SMPD 0x4ac8 bank 0 / -1 (PEGA30, the PEGA30 boss item, SPIR37, SPIR38) and the 0x5584 stream eviction (the RHOD50 boss item). On the Switch the old code lost the RPC result (sound lost, or a hang if the EE waits) | fixed on PC (4 PASS + 1 DIFF, IRX 0). **CONSOLE, update_irxfix, 14 runs** (r13, r14, r17-r28, sw-clk1, handheld): the phase-1b fight route and the RHOD50 Load running on into the following in-engine sequence (the RHOD50 boss item's opening, the last scene of that group; r14, r21-r24 = 5 runs, plus the install run i1): ACCEPT ok in all 14, LOADCHK ok, IRX code 0, IRX error reports 0, native error paths 0, audio missing 0 / dropped 0. **So the RHOD50 boss item is console-tested; PEGA30, the PEGA30 boss item, SPIR37 and SPIR38 never ran on the console** | G2 docs/fullcheck.md:353-360, docs/iop-native.md:2117-2142, docs/performance.md:237-241, 251-262, 284-285, docs/status.md:4, 82 |
+| 4 | "STREAMER ERROR OUT OF BUFFERS" -> 0x67e4 returns **-2** (no free stream slot): the native eviction path | RHOD50 boss item (13-14 times in the slow IRX-code PC runs). The native runs never reach it, on the PC or on the console ("native error paths 0" in all 14 console runs), so the native eviction is **not oracle-checked and never executed anywhere**. At worst one sound stream does not start | PC; CONSOLE: the level runs clean, the branch is not taken | G2 docs/iop-native.md:2129-2146, docs/performance.md:284-285 |
 | 5 | `[gs-hw] mesh program (stage family N) link failed ... too many instructions` | every comb10 PC log | PC only (NVIDIA GL). deko3d builds the stage | G2 docs/fullcheck.md:180-186, 362 |
 | 6 | RHOD50 in-engine sequence ~31 fps (GameThread ~98 % busy) | RHOD50 Load, after ~16 windows of gameplay | CONSOLE | G2 docs/performance.md:241-244, 258-262 |
 | 7 | Load of a save into a hang (SMPD 0x7958) | update_comb3 Load from the menu, fixed since | CONSOLE (fixed). The irxfix install run passed LOADCHK on RHOD50 | G2 docs/fullcheck.md:209-211, docs/status.md:82 |
@@ -84,7 +93,7 @@ None of the fixed items (the RHOD50 hang c9f467b, the sky blocks, the intro movi
 ### 2. Never tested on the real Switch (GoW II)
 | item | status | source |
 |---|---|---|
-| continuous 1-2 h play | **NOT TESTED**. Longest console runs: fight phase t 105-330 s and Rhodes LOAD_STAY 150 s (scripted) | G2 docs/performance.md:213-214, 239-242 |
+| continuous 1-2 h play | **NOT TESTED**. Longest console runs: fight phase t 105-330 s and the RHOD50 Load LOAD_STAY 150 s (scripted) | G2 docs/performance.md:213-214, 239-242 |
 | sleep / resume, HOME suspend + resume | **NOT TESTED**. The code: the 2 s keeper re-applies the clocks after HOME / sleep. No hook before sleep | G2 ps2_switch_runtime.cpp:107-109, 174-197; docs/performance.md:74-81 |
 | handheld ↔ dock switch | **NOT TESTED**. All console tests handheld by rule | G2 docs/switch.md:199-201 |
 | save + load | **CONSOLE on test card copies only** (2026-11-12: save into slot 2, read back on a fresh boot; Load slot 1 -> gameplay; 2026-11-15 full check: save, then load of the console save). **NOT TESTED** in a user profile: the users' folders held no GoW II saves | G2 docs/saves.md:83-92, docs/ee-native.md:176-178 |
@@ -92,6 +101,7 @@ None of the fixed items (the RHOD50 hang c9f467b, the sky blocks, the intro movi
 | menus / options / language | **CONSOLE**: title menu, save / load menus, system Italian + GOW_TEXT=en (2026-11-15). Options menu: NOT TESTED. Other languages: PC only | G2 docs/lang-audio.md:100-108, docs/switch.md:285-293 |
 | controller | **CONSOLE**: only the bot's virtual pad as a Pro Controller, and the attached Joy-Cons in handheld. Detached Joy-Con, a real Pro Controller, a reconnect: **NOT TESTED** | G2 docs/switch.md:255-264, 278-281 |
 | random button mashing, quitting from menus | **NOT TESTED** (all input is scripted pad scripts) | G2 docs/saves.md:93-94 |
+| the native audio fixes | **CONSOLE** for the RHOD50 boss item (5 + 1 runs, see table 1 row 3). **NOT TESTED** on the console: PEGA30, the PEGA30 boss item, SPIR37, SPIR38 (the SMPD 0x4ac8 bank 0 / -1 path). On the PC PEGA30 prints 2 x `989 ERROR 20 0 0 0 0`, so a console run there should log `native error paths: N reports` with N > 0 and audio missing 0 / dropped 0. Reachable like the PC full check: a card copy, Load, then env.txt `GOW_WARP=<level>` (the hook is not behind a build flag, ext/PS2Recomp-irxfix ps2xRuntime/src/runner/gow2_overrides.cpp:1096-1146; NOT TESTED on the console) | G2 docs/iop-native.md:2138-2141, docs/fullcheck.md:209-212 |
 | relaunch time | **CONSOLE**: title menu ~10 s after the account picker. The full HOME-close -> relaunch -> Load cycle was not timed | G2 docs/switch.md:285 |
 | battery (handheld, for the user's own play) | **USER**: ~30-35 min on battery at the default clocks. Desk estimate 78-103 min: the gap is unexplained | G2 docs/performance.md:104-108, 158-162 |
 
@@ -204,8 +214,8 @@ off by default and not in irxfix (G2 docs/performance.md:20-46).
   - `GOW_GPU_MHZ=max` handheld gives only 460.8.
   - GoW 1 dips40s already has the variable (used with update_k11a on 2026-10-24, G1 docs/performance.md:561, and
     G1 docs/switch.md:343), so the installed exefs need no change. But it means writing the shared
-    `sdmc:/switch/gow/env.txt` (see "Save safety"). For GoW 1, do it only with the test copy, or by hand with the
-    user, restoring the FAILGT line afterwards (G1 tools/switch/default_env.txt).
+    `sdmc:/switch/gow/env.txt` (see "Save safety"): back it up, add the line for that run only, restore the FAILGT
+    default afterwards (G1 tools/switch/default_env.txt) and read its md5 back.
 - **Testable this way:** fps at the docked GPU rate, GPU / worker ms per frame, memory and texture counts over a
   long session, the clock keeper.
   **Not testable (real dock only):** the HDMI picture and the system's 720p -> 1080p scaling, HDMI audio, a real dock
@@ -249,8 +259,162 @@ off by default and not in irxfix (G2 docs/performance.md:20-46).
   docs/switch.md:285) -> Load. The whole cycle is NOT TESTED; ESTIMATE ~1-1.5 min.
 - **After a hang.** The system's HOME still works over the game. Close and relaunch as above. The remote close
   without HOME exists only for the bot (G2 docs/switch.md:266-271).
-- **Before doors open.** Turn off usb-botbase (and sys-ftpd if not needed). Keep the console on the dock's power
-  (the battery note above).
+- **Before doors open.** Turn off usb-botbase (sequence in "Controller at the fair"); sys-ftpd as the user decides.
+  Keep the console on the dock's power (the battery note above).
+- **Protect the user's own saves** (non-code, robust): before the fair download the user's card folders (GoW 1
+  `switch/gow/users/<uid>/`, the old shared `switch/gow/play.mcd`, GoW II `switch/gow2/users/<uid>/`), md5 them,
+  and take them off the SD; put them back after the fair and read the md5 back. A visitor who picks the user's profile
+  then only gets an empty card (G1 docs/saves.md:20-23).
+
+## Controller at the fair: one wired Pro Controller as player 1
+The user plays with one Pro Controller, zip-tied to the table and wired to the dock by USB.
+
+**What the pad code does (both runtimes, read only).**
+- Configured once, on the first pad read: `padConfigureInput(1, ...)` + `padInitializeDefault` (G2
+  ext/PS2Recomp-irxfix ps2xRuntime/src/lib/ps2_pad.cpp:56-66; G1 ext/PS2Recomp-g1pb ps2xRuntime/src/lib/ps2_pad.cpp:54-61;
+  the dips40s source `/root/src-mlang` has the same two calls at :58-59). That supports only player 1 + handheld and
+  reads `HidNpadIdType_No1` + `Handheld` (libnx 4.12 `switch/runtime/pad.h:77-79`). GoW II accepts every
+  NpadStandard style plus the System styles; GoW 1 NpadStandard only. A Pro Controller is NpadStandard, fine in both.
+- `padUpdate` runs on **every** pad read (G2 :67, G1 :62), so there is nothing to re-initialise. A pad that leaves
+  player 1 gives no buttons and centred sticks; when a pad is player 1 again, the next read sees it. **No restart
+  needed.**
+- The game is never told the pad went away: the Switch path always reports a connected analog pad and returns true
+  (G2 ps2_pad.cpp:44-49, 117-123; G1 the same block). So **the game does not pause on a disconnect**: it keeps
+  running with Kratos standing still (enemies keep attacking). The operator pauses or reconnects.
+- No controller-support applet, no HID applet, no `hidsys` call in either runtime (grep `ControllerSupport|hidLa|hidsys`
+  over both ps2xRuntime trees: none). A pad that comes back as player 2 (because something else took player 1
+  meanwhile) stays ignored until "Change Grip/Order" puts it back.
+- Logs: GoW II prints `[pad-sw] p1_style=... p1_active=... handheld=... buttons=...` on every change (G2 :69-84), so
+  a console log shows when player 1 drops and comes back. **GoW 1 logs nothing about the pad.**
+- Sleep / HOME: neither runtime calls `appletSetFocusHandlingMode` (grep), so the default applies (suspend while
+  HOME is open or the console sleeps, libnx `services/applet.h:75`). The render loop calls `appletMainLoop` every
+  frame (G2 ps2_runtime.cpp:3364, G1 g1pb ps2_runtime.cpp:3225). After a resume the pad reads go on as before. The
+  GoW II clock keeper re-applies its clocks within 2 s (G2 ps2_switch_runtime.cpp:174-197); GoW 1's re-applies the
+  CPU clock (G1 g1pb ps2_switch_runtime.cpp:158-172).
+
+**Wired Pro Controller, expected system behaviour (general Switch knowledge, CHECK on the console).**
+- With "Pro Controller Wired Communication" on (System Settings > Controllers and Sensors) the Pro talks over the
+  cable while it is in the dock's USB port and charges there.
+- Cable out: the Pro, paired by the cable, should go on over Bluetooth and keep player 1. Cable back in: wired again.
+- After sleep: wired should come back at once; wireless needs a button press (HOME wakes the console).
+
+**To test on the console (both games, docked, Pro on the cable):** (1) Change Grip/Order shows only the Pro, as
+player 1; (2) in game, menu and fight respond; (3) cable out for 10 s while playing, then back in: input stays or
+returns without a restart, still player 1 on the Controller screen (GoW II: `[pad-sw]` lines); (4) the Pro switched
+off by holding its sync button, then on again; (5) sleep (console power button) for 1 min, wake with the Pro's HOME,
+resume: input, picture, audio, fps; (6) a paired Joy-Con pressed while the Pro is player 1: it must not take player 1;
+(7) Pro off for a moment while a Joy-Con is pressed: does the Joy-Con take player 1? (expected: yes, then the Pro is
+ignored until step 1 again).
+
+**Operator checklist (every morning and after any reboot).**
+1. usb-botbase off (sequence below), once before the fair.
+2. Joy-Cons detached from the console and away from the stand (a box at home, not in the bag at the stand): a press on
+   any paired Joy-Con reconnects it, and it takes player 1 whenever player 1 is free. After the fair, attaching them
+   to the console rails pairs them again. (System Settings > Controllers and Sensors > "Disconnect Controllers" only
+   disconnects them, CHECK whether it also unpairs.)
+3. Console in the dock, TV on. System Settings > Controllers and Sensors > "Pro Controller Wired Communication" = On.
+   System Settings > Sleep Mode > Auto-Sleep "while playing on TV" = Never (CHECK the menu wording on this firmware).
+4. Pro Controller on the dock's USB port with a data-capable USB-C cable.
+5. HOME > Controllers > Change Grip/Order: press L + R on the Pro. Its first LED lights = player 1. Press A to
+   finish. The screen should show only the Pro.
+6. Start the game, pick the "Fiera" profile with the Pro, move in the title menu: it responds.
+7. Repeat 5-6 after every reboot, after the Pro was off, or whenever input stops.
+
+**Turning the test bot off (usb-botbase, sysmodule `atmosphere/contents/430000000000000B/`, G1 docs/switch.md:230-240).**
+Do it last, after the console tests (the test tools need the bot):
+1. From the PC, with sys-ftpd running: back up the whole folder (`python -I tools/switch_ftp.py get ...` for
+   `exefs.nsp`, `config.cfg`, `flags/`) into a local folder, md5 noted.
+2. `python -I tools/switch_ftp.py ls atmosphere/contents/430000000000000B/flags`: **CHECK** that `boot2.flag` is there
+   (the docs record it only for sys-ftpd, G1 docs/switch.md:253; the bot starts at boot, so a flag is expected).
+3. `python -I tools/switch_ftp.py rm atmosphere/contents/430000000000000B/flags/boot2.flag`.
+4. Tesla / overlays: no doc records nx-ovlloader or Tesla on this console. **CHECK**:
+   `ls atmosphere/contents/420000000007E51A` (nx-ovlloader) and `ls switch/.overlays`. If present, back up and remove
+   the nx-ovlloader `flags/boot2.flag` the same way (an overlay opens on a button combo over any game).
+5. Reboot: hbmenu Quick Reboot through the bot (the last time it is available, G1 docs/switch.md:260-262), or by
+   hand: hold POWER 3 s > Power Options > Restart. hekate autoboots Atmosphère in ~2 min.
+6. **CHECK**: `python -I tools/switch_bot.py find` finds nothing on TCP 6000, and the Controller screen no longer
+   shows the bot's white right Joy-Con (G2 docs/switch.md:255-258).
+7. sys-ftpd adds no controller; keep it for log and save copies during the fair, or turn it off the same way
+   (`420000000000000E/flags/boot2.flag`): the user decides.
+8. After the fair: put `boot2.flag` back, reboot by hand (Quick Reboot needs the bot), run `switch_bot.py find` and,
+   as before, `switch_bot.py pad pro` once per boot.
+
+**Any controller as the active pad (short note, not planned; the games are not changed for the fair).** In
+ps2_pad.cpp's Switch block (G2 :56-66, G1 :54-61): `padConfigureInput(8, ...)` plus one `PadState` per id (No1-No8 +
+Handheld), the first id with a press edge becomes the active pad and keeps it until it disconnects; ~40-60 lines per
+runtime. (`padInitializeAny`, libnx pad.h:68-70, would OR every pad's buttons together: two people at once would mix.)
+Risks: two pads pressed together, single Joy-Cons need the horizontal hold, the bot's virtual pad would win the first
+press during remote tests, dock / handheld changes the handheld id. Cost: one runtime TU + relink and a console
+check per game. For GoW 1 it changes the installed build (the user decides), and `/root/src-mlang` is dips40s +
+kx1 + ntx (G1 docs/status.md:18-19), so a change on top of exactly dips40s needs its own tree.
+
+## HOME button: can the games keep a visitor in? (evaluation, no change)
+**What can be done in code (libnx 4.12, installed in WSL).**
+- `appletBeginBlockingHomeButton(s64)` blocks the short press (the home menu);
+  `appletBeginBlockingHomeButtonShortAndLongPressed(s64)` blocks short and long presses (the long press opens the
+  quick-settings overlay). Both "only available with AppletType_*Application", value 0 as official software uses
+  (`switch/services/applet.h:1481-1505`). Our games are installed NSPs started from their home-menu tile, so they
+  should be Applications: **CHECK** the result code on the console. While blocked the system sends the app a
+  "short press detected" message instead.
+- `appletSetFocusHandlingMode` (:2765-2769) only changes whether the app keeps running out of focus: it does not keep
+  anyone in. `appletLockExit` (:702-708) only delays a requested exit (15 s), for clean-up: no protection.
+- Not blockable by any of these: the console's POWER button (short = sleep, 3 s = Power Options: Restart / Off) and
+  the Capture button (screenshots; `appletSetScreenShotPermission`, :724-727, can switch those off).
+- Shape of a "fair mode" (off by default): env.txt `GOW_FAIR_MODE=1` read in `ps2_switch_runtime.cpp`; call the
+  block at start and again from the 2 s clock keeper (both runtimes have one) in case the system drops it after a
+  sleep (unknown: **CHECK**); an operator combo (e.g. L + R + ZL + ZR + MINUS held 5 s) read in ps2_pad.cpp calls the
+  matching `appletEnd...` so the operator can still leave. ~30-50 lines per runtime, one runtime TU + relink, a
+  console check. For GoW 1 it changes the installed build: the user decides.
+- How robust: good against a casual press of HOME (short and long). Not against the POWER button, a 3 s POWER press
+  -> Restart, or someone who knows the combo. **Risk**: if the game hangs with HOME blocked, the only way out is the
+  POWER button (Restart, ~2 min to Atmosphère); with the default mode HOME would have closed it. A wrong call could
+  also leave HOME blocked in the operator's own use: off by default, and the combo, are required.
+
+**Non-code measures (recommended for the fair, no build change).**
+- Cover the HOME and Capture buttons of the zip-tied Pro (a small rigid cap taped over them) and put the console
+  and dock out of the visitors' reach (POWER button, Joy-Con rails, SD slot).
+- Take the user's own saves off the SD for the fair ("Public play" above): nothing of the user's can then be lost.
+- Keep the SD backed up (System Settings > System > Formatting Options can wipe the SD, Data Management can delete
+  software): a full backup of `switch/gow`, `switch/gow2`, `atmosphere/contents/0100D0D0600A0000` /
+  `0100D0D0600C0000` before the fair.
+- Parental Controls (System Settings): a PIN restricts software by age rating and some settings; it does not block
+  HOME, the home menu or the profiles. Low value here (CHECK what this firmware locks).
+- No Tesla overlays for the fair (above). Atmosphère's hbmenu override (by default the Album, or holding R while
+  starting a title, per `atmosphere/config/override_config.ini`, **CHECK** the console's file) would let a visitor
+  reach homebrew such as Quick Reboot or DBI: setting the override off for the fair is the user's decision (it also
+  removes hbmenu from the operator).
+- A staffed stand: whoever minds the stand restarts the game (HOME > close > relaunch > Fiera, "Public play").
+
+## 1080p output (estimate, no change)
+**Now.** Both games render the PS2 frame at 640x448 (`PS2X_GS_HW_SCALE=1`: G2 ps2_switch_runtime.cpp:891-896, G1
+g1pb :790) and present it onto a fixed 1280x720 RGBA8 swapchain of 3 images (G2 gs/gpu/gs_dk.cpp:54-55, 2378-2401;
+G1 gs_dk.cpp:54, 1929) with one full-screen pass, **bilinear by default** (G2 ps2_switch_runtime.cpp:893-900, G1 g1pb
+:789-796; the user's choice after the scaler bench, G1 docs/performance.md:1055-1067). Docked, the console's display
+hardware scales the 720p picture to the HDMI output resolution (System Settings > TV Output > TV Resolution;
+Automatic = 1080p on a 1080p TV). With TV Resolution = 720p the TV scales instead.
+
+**Cost of a 1920x1080 swapchain (ESTIMATE).**
+- Memory: 1920 x 1080 x 4 B = 8.3 MB per image against 3.7 MB, x3 = 24.9 MB against 11.1 MB: **+13.8 MB** GPU memory.
+- GPU: the present pass is per output pixel, 2.07 against 0.92 Mpixel (x2.25). Measured at 720p, bilinear: 83-126 ms
+  per 5 s in the GoW 1 fight handheld (G1 docs/performance.md:1067), ~0.4-0.5 ms per frame. At 1080p ~0.9-1.1 ms at
+  the same clock, about +0.2-0.4 ms per frame docked at GPU 768 (the GPU time scales with the clock, G1
+  docs/performance.md:566-568). Small next to the ~9-16 ms of draw work per frame. With the sharp scaler (bicubic +
+  sharpen, 400-540 ms per 5 s at 720p, G1 docs/performance.md:1022-1025) it would be ~4-5 ms per frame at the handheld
+  rate: not affordable.
+- Bandwidth: writes 8.3 MB per frame instead of 3.7 (+0.28 GB/s at 60 fps) and the display reads the same again:
+  ~+0.55 GB/s, ~2 % of the docked memory bus (LPDDR4 at 1600 MHz, ~25.6 GB/s peak, from knowledge).
+- Code: `kScreenW / kScreenH` are constants; the handheld screen is 720p, so a fixed 1080p swapchain would be scaled
+  down again in handheld (wasted work). The size must follow the operation mode, with a swapchain re-create on every
+  dock change: ~30-60 lines per runtime and the riskiest part (a dock switch mid-game). GoW 1: installed build change.
+
+**Visible benefit.** None in detail: the source has 448 lines either way (x2.41 to 1080). The only difference is
+the scaling: one bilinear step 448 -> 1080 instead of two (448 -> 720 in the game, then 720 -> 1080 by the console or
+the TV). Two bilinear steps are a little softer; with a good TV scaler the difference may not be visible.
+**Verdict: the gain is only in the scaling filter. Not worth a build change for the fair.** Zero-code options to try
+on the TV with the user: TV Resolution 1080p (the console scales) against 720p (the TV scales), keep the sharper one;
+optionally `GOW_SCALER=sharp` in env.txt docked (bicubic + sharpen, already in both builds, about -3.4 fps in the
+GoW 1 fight handheld, G1 docs/performance.md:1026-1034; less docked at GPU 768, ESTIMATE). env.txt applies handheld too,
+so remove it afterwards.
 
 ## Save safety (GoW 1 user's playthrough)
 The game itself writes only the picked account's card. The env.txt route (`GOW_MC0`) bypasses that
@@ -279,30 +443,59 @@ and `0100D0D0600C0000` (console_hw.sh:18-23, 37, 43-51, 145-151). Grep finds no 
 GoW 1. The script then fails at the title check (switch_lib.sh:73, 81), but GoW 1 may be left running on the profile
 the DRIGHT count picked.
 
-**Separate GoW 1 test copy (proposal, not implemented).** A new title id alone is not enough: the GoW 1 tree hardcodes
-`sdmc:/switch/gow` (no `PS2X_SWITCH_APP_DIR` in g1pb's CMake / runtime).
-- (a) Port G2's per-game paths (gow2-switch 36ac2a5, G1 docs/gow2-port-back.md:61). Build with
-  `PS2X_SWITCH_APP_DIR=sdmc:/switch/gowtest`.
-- (b) `TITLE=<unused id> APP_NAME="GoW1 TEST" port/switch/nsp/build_nsp.sh` (:13-17). One full NSP install; after
-  that, code updates go only to that id's exefs.
-- (c) One variable for GAME_TID and the SD folder in switch_lib.sh / switch_sweep.py / bench / cycle / default. Refuse
-  `0100D0D0600A0000`.
-- (d) `sw_pick_user` checks the logged `[switch] account ... '<nickname>'` and the picked card, and aborts unless
-  both are the test user's.
-- (e) The user's save goes in only as a copy, in `gowtest/users/<test uid>/`. Read the user's own card md5 before and
-  after every session.
-- For GoW II the same id check in sw_launch, to stop it starting GoW 1.
+**GoW 1 console tests on the installed build (user decision 2026-12-25).** GoW 1 tests run on the installed
+update_dips40s + FAILGT exactly as it is; the separate test copy of the first pass (own title id, own SD folder, NSP
+install) is **obsolete** and will not be built. Rules for every GoW 1 session:
+- **Never push an exefs**: no `sw_push_update`, `tools/switch_bench.sh`, `tools/switch_default.sh` or a script that
+  calls them (table above). The installed exefs is only read (md5), never written.
+- **Profile "claude"** (the 5th user, `sw_pick_user` DRIGHT x4, G1 docs/switch.md:243-247). Before any input past the
+  title, check the log: `[switch] account <uid> 'claude'` and `[switch] saves: .../users/<claude uid>/play.mcd`
+  (G1 docs/saves.md:12-19). Abort otherwise. The claude uid is read from that log line or `user.txt`.
+- **A copy of the user's save** in claude's folder: download the user's own card (`switch/gow/users/<user uid>/play.mcd`;
+  the user names the profile, Waffle565's uid is in G1 docs/saves.md:57), md5 it, upload the copy as
+  `switch/gow/users/<claude uid>/play.mcd` (claude's folder had no card, G1 docs/saves.md:58-61; if one exists now,
+  back it up first). The user's own folder is never written.
+- **env.txt only if really needed** (e.g. `GOW_DK_GPU_TIME=1` for a measurement, `GOW_GPU_MHZ=768` for step 7 of the
+  test order). Otherwise it stays the FAILGT default (G1 tools/switch/default_env.txt). Never `GOW_MC0` pointing at a
+  user card.
+- **Backup + md5 read-back around every session**, before and after: `atmosphere/contents/0100D0D0600A0000/exefs/main`
+  + `main.npdm` (main md5 a9bd347c, G1 docs/status.md:9-11), `switch/gow/env.txt`, the user's card, claude's card. Any
+  mismatch on the exefs, env.txt or the user's card: stop and tell the user.
+- The user's own game must be saved and closed first: `sw_ready` closes whatever runs (table above).
+- `dips40s` has no `play.mcd.bak` (kx1's crash-safe write is in the not-installed dips41, G1 docs/saves.md:26-34):
+  the session backup is the only copy.
+- GoW II sessions: start the title by its own tile, not `sw_launch`'s first tile (risk above), and the same backup
+  of `switch/gow2/users/<user uid>/` when the user has GoW II saves.
 
-Until (a)-(c) exist: **no GoW 1 console tests.**
+## Console test order (agreed with the coordinator; dock / TV / controller items with the user, time to agree)
+1. **Backup**: the list above for both games (exefs, env.txt, the user's cards, claude's cards), md5 read back.
+2. **Game + profile launch check**: each game starts, the picker shows, "claude" is picked, the log names claude's
+   card, the title menu responds. ~10 min per game.
+3. **A/B at CPU 1785 to the end** of its plan (the runtime default clocks). The 1020 MHz (stock) A/B is deferred
+   until after the fair.
+4. **Long runs, 1-2 h continuous per game**, logging over time: memory (`[gs-dk]` texture / image counts and heap),
+   temperatures (SoC / PCB / battery: needs a meter build or the Status Monitor overlay, the user decides; G2
+   docs/performance.md:20-46, 150-151), fps per 5 s. Watch for drift: fps falling, counts growing.
+5. **Robustness**: random buttons (mashing in menus and fights), sleep / resume, HOME suspend / resume, menus and
+   options, quit to the title and from the home menu, save and load on claude's card.
+6. **Progression**: GoW 1 from the save copy in claude's folder, playing on through real level transitions. Then
+   GoW II from a New Game past the opening (no card), plus the untested audio items: PEGA30, the PEGA30 boss item,
+   SPIR37, SPIR38 (card copy + Load + `GOW_WARP`, GoW II table 2; expect `native error paths` > 0 at PEGA30 and
+   audio missing 0 / dropped 0).
+7. **GPU 768 handheld**, short (<= 10 min at first), on the charger, temperatures logged: `GOW_GPU_MHZ=768` in
+   env.txt (section "Simulating docked"), removed afterwards, md5 read back.
+- **With the user, time to be agreed**: the dock / TV / HDMI audio items, the controller tests and the operator
+  checklist ("Controller at the fair"), TV Resolution 1080p vs 720p ("1080p output"), the bot turned off last.
 
 ## Console time needed (ESTIMATE)
 | block | GoW II | GoW 1 |
 |---|---|---|
-| prerequisite | none | test package (a)-(c): ~3-4 h desk + build, ~30 min console for the NSP install |
-| demo path: load each candidate, play 15 min, restart cycle x3 | ~1 h | ~1 h |
-| docked plan steps 1-5 (user present for 3-5) | ~1 h | ~1 h |
-| continuous 2 h docked + 1 h handheld | ~3 h | ~3 h |
-| save / load on the test profile with a copy, `.bak` check, sleep / resume, menus / options | ~45 min | ~45 min |
-| total console | **~6 h** | **~6.5 h** (incl. the install) |
-Both games can share the long sessions (alternate them, as at the fair): ~9-10 h of console in all, ~1.5 h of it
-with the user handling the dock, TV and controllers.
+| 1-2 backup + launch check | ~20 min | ~20 min |
+| 3 A/B at 1785 (what is left of its plan) | ~1 h | ~1 h |
+| 4 continuous 1-2 h | ~2 h | ~2 h |
+| 5 robustness (buttons, sleep / resume, menus, quit, save / load) | ~45 min | ~45 min |
+| 6 progression (+ GoW II's 4 audio items, ~10 min each) | ~1.5 h | ~1 h |
+| 7 GPU 768 handheld | ~20 min | ~20 min |
+| total console without the user | **~6 h** | **~5.5 h** |
+| with the user: dock, TV, controllers, operator checklist, bot off | ~1.5 h for both games together | |
+Both games can share the long sessions (alternate them, as at the fair).

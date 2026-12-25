@@ -20,7 +20,7 @@ The user wants the game **totally playable**; work continues until then. Game da
 | File | Contents |
 |---|---|
 | [status.md](status.md) | Where the port stands right now (console default, PC build), what is open, how to resume. **Read first.** |
-| [fair-readiness.md](fair-readiness.md) | Fair of 2027-01-14 (GoW 1 + GoW II docked on a TV, visitors playing): open defects per game, what was never tested on the console, demo levels with console fps, dock mode (code + estimates), public-play and save-safety proposals, console time needed. Desk review 2026-12-25. |
+| [fair-readiness.md](fair-readiness.md) | Fair of 2027-01-14 (GoW 1 + GoW II docked on a TV, visitors playing): open defects per game, what was never tested on the console, demo levels with console fps, dock mode (code + estimates), public-play and save-safety proposals, the wired Pro Controller as player 1 (operator checklist, test bot off, disconnect behaviour), HOME-button options, 1080p cost vs benefit, GoW 1 tests on the installed dips40s, the console test order and time. Desk review 2026-12-25 (two passes). |
 | [history/](history/) | Dated session handoffs moved unchanged out of status.md (status-2026-10.md, status-2026-11.md) and the finished 2026-10-13 standby notes (standby-2026-10-13/). |
 | [performance.md](performance.md) | Speed work toward 60 fps (PC and Switch): baseline, levers, measurements, per-package changes, the latest perf handoff. |
 | [build-and-run.md](build-and-run.md) | Toolchain, recompile pipeline, build configurations and their cost, how to run, PC release folder, tools. |
