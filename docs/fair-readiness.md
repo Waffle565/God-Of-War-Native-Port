@@ -146,6 +146,10 @@ for the fair".
   but update_irxfix has no meter, so no temperature was recorded. They passed for stability (no crash, hang, clock
   drop or fps decay), not as proof that the board stays under 48 C. The meter build gets an automatic thermal stop
   for the test runs (G2 docs/performance.md "Thermal stop"), so later long runs cannot pass the limit unseen.
+- **This console only.** The fair console is delidded with PTM (phase-change material) instead of thermal paste
+  (user, 2026-12-25): every temperature here applies to it, not to a stock Switch. Estimates from stock values (tskin,
+  SoC / board offsets, docs/switch-thermal-limits.md) are indicative only; our measurements count. PTM settles after
+  heating past its phase change (45 C listed for PTM7950; sources and caveats in docs/switch-thermal-limits.md).
 - **GS texture slots (from the code, G2 ext gs_dk.cpp / gs_hw_backend.cpp):** the deko3d backend has **16384 image
   descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
   render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds

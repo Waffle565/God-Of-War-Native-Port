@@ -4,6 +4,21 @@ Desk research 2026-12-25, no console run. What the Switch firmware itself does a
 ceiling can be chosen against the real limits rather than guessed. Erista (original, "Icosa") unless marked;
 Mariko = "IcosaMariko" (V2), Lite = "Hoag", OLED = "Aula". Every number below comes from the source in its row.
 
+## The fair console is not stock (user, 2026-12-25)
+The user's Switch (the fair console, the one all our temperature runs use) is **delidded and uses PTM (phase-change
+material) instead of thermal paste**. So every measurement in GoW II docs/performance.md and GoW1 docs/fair-readiness.md
+applies to this console only, not to a stock Switch, and every estimate below that uses stock values (the tskin
+formula and coefficients, the SoC / board offsets, the derived table) is **indicative only**; our own measurements
+count. PTM phase change: Honeywell lists **45 C** for PTM7950 (pad and paste) and the same for PTM7900
+(https://advancedmaterials.honeywell.com/cn/en/products/semiconductor-materials/thermal-management/phase-change-materials/ptm7950,
+https://advancedmaterials.honeywell.com/content/dam/advancedmaterials/en/documents/document-lists/electronic-materials/technical/PTM7900-ThermalManagement-Datasheet.pdf);
+a reseller quotes ~30-40 psi and at least 30 min at 60 C to reach the thinnest bond line
+(https://caplinq.com/ptm7950-most-thermally-conductive-phase-change-pad-with-very-low-thermal-impedance-that-works-in-vertical-applications-ptm7950.html),
+and an independent test found only a partial phase change for PTM7950
+(https://www.igorslab.de/en/mythos-phase-change-and-burn-in-example-measurement-with-the-honeywell-ptm7950/).
+Which PTM product is in the console: not known. If a run shows the SoC temperature dropping at equal load (the SoC -
+board gap shrinking after the first heat past ~45-60 C), that is the settling; GoW II docs/performance.md notes it.
+
 ## How the firmware decides (short)
 - Two sensors in one TI TMP451 on I2C (addr 0x4C): **local = PCB/board** (register 0x00), **remote = SoC** (register
   0x01). Source: hekate `bdk/thermal/tmp451.h` (https://github.com/CTCaer/hekate/blob/master/bdk/thermal/tmp451.h).
