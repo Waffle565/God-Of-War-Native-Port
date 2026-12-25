@@ -246,3 +246,49 @@ natiop, sw-deko3d, sw-ee4, sw-ee5, sw-vu1b, sw-vu1cyc, sw-vu1fast, sw-vu1-hle, s
 and rerun the generators. Kept: `natiop2` (its branch `agent/natiop2` has 11 commits in no other branch: safe in the kept
 ref, but the check asked for none), `natvu1` (untracked `ps2xIOP/src/modules/mc2_ecc_table.inc`, byte-equal to the blob
 committed in 501a45b, but still an untracked hand-written file); the 3 real-code copies `natiop-pc, natpc, swee` untouched.
+
+## disk-c audit 2026-12-25 (read-only, PROPOSAL ONLY: nothing deleted or moved)
+Why: C: free ~220 GB (PC manager, 24/12) -> 173-176 GB (25/12 07:xx). Measured during the running cpu2 GEN build
+(`/root/src-cpu2g` + `cpu2g-switch-build` over `irxfix-ov` + the comb9 pair, inputs `g2sw/inputs-ee2`) with `du -sh` on named
+folders at nice 19, `wsl df -h /`, and the VHDX allocated size via `GetCompressedFileSizeW`; the GoW1 repo and every path
+below untouched. Growth found in the GoW folders since 24/12 ~09:15 (after the gow2-disk pass, GoW II docs/storage.md):
+
+| Where | Growth | What |
+|---|---|---|
+| GoW II `ext/PS2Recomp-pwr/out/build` (created 24/12 18:37) | 7.4 GB | MSVC PC build of update_pwr1 |
+| GoW II `ext/PS2Recomp-cpu2/out/build` (25/12 04:07) | 7.4 GB | MSVC PC build of the cpu2 line |
+| GoW II `port/*` (files written since 24/12 09:15) | 4.8 GB | eenat captures, fc10 / fullcheck runs + cards, bins, tee shots |
+| WSL VHDX allocated on C: | +3.2 GB | 97.7 GB (24/12, manager's dischi.md) -> 100.9 GB; ext4 used 70 -> 77 GB of 196 |
+| GoW II other worktrees, `C:\Users\lovas\Claude\gow2-wt` | ~0.7 GB | small edits / build logs |
+| (`ext/PS2Recomp-lot1/out/build`, 24/12 04:00) | (7.2 GB) | counts only if the "~220" figure predates 04:00 |
+
+GoW share of the ~47 GB: **~23.5 GB** (up to ~30.7 with lot1). The GoW1 repo did not change since 23/12. The other ~17-24 GB
+are outside the GoW folders (Windows `%TEMP%` and other projects not measured: a full scan was stopped to spare the build).
+The VHDX holds ~24 GB of blocks freed inside ext4 but not returned (100.9 allocated vs 77 used); they come back only with
+`wsl --shutdown` / compaction after the build chain ends (manager: up to ~28 GB, not urgent). Deletions inside WSL may likewise
+not show on C: until then.
+
+Candidates (sizes measured 25/12):
+
+| Path | Size | Content / regenerable | Pending work | Class |
+|---|---|---|---|---|
+| GoW II `ext/PS2Recomp-lot1/out/build` | 7.2 GB | PC build of gsw/lot1 (branch clean, kept); exe copy in `port/gsl1/bin`; rebuild `port/gsl1/pcbuild.sh` (seeds from comb10) | lot 1 closed, not merged (gs-worker-lots.md) | **delete-safe** |
+| GoW II `ext/PS2Recomp-pwr/out/build` | 7.4 GB | PC build of gow2-pwr (clean); exe in `port/pwr/bin`; tee_pwr1 121 shots nonzero 0; rebuild `port/pwr/seed.sh` + `pcbuild.sh` | none on PC; a pwr code fix would rebuild from seed | **delete-safe** |
+| WSL `/root/cpu1-ov` + `/root/elf_update_cpu1.elf` | 1.2 + 0.8 GB | overlay upper of update_cpu1 (lower comb10-ov) + its ELF; package `port/switch/out/update_cpu1` stays | GOW_GS_DRAWCACHE is inside gow2-cpu2; cpu1 never run alone | **delete-safe** |
+| WSL `/root/gsl1-ov` | 1.2 GB | overlay upper of update_gl1a (lot 1); `port/gsl1/build_sw.sh` recreates it | lot 1 closed | **delete-safe** |
+| WSL `/tmp/eperf_dbg.log`, `/tmp/ccd1i7rO.s` | 1.26 + 0.24 GB | debug log of 24/12 10:52; gcc temp left by an interrupted build (24/12 13:06) | none | **delete-safe** |
+| GoW II `port/switch/out/God of War II.nsp` | 8.1 GB | base NSP (11-09), installed title; `REUSE_NSP` input of control-only packages (switch.md); rebuild `port/switch/nsp/build_nsp.sh <prod.keys>` | only a new icon / name or reinstall | **move to D** (`gow2\port\switch\out\`) |
+| GoW II `port/vu1rec` | 2.3 GB | VU1 recordings (11-11) | kept 23/12 with the suspended comb8 fullcheck | **move to D** if that fullcheck stays suspended |
+| GoW II `port/comb4/runs` | 1.7 GB | comb4 run output (22/12) | same as above | **move to D** (same condition) |
+| GoW II `port/fullcheck/bin_{c3,fix,fix3,fx,rc2,snd,comb8n}` | ~1.05 GB | runner exe copies of finished / merged lines (151 MB each) | `bin_comb8`, `bin_comb9`, `bin_eenat` stay (fullcheck / fc10) | **move to D** |
+| WSL `/root/{een2,pwr,stg1}-ov` + their ELFs | 1.8+1.0, 1.2+0.8, 1.2+0.8 GB | overlay uppers (lower comb10-ov or comb9) + ELFs of update_een2 / pwr1 / stg1; packages stay | measurement lines (sw-clk3 stg1, pwr items #0/#1, een2 holds in fc10) | keep until the coordinator closes them, then delete (6.8 GB) |
+| GoW II `port/eenat/cap` | 6.8 GB | EE-native capture files c10..c26 (cap.md; superseded ones already deleted) | EE native rewrite (active) | keep |
+| GoW II `ext/PS2Recomp-comb10/out/build` | 7.4 GB | PC build of the rollback line | seed of `port/cpu2/seed.sh`, eenat, cpu1 | keep |
+| GoW II `ext/PS2Recomp-cpu2/out/build`, WSL `cpu2g-ov`, `irxfix-ov`, `comb10-ov`, `comb9-switch-build` (16 GB), `src-comb9`, `g2sw/inputs-ee2`, ELFs irxfix / cpu2gen | - | running cpu2 GEN build and its lower layers / inputs; comb10 rollback base | cpu2 PGO chain | keep |
+| Packages `port/switch/out/update_*` (38-42 MB each), `lang_eu3` | 0.4 + 0.66 GB | small | irxfix, comb10, cpu2* named keep | keep |
+| GoW II `disc/`, `disc_eu/`; `port/switch/nsp/romfs` | 8.0 + 7.9 GB; 0 extra | game data; romfs files are hard links of `disc/` (link count 3) | builds | keep (game data: move only) |
+| WSL `/root/.cache` | 7.8 GB | the user's (uv / piper) | - | keep |
+| GoW1 `ext/PS2Recomp-g1pb/out`, `port/switch/nsp/out` | 3.8, 1.3 GB | g1pb PC build (23/12), GoW1 packages | GoW1 port-back later | keep |
+
+Totals: **delete-safe 19.3 GB** (14.6 on NTFS, 4.7 inside WSL), **move to D 13.2 GB** (D: has ~133 GB free), later
+6.8 GB more once the een2 / pwr / stg1 lines close. Not counted: the ~24 GB of untrimmed VHDX blocks (shutdown / compaction).
