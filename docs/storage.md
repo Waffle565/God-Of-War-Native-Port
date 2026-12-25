@@ -302,3 +302,56 @@ Checked right before: (a) exe copies present, PE32+ x64 headers valid (MZ / PE, 
 process (command line / exe path) and no WSL process or cwd uses them, rename lock test passed on both; only
 `port/gsl1/pcbuild.sh`, `port/pwr/seed.sh` + `pcbuild.sh` name them (rebuild: rerun those). The WSL cpu2 GEN build was not
 touched. C: free (df, GiB) 177.3 -> 191.7 (+14.4). Still open: the WSL leftovers and the D: moves (after the GEN build).
+
+### Step 2 done (2026-12-25, after the cpu2 GEN + USE builds; manager-approved)
+No build running (no WSL compiler, no overlay mounted under /root); before each delete no Windows process command line and
+no WSL process cwd / fd named the path.
+- **Deleted in WSL** (explicit paths, not via prune_elf): `/root/cpu1-ov` (1.2 GB), `/root/gsl1-ov` (1.2 GB),
+  `/root/cpu2g-ov` (1.4 GB, the GEN overlay; `cpu2-ov` = USE is not layered on it), `/root/elf_update_cpu1.elf` (0.77 GB),
+  `/root/elf_update_cpu2gen.elf` (0.77 GB), `/tmp/eperf_dbg.log` (1.2 GB), `/tmp/ccd1i7rO.s` (0.23 GB), plus the empty
+  mount points `src-{cpu1,gsl1,cpu2g}` / `{cpu1,gsl1,cpu2g}-switch-build` (the build scripts `mkdir -p` them). Kept:
+  `cpu2-ov`, `pgo-data`, `pgo-data-cpu2`, `elf_update_cpu2.elf`, `elf_update_irxfix.elf`, comb10-ov, irxfix-ov, the comb9
+  pair, een2 / pwr / stg1 overlays + ELFs. WSL ext4 used 79 -> 72 GB.
+- **Deleted on C:** GoW II `port/switch/out/update_cpu2gen` (40 MB, the GEN package; session done, profile merged into
+  `/root/pgo-data-cpu2`).
+- **Moved to `D:\Claude Archive\GoW-Archive\gow2\`** (same relative path; one at a time: `cp -a`, md5 of every file equal,
+  then the original deleted; 0 mismatches in all):
+  - `port/switch/out/God of War II.nsp` (8.1 GB, 1 file, 8 599 198 936 bytes): the base NSP. `REUSE_NSP` for a control-only
+    package now points there (docs/switch.md, comment in `port/switch/nsp/build_nsp.sh`; its default OUT still writes a new
+    build to port/switch/out).
+  - `port/vu1rec`: the 13 recordings only (`*.rec`, `*.vifr`, `par_f1.mask`; 2.4 GB). `skip.pnach` (read by
+    tools/texts/run_pc.sh, tools/gs/gstex_runs.sh, port/bin_vu1/sw2/run.sh), `par_f1.info` and the small scripts stay in
+    port/vu1rec. `REC=` / `D=` in tools/vu1/harness/{gpos_run,natcheck,natkind}.sh and tools/vu1/pkt/{checkall,deps,paths,
+    reccheck}.sh now point at `/mnt/d/Claude Archive/GoW-Archive/gow2/port/vu1rec`; `REC_SRC` in port/pgo/con3.sh and the
+    comment in port/comb10/console_hw_c10.sh likewise.
+  - `port/comb4/runs` (1.7 GB, 816 files). No script reads old runs (the comb4 / comb8 / comb10 checkers read the runs
+    they write themselves, on C:).
+  - `port/fullcheck/bin_{c3,fix,fix3,fx,rc2,snd,comb8n}` (1.05 GB, one exe each). Readers repointed to the D: copies:
+    port/comb4/{fixchk,seq2,seq3,seq4}.sh, port/hw/ctee.sh, port/fullcheck/fxverify.sh, port/ram/seq2.sh (paths quoted:
+    the archive path has spaces). port/c3/seq2.sh and port/comb8/pcq.sh re-create bin_c3 / bin_comb8n on C: themselves.
+- Measured after: **C: free 204 GB** (190.8 after step 1), D: free 133 -> 120 GB, WSL 115 GB free of 196 (72 used), VHDX
+  allocated 100.9 -> 98.7 GB. No `wsl --shutdown` / compaction (the ~26 GB of freed-but-held VHDX blocks stay until then).
+
+### prune_elf.sh fixed (2026-12-25, manager order)
+The old `tools/switch/prune_elf.sh` (GoW II repo) kept the newest 4 `/root/elf_*.elf` of ANY line and deleted the rest:
+during the cpu2 GEN build it deleted GoW1's `elf_g1base.elf` and `elf_g1pb1.elf`. Now: it deletes only names the caller
+lists (`prune_elf.sh [--execute] <tag|elf_file>...`), dry run by default (prints the list, deletes nothing), refuses GoW1
+ELFs (`elf_g1*`, `elf_update_g1*`, `*gow1*`), the CURRENT_DEFAULT's ELF and every name in `PROTECT`, and with no names it
+only lists /root/elf_*.elf. The ~20 build scripts that call it without names therefore delete nothing any more; a line
+that wants its own old ELFs gone lists them with --execute.
+
+### GoW1 g1base / g1pb1 ELFs (deleted by the old prune_elf, not rebuilt)
+- What they were: the unstripped ELFs of the GoW1 port-back test packages `update_g1pb1` (ext gow1-pb 18a8f24 = pb1.patch)
+  and `update_g1base` (its A/B base, same tree without pb1.patch), docs/gow2-port-back.md "Build". Kept "for symbols":
+  to turn crash / profile addresses of those two packages into function names. Neither package was ever run on the
+  console, and neither is the installed GoW1 default (update_dips40s), so no crash of the installed game needs them.
+- The packages are intact in GoW1 `port/switch/nsp/out/update_g1pb1` (exefs main md5 f4ceb4598721deeea95a744f61549332) and
+  `update_g1base` (0cf082381a2d6eea04005746bd56530e); the A/B queued in gow2-port-back.md needs only those.
+- Saved: source = `/root/src-mlang` (still present) + `port/switch/pb1.patch` (in git, = gow1-pb 18a8f24), VU1 blocks
+  `/root/vu1pregen-t4` from `D:\...\wsl\gow1\root-gow1-20261121.tar.gz`; all CMake options are in `port/g1pb/build_g1pb.sh`
+  and `build_base.sh` (Release, devkitA64, -j1).
+- Regenerate (only if a g1pb1 / g1base run crashes and needs symbols): `wsl -u root bash port/g1pb/build_g1pb.sh g1pb1`, then
+  `build_base.sh`. Heavy: a full GoW1 Switch build at -j1 (4.7 GB tree, hours), so not done now. Check: the NSO header
+  of each package holds the ELF's GNU build-id as ModuleId (g1pb1 66299943b0b2c6dcf0e284244f5b2bbb28d29b5c, g1base
+  17d4137ba4440ef7d70bfc0c9fd51f558977f9db); a rebuilt ELF is the same binary when its `.note.gnu.build-id` equals that
+  (the exefs md5 equal too). Same toolchain + same inputs should reproduce it, not verified.
