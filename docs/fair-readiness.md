@@ -157,6 +157,8 @@ for the fair".
   tests DNS; that it changed no setting is NOT verified). The test launch check now needs GoW II's title menu on
   screen before any key and a per-run nonce in the log. **Fair relevance:** a visitor holding R while the operator
   starts a game gets the Homebrew menu instead; the operator should start the games with nothing held.
+  Cause probe (10 launches, half with the bot pad re-attached right before, as in r22): 10 / 10 reached the title
+  menu, no hbmenu: **cause not found** (G2 docs/performance.md "Launch probe lp1"); the title check stays.
 - **GS texture slots (from the code, G2 ext gs_dk.cpp / gs_hw_backend.cpp):** the deko3d backend has **16384 image
   descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
   render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds
