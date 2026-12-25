@@ -368,3 +368,10 @@ that wants its own old ELFs gone lists them with --execute.
   of each package holds the ELF's GNU build-id as ModuleId (g1pb1 66299943b0b2c6dcf0e284244f5b2bbb28d29b5c, g1base
   17d4137ba4440ef7d70bfc0c9fd51f558977f9db); a rebuilt ELF is the same binary when its `.note.gnu.build-id` equals that
   (the exefs md5 equal too). Same toolchain + same inputs should reproduce it, not verified.
+
+## SD leftover moved to the PC (2026-12-25, GoW II agent sw-cpu2ab, coordinator order)
+`sdmc:/switch/gow/prof_fight.txt` (28629 bytes, md5 dd4849feb5614a28a63d43c198bdfc9d, console mtime 2025-01-10: the
+console clock is behind) is a GoW 1 VU1 block profile of a fight (`GOW_VU1N_BLOCKPROF` output, docs/vu1-gpu.md:805;
+`python -I tools/vu1_hle/krank.py` reads it). Now in this repo at `port/swvu1/prof_fight_sd.txt`; size and md5 equal
+to three separate downloads (one file per connection) before the SD copy was deleted (GoW II repo
+port/cpu2ab/prof_del.sh; switch/gow listed after: log_prev.txt, log.txt, env.txt, lang, play.mcd, users).

@@ -30,8 +30,10 @@ Installed defaults:
    visitor's controller that the system numbers as player 2 is ignored. At the fair the user plays with **one wired
    Pro Controller zip-tied to the table**: turn usb-botbase off, keep the Joy-Cons away, make the Pro player 1
    (operator checklist in section "Controller at the fair"). A disconnect never pauses the game (same section).
-3. **No continuous session longer than ~8 min**, no sleep/resume and no button-mashing test, in either game
-   (section "Never tested").
+3. **GoW 1: no continuous session longer than ~8 min**; neither game has a sleep/resume or button-mashing test
+   (section "Never tested"). GoW II has run 1 h twice in one process, handheld (stable, no memory growth, reloads
+   fine), and its heat test was stopped at 15 min: the board temperature was still rising toward the 48 C limit
+   (section "GoW II long runs and heat").
 4. **The HOME button lets a visitor leave the game** and reach the profiles, System Settings and the home menu. The
    games could block it (libnx calls exist, not used); non-code measures first (section "HOME button").
 5. **GoW II: 4 of the 5 natively fixed audio items never ran on the console**: PEGA30, the PEGA30 boss item, SPIR37,
@@ -93,7 +95,7 @@ None of the fixed items (the RHOD50 hang c9f467b, the sky blocks, the intro movi
 ### 2. Never tested on the real Switch (GoW II)
 | item | status | source |
 |---|---|---|
-| continuous 1-2 h play | **NOT TESTED**. Longest console runs: fight phase t 105-330 s and the RHOD50 Load LOAD_STAY 150 s (scripted) | G2 docs/performance.md:213-214, 239-242 |
+| continuous 1-2 h play | **CONSOLE, handheld on the charger, 2026-12-25**: two 1-h runs in one process each (RHOD50 card copy): stable, no progressive fps drop, 36 loads in all (death + continue, checkpoint restart, quit to title + Load) fine, memory flat after the second Load. Heat: stopped at 15 min of fighting, board 46.6 C and still rising (section "GoW II long runs and heat"). Docked: NOT TESTED | G2 docs/performance.md "Long runs for the fair" |
 | sleep / resume, HOME suspend + resume | **NOT TESTED**. The code: the 2 s keeper re-applies the clocks after HOME / sleep. No hook before sleep | G2 ps2_switch_runtime.cpp:107-109, 174-197; docs/performance.md:74-81 |
 | handheld ↔ dock switch | **NOT TESTED**. All console tests handheld by rule | G2 docs/switch.md:199-201 |
 | save + load | **CONSOLE on test card copies only** (2026-11-12: save into slot 2, read back on a fresh boot; Load slot 1 -> gameplay; 2026-11-15 full check: save, then load of the console save). **NOT TESTED** in a user profile: the users' folders held no GoW II saves | G2 docs/saves.md:83-92, docs/ee-native.md:176-178 |
@@ -115,6 +117,38 @@ None of the fixed items (the RHOD50 hang c9f467b, the sky blocks, the intro movi
 All 180 PASS items of the PC suite are candidates only once they have been seen on the console (G2 docs/fullcheck.md:342).
 
 ---
+
+### 4. GoW II long runs and heat (console, handheld on the charger, 2026-12-25, agent sw-cpu2ab)
+All on update_irxfix (the installed default, run as the test package) at the runtime clocks 1785 / 460.8 / 1600,
+profile "claude", test card copies only; after every session the default was read back by md5, env.txt removed and
+both games' user saves read back unchanged against the protected backup. Details G2 docs/performance.md "Long runs
+for the fair".
+- **Part 1** (61 min, RHOD50 card copy, attacks + death screen -> continue): counts for **stability and reloads only**
+  (no progressive fps drop, 15 death + continue loads fine, no errors). It does **not** count for the worst case (a
+  light section: 58-60 fps vs 51-53 in the measured fights) nor for heat (update_irxfix has no temperature meter).
+- **Part 2** (65 min, one game process, RHOD50 card copy): 90 s of play, then a menu reload, alternating pause menu
+  -> Restart from last checkpoint and Quit Game -> title -> Load. 21 loads in 62 min: 5 quit + Load (15.1-15.6 s
+  from the slot choice to gameplay, not growing), 5 checkpoint restarts and 10 death + continue (0.4-0.5 s each).
+  Memory: the GPU image pool grew at the first two level loads, then stayed flat (62.9 -> 63.1 MB from 21 to 62 min);
+  the GS texture count crept 1880 -> 1955 (+15-35 per quit + Load). fps in gameplay 54-58 from start to end; the
+  ~30 fps windows are the known RHOD50 in-engine sequence (table 1 row 6), replayed after every Load. No errors, audio
+  without gaps, picture correct. **Not covered: walking from one level into the next** (open, next item).
+- **Heat** (test build update_irxpwr1 = update_irxfix + the power meter, `GOW_PWR_LOG=1` only; not installed): the
+  New Game arena fight, kept going by checkpoint restarts (51-56 fps). 2-min trial: the log has SoC, board (PCB) and
+  battery temperatures, charger state and clocks. Then 15 min (started warm, ~10 min after the trial): SoC 42.4 ->
+  45.6 C, board 43.2 -> 46.6 C, battery 32.3 -> 33.4 C; charger "enough" throughout (battery 100 %, net battery
+  current ~0: the charger carries the whole load); no clock drop (1785 / 460.8 / 1600 every minute). Board still
+  rising ~0.12 C per minute after minute 7 (battery ~0.07 C per minute): on that slope the board reaches the 48 C
+  limit at about minute 27, so the 60-min continuous run was **not started** (coordinator's rule). Applies to
+  **handheld on the charger only**; docked (dock clocks, less airflow) is NOT TESTED and expected warmer.
+- **GS texture slots (from the code, G2 ext gs_dk.cpp / gs_hw_backend.cpp):** the deko3d backend has **16384 image
+  descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
+  render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds
+  itself: above 6000 entries it evicts the ones unused for 3000 uses (each keeps up to 3 older contents), palettes are
+  cleared above 4096, parked textures are capped at 48 MB. In part 2 about 1955 slots were live after 1 h. If all
+  16384 were ever live, `takeSlot` first waits for the GPU and retires released slots; if none comes free it logs
+  `[gs-dk] out of image descriptor slots` and returns slot 0: the new texture draws as the dummy (**wrong textures,
+  no hang or crash**). Not expected within a fair day at the measured creep, but a restart clears it (operator list).
 
 ## GoW 1 (G1), default update_dips40s + FAILGT
 
@@ -319,6 +353,9 @@ ignored until step 1 again).
    finish. The screen should show only the Pro.
 6. Start the game, pick the "Fiera" profile with the Pro, move in the title menu: it responds.
 7. Repeat 5-6 after every reboot, after the Pro was off, or whenever input stops.
+8. **Close and reopen the game at every break, and at least every 3-4 h** (HOME > close, start it again, pick the
+   profile): it clears the GPU image slots and the texture cache that grow slowly with every level load (section
+   "GoW II long runs and heat"), and lets the console cool for a moment.
 
 **Turning the test bot off (usb-botbase, sysmodule `atmosphere/contents/430000000000000B/`, G1 docs/switch.md:230-240).**
 Do it last, after the console tests (the test tools need the bot):
