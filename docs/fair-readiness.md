@@ -133,6 +133,17 @@ for the fair".
   the GS texture count crept 1880 -> 1955 (+15-35 per quit + Load). fps in gameplay 54-58 from start to end; the
   ~30 fps windows are the known RHOD50 in-engine sequence (table 1 row 6), replayed after every Load. No errors, audio
   without gaps, picture correct. **Not covered: walking from one level into the next** (open, next item).
+- **Walking from one level into the next: NOT VERIFIED on the console, HIGH PRIORITY** (the first thing a visitor who
+  plays well meets). Console tries failed to reach an exit: the card copies start in unplayable spots (st_RHOD15
+  underwater shaft, r27; st_PEGA42 Kratos takes no input, r28) and the bot cannot win the New Game opening fight by
+  mashing. Findings (2026-12-25, PC only, G2 docs/fullcheck.md "Level-to-level walking probe"): **no game-made save
+  past the opening exists** anywhere (repo, archive, user-save backup: all cards are the opening debug save or
+  cardlevel edits of it); start-locator cards leave Kratos without control (PCSX2 the same, so the card edit, not the
+  port); **on PC a forced warp into RHOD16 followed by a real walk crossed into RHOD15** (both neighbours streamed in,
+  59.5-60 fps, no errors after the warp). No invulnerability / weak-enemy test option exists (a test-only flag is
+  ~20 lines + rebuilds, and would not get a blind bot through the opening's scripted parts). **Plan:** a person plays
+  one real transition in the dock session with the user (New Game through the opening into the next level, watching
+  the load, picture, sound and fps), and keeps that save for later console tests.
 - **Heat** (test build update_irxpwr1 = update_irxfix + the power meter, `GOW_PWR_LOG=1` only; not installed): the
   New Game arena fight, kept going by checkpoint restarts (51-56 fps). 2-min trial: the log has SoC, board (PCB) and
   battery temperatures, charger state and clocks. Then 15 min (started warm, ~10 min after the trial): SoC 42.4 ->
