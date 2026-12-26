@@ -121,12 +121,14 @@ if [ -n "${CAL_SECS:-}" ]; then # calibration: no keys from here; the operator d
   until [ -f "$O/cal.done" ] || [ $(( $(date +%s) - c0 )) -ge "$CAL_SECS" ] || [ -f "$O/stop.req" ]; do sl 5; done
   rm -f "$O/cal.done" "$O/cal.dir"; echo "$(ts) calibration end after $(( $(date +%s) - c0 )) s"
 fi
-reload() { # RELOAD_SEQ tokens: a click, wN = sleep, S = shot; the title is checked before every click
+reload() { # RELOAD_SEQ tokens: a click, wN = sleep, S = shot, T = shot + GoW 1 title-menu check (the rest dropped if not); the title is checked before every click
   local tok k=0; echo "$(ts) reload $1 start"
   for tok in $RELOAD_SEQ; do
     case $tok in
       w*) sl "${tok#w}" ;;
       S) k=$((k + 1)); B shot "$R/rl$1_$k.jpg" >/dev/null ;;
+      T) k=$((k + 1)); B shot "$R/rl$1_$k.jpg" >/dev/null # the GoW 1 title menu must be on screen, else the rest is dropped
+         python tools/switch_titlecheck.py "$R/rl$1_$k.jpg" >/dev/null || { echo "$(ts) reload $1: title menu not seen, sequence dropped"; return 0; } ;;
       *) [ "$(title)" = "$TID" ] || return 1; B click "$tok" >/dev/null; sl 0.6 ;;
     esac
   done
