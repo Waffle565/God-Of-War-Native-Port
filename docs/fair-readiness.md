@@ -254,6 +254,40 @@ cannot walk Kratos (section "Controller at the fair", stick masking), so the bot
 Not covered: level transitions (the bot cannot walk); s1 had no fights, s3 had a fight and reloads. pb1-defect signs (game heap
 corruption / exhaustion, stacks): dips40s has no diagnostics for them, so only a hang, crash or stall would show; none in s1.
 
+**s4 texture growth, from the code (agent g1-texslots, 2026-12-26, PC, no build, no console).** Source: the dips40s
+tree = "src-mlang before kx1", git record e91084c (branch gow1-switch, G2 ext/PS2Recomp; docs/frozen-source-audit.md);
+kx1 / ntx (d0e99a9, 11e5db1) do not touch the code below. Files `ps2xRuntime/src/lib/gs/gpu/gs_dk.cpp` and
+`gs_hw_backend.cpp` at e91084c.
+- **Same design as GoW II** (gow2-switch has the same code, no extra bounds): texture map evicts above 6000 entries
+  (hw:1540, 1680, 1730-1744), palettes cleared above 4096 (hw:1711-1716), parked textures LRU-bounded **by bytes only**,
+  48 MB (`GOW_GS_HW_TEXPARK_MB`, hw:1846, 1878-1896), released slots go to a free list (dk:418-435, 647-666).
+- **The log's `slots=` is the never-used high-water mark** (dk:172, 618-619, 1077-1080): freed slots are reused only
+  after it reaches 16384, so 9566 is not live. Live = slots - 1 - free_slots - garbage: s4 end 9556 - 3626 = **5929**.
+- **The growth is the park cache**: `[gs-hw-cpu] parked=` 51 -> 3665 in s4 (14.5 MB, the late ones ~1.7 KB each:
+  small textures), flat at 83 (11 MB) in s3, flat at 51 in s1. Jumps of +300-450 come in the ~15 s right after each
+  ATHN03A load, plus +50-130 steps in play. Each new (shape, byte hash) pair is a new entry (hw:1855-1876), so
+  ATHN03A keeps producing small textures with new bytes; ATHN02A does not. **So it depends on the level's content,
+  not on quit-to-title** (nothing is cleared on quit, death or level change; nothing needs to be: the same bytes
+  dedupe). Death restarts and level transitions are NOT MEASURED; by the code they grow only where the area makes
+  new small texture contents.
+- **At 16384 live** (dk:610-645): wait for the GPU, retire, then `[gs-dk] out of image descriptor slots`, slot 0. No
+  hang or crash, but `writeDescriptor` then **overwrites slot 0's descriptor** (the 1x1 dummy) with the new image, so
+  every slot-less texture and every unbound sampler shows the last such image, and after it is freed, recycled image
+  memory: **wrong / garbage textures until a restart** (slot 0 is never rewritten). GoW II is the same (gow2-switch
+  gs_dk.cpp:763-767; the GoW II item above says "dummy": not quite).
+- **Reach (ESTIMATE):** s4 rate 3.3 live/s (t=255-1550) leaves 10450 slots = ~52 min more, i.e. ~75-80 min from boot in
+  an s4-like pattern; the 48 MB byte cap would only engage after ~20 k more 1.7 KB entries, too late. Unknown for
+  other levels; a restart clears it (operator list).
+- **Fixes:** (a) no build: one line `GOW_GS_HW_TEXPARK_MB=16` in `switch/gow/env.txt` (read at start,
+  ps2_switch_runtime.cpp:765-766). Bounds the entries only statistically (16 MB / 1.7 KB = ~9.5 k at worst seen,
+  ~4.5 k at s4's mix); risk: more decodes in streaming zones (the park saves 2-3 k decodes / 5 s there). Cost: one
+  console run. (b) build: a count cap in `park()` (drop LRU also when `parked.size() > 3000`, ~5 lines) + skip the
+  descriptor write when `takeSlot` returns 0 (1 line). Low patch risk, but a build from today's src-mlang carries
+  kx1 + ntx + pb1 (= a g1pb1-class build, needs its whole check). Porting GoW II brings nothing (same code).
+  Validation: PC oracle (same gs_hw_backend) repeats the s4 loop with `GOW_PERF_DIAG`, `parked=` must plateau; then
+  one console s4 repeat (parked plateau, live < ~8 k, fps >= s4's) + the low-fps zones ATHN06C / ATHN01D for decode
+  cost.
+
 ---
 
 ## Dock mode (both games, code + docs, no console)
