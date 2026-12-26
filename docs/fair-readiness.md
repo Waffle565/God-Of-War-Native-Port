@@ -186,6 +186,9 @@ for the fair".
   **Console warp try (r33 / r34, 2026-12-26):** the test warp `GOW_WARP` used for the PC level-walk probe does nothing
   on the Switch builds (update_irxfix and update_irxpwr2: no warp, no `[gow2-warp]` log line), so the RHOD16 -> RHOD15
   walk could not be repeated on the console (G2 docs/fullcheck.md "Level-to-level walking probe"). Saves unchanged.
+  Cause: the Switch builds compile from a runner snapshot older than the hook. Test package update_irxwarp1 (r36)
+  warps on the console exactly as on PC (RHOD16 in 0.6 s, 56-59 fps, memory fine), but blind stick input on RHOD16's
+  platform only turned Kratos, so no level was crossed by walking on the console.
 - **GS texture slots (from the code, G2 ext gs_dk.cpp / gs_hw_backend.cpp):** the deko3d backend has **16384 image
   descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
   render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds
