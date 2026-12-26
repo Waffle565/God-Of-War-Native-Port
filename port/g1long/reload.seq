@@ -1,2 +1,2 @@
-# pause -> Abbandona partita -> Si -> title -> Carica -> slot 1 -> load (calibrated in g1l_s3 2026-12-26)
-MINUS w1.5 S DDOWN DDOWN DDOWN w0.5 A w1.5 DUP w0.5 A w10 T DDOWN w1.5 S A w3 S A w6 S A w10 S
+# pause -> Abbandona partita -> Si -> title (T = title-menu check) -> Carica -> slot 2 (DRIGHT) -> load (calibrated in g1l_s3 2026-12-26; slot 2 from g1l_s4)
+MINUS w1.5 S DDOWN DDOWN DDOWN w0.5 A w1.5 DUP w0.5 A w10 T DDOWN w1.5 S A w3 DRIGHT w1 S A w6 S A w10 S

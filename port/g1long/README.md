@@ -92,3 +92,9 @@ md5), put port/g1long/texpark/env.txt (28923c91) and read it back, then
 RELOAD_SEQ2_FROM=15 nohup bash port/g1long/g1_sess.sh g1l_t1 > port/g1long/g1l_t1.out 2>&1 &` (export G1_TOP so
 g1_sess's g1_verify calls see it), then apply the END rule above. Mistake to avoid: pass the exact backup timestamp
 (bk folder names), never a guessed one.
+
+## TEXPARK=20 run g1l_t1 (fair-texpark, 2026-12-26 from 12:49)
+- 12:49 env.txt swap (lock held): before = b9e9aa2a (double md5) backed up to D:\Claude Archive\GoW-Saves-Backup\GoW1\
+  2026-12-26_1249_env_before_texpark (env.txt + md5.txt + readback_after.txt), put texpark/env.txt, read back 28923c91.
+- 12:49 g1l_t1 started (one process, the exact command of the handoff above; reload.seq = slot 2). Results below / in
+  docs/fair-readiness.md. END rule: env.txt b9e9aa2a restored and read back BEFORE any decision; the manager decides.
