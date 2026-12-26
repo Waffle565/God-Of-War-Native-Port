@@ -21,6 +21,11 @@ docs/fullcheck.md "Console stick probe r37".
 - `g1_env_restore.sh [src] [md5]` / `--check`: puts env.txt under the EXACT name (src copied to a temp dir as
   env.txt; g1l_t1's put of default_env.txt left a stray switch/gow/default_env.txt), reads back the md5 and fails on
   any name in switch/gow other than env.txt, lang, log.txt, play.mcd, users. g1_sess.sh's end runs `--check`.
+- `death_g1.py <shot>`: the death screen ("SEI MORTO", red title over black). Calibration: g1l_t1/stay_0192.jpg red
+  0.215 / dark 1.2 = hit; all other 618 g1l_* shots no hit (closest: title fire red 0.5-0.6 but dark >= 56).
+  g1_sess.sh `NEWGAME=1` (Nuova partita confirmed by menu_g1.py, default difficulty, the ship with enemies) and
+  `PASSIVE_EVERY=<s> PASSIVE_SECS=<s>` (windows without attacks, shot every 5 s): a death screen -> A (restart from the
+  last checkpoint), logged `DEATH k`, shot death_k.jpg; the 30-s stay shots are checked too.
 - `reload.seq`: pause (MINUS) -> Abbandona partita -> Si -> title (T = title-menu check) -> Carica -> slot 2 (ATHN03A).
 - `g1_verify.sh`: read-only md5 of GoW 1 exefs (a9bd347c / npdm a3143223), env.txt (b9e9aa2a), old play.mcd, the
   Waffle565 / piggy cards, GoW II user saves (manifests/ derived from D:\Claude Archive\GoW-Saves-Backup). Exit 3 = stop.

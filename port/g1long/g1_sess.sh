@@ -15,6 +15,8 @@
 #     port/g1long/stop.req ends the stay early. The bot's left stick does not move Kratos (fair-readiness.md).
 #  6. close (HOME, X, A), pull log.txt, check "[switch] saves: .../users/<claude uid>/play.mcd" and the account line,
 #     claude's card md5 after, read-back AFTER (always, also after a failure), lock released, report (g1_report.py).
+#  NEWGAME=1: Nuova partita instead of Carica (fair-series: the ship, combat + deaths); PASSIVE_EVERY=<s> PASSIVE_SECS=<s>:
+#  windows without attacks (death_g1.py spots the death screen -> A = restart from the checkpoint, counted as DEATH k).
 #  CAL_SECS=<s>: after the load, no keys until port/g1long/cal.done (the operator drives with g1_drive.sh);
 #  RELOAD_SEQ2="<tokens>" RELOAD_SEQ2_FROM=<n>: reloads n and later use RELOAD_SEQ2 instead (e.g. slot 1 after slot 2).
 #  RELOAD_SEQ="<tokens>" (or the file port/g1long/reload.seq, read once when it appears) RELOAD_EVERY=<s>: a menu reload (e.g. pause -> quit -> title -> load) every <s> s of the stay.
@@ -112,30 +114,45 @@ done
 [ $ok = 1 ] || fail "GoW 1 title menu not recognised within ~30 s (no game key)"
 echo "$(ts) launch check ok: tile GoW 1, picker Claude, title id, GoW 1 title menu (shot $k)"
 T0=$(date +%s)
-pick_carica() { # <shot prefix>: positive check that the title menu shows "Carica" before any A (g1l_t1 pressed A on
-  # "Nuova partita": the menu had not reacted to the DDOWN yet). Each try: shot -> menu_g1.py; Carica = done; Nuova
-  # partita = DDOWN; anything else (another entry, a fade) = DUP after a second unclear shot. Exit 1 = not confirmed.
-  local k m u=0
+pick_entry() { # <shot prefix> <carica|nuova>: positive check that the title menu shows that entry before any A (g1l_t1
+  # pressed A on "Nuova partita": the menu had not reacted to the DDOWN yet). Each try: shot -> menu_g1.py; the wanted
+  # entry = done; the other one = DDOWN (to Carica) / DUP (to Nuova partita); unclear = DUP after a second unclear shot.
+  local k m u=0 w=$2
   for k in 1 2 3 4 5 6 7; do
     [ "$(title)" = "$TID" ] || return 1
     B shot "${1}_$k.jpg" >/dev/null
-    python tools/switch_titlecheck.py "${1}_$k.jpg" >/dev/null || { echo "$(ts) title menu not on screen at Carica try $k"; return 1; }
-    m=$(python "$O/menu_g1.py" "${1}_$k.jpg" carica); echo "$(ts) try $k $m"
+    python tools/switch_titlecheck.py "${1}_$k.jpg" >/dev/null || { echo "$(ts) title menu not on screen at $w try $k"; return 1; }
+    m=$(python "$O/menu_g1.py" "${1}_$k.jpg" "$w"); echo "$(ts) try $k $m"
     case "$m" in
-      *"-> carica") return 0 ;;
+      *"-> $w") return 0 ;;
       *"-> nuova") B click DDOWN >/dev/null ;;
+      *"-> carica") B click DUP >/dev/null ;;
       *) u=$((u + 1)); [ $((u % 2)) = 0 ] && B click DUP >/dev/null ;;
     esac
     sl 1.5
   done
   return 1
 }
+pick_carica() { pick_entry "$1" carica; }
+DEATHS=0
+death_check() { # <shot>: the death screen -> A (Riparti dall'ultimo checkpoint is the default row), counted
+  python "$O/death_g1.py" "$1" >/dev/null || return 1
+  DEATHS=$((DEATHS + 1)); echo "$(ts) DEATH $DEATHS ($(basename "$1")): A = restart from the last checkpoint"
+  [ "$(title)" = "$TID" ] && B click A >/dev/null; sl 3; return 0
+}
+if [ "${NEWGAME:-0}" = 1 ]; then # fair-series: NEWGAME=1 = Nuova partita (confirmed on screen) -> default difficulty (Eroe / normale) -> the ship (combat, deaths)
+  pick_entry "$R/1_nuova" nuova || fail "title menu: Nuova partita not confirmed on screen (A not pressed)"
+  B click A; sl 4; B shot "$R/1_diff.jpg" >/dev/null
+  B click A; sl 25; B shot "$R/1_ingame.jpg" >/dev/null
+  echo "$(ts) new game pressed ($(( $(date +%s) - T0 )) s after the title check)"
+else
 # 5. load the newest save
 pick_carica "$R/1_carica" || fail "title menu: Carica not confirmed on screen (A not pressed)"
 B click A; sl 4; B shot "$R/1_load.jpg" >/dev/null
 B click A; sl 4; B shot "$R/1_load2.jpg" >/dev/null
 B click A; sl 25; B shot "$R/1_ingame.jpg" >/dev/null
 echo "$(ts) load pressed ($(( $(date +%s) - T0 )) s after the title check)"
+fi
 if [ -n "${CAL_SECS:-}" ]; then # calibration: no keys from here; the operator drives with g1_drive.sh until cal.done
   echo "$R" > "$O/cal.dir"; c0=$(date +%s); echo "$(ts) calibration pause (up to $CAL_SECS s, g1_drive.sh, then touch cal.done)"
   until [ -f "$O/cal.done" ] || [ $(( $(date +%s) - c0 )) -ge "$CAL_SECS" ] || [ -f "$O/stop.req" ]; do sl 5; done
@@ -156,13 +173,23 @@ reload() { # RELOAD_SEQ tokens: a click, wN = sleep, S = shot, T = shot + GoW 1 
   done
   echo "$(ts) reload $1 sequence done"
 }
-prev=""; same=0; n=0; t1=$(date +%s); last=0; lastrl=$(date +%s); nrl=0
+prev=""; same=0; n=0; t1=$(date +%s); last=0; lastrl=$(date +%s); nrl=0; lastpv=$(date +%s); npv=0
+passive() { # PASSIVE_SECS s without attacks (enemies may kill Kratos): a shot every 5 s, the death screen -> A
+  local p0; p0=$(date +%s); npv=$((npv + 1)); echo "$(ts) passive window $npv (${PASSIVE_SECS:-60} s, no attacks)"
+  while [ $(( $(date +%s) - p0 )) -lt "${PASSIVE_SECS:-60}" ]; do
+    [ "$(title)" = "$TID" ] || return 1
+    B shot "$R/pv.jpg" >/dev/null; death_check "$R/pv.jpg" && cp "$R/pv.jpg" "$R/death_$DEATHS.jpg"; sl 5
+  done
+}
 while [ $(( $(date +%s) - t1 )) -lt "${STAY_SECS:-1500}" ]; do
   [ -f "$O/stop.req" ] && { echo "$(ts) stop.req: stay ends"; break; }
   t=$(title); [ "$t" = "$TID" ] || { echo "$(ts) GAME NOT RUNNING (title ${t:-none}) after $(( $(date +%s) - t1 )) s: crash?"; break; }
   [ -z "${RELOAD_SEQ:-}" ] && [ -f "$O/reload.seq" ] && RELOAD_SEQ=$(grep -v "^#" "$O/reload.seq" | tr "\n" " ") && echo "$(ts) reload sequence from reload.seq: $RELOAD_SEQ"
   if [ -n "${RELOAD_SEQ:-}" ] && [ $(( $(date +%s) - lastrl )) -ge "${RELOAD_EVERY:-300}" ]; then
     nrl=$((nrl + 1)); reload $nrl || { echo "$(ts) GAME NOT RUNNING during reload $nrl"; break; }; lastrl=$(date +%s); continue
+  fi
+  if [ -n "${PASSIVE_EVERY:-}" ] && [ $(( $(date +%s) - lastpv )) -ge "$PASSIVE_EVERY" ]; then
+    passive || { echo "$(ts) GAME NOT RUNNING in passive window $npv"; break; }; lastpv=$(date +%s); continue
   fi
   n=$((n + 1))
   case $((n % 8)) in
@@ -180,8 +207,8 @@ import sys
 from PIL import Image, ImageChops, ImageStat
 a, b = (Image.open(p).convert('L').resize((160, 90)) for p in sys.argv[1:3])
 sys.exit(0 if ImageStat.Stat(ImageChops.difference(a, b)).mean[0] < 1.0 else 1)" "$prev" "$f"; then same=$((same + 1)); else same=0; fi
-    prev=$f
+    prev=$f; death_check "$f" && same=0
     [ $same -ge 3 ] && { echo "$(ts) HANG: 4 identical shots in a row ($f)"; touch "$O/stop.req"; break; }
   fi
 done
-echo "$(ts) stay done: $(( $(date +%s) - t1 )) s, $n presses"
+echo "$(ts) stay done: $(( $(date +%s) - t1 )) s, $n presses, $DEATHS deaths seen (death screen -> A), $npv passive windows"
