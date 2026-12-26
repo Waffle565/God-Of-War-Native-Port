@@ -1,0 +1,3 @@
+# derived (fair-long 2026-12-26) from the protected manifests in D:\Claude Archive\GoW-Saves-Backup; relative path, size, mtime, md5
+main.npdm	992	20250125052205	a3143223c044f06552e8ba22d436a6e4
+main	29807260	20250125052204	a9bd347ce7d064d5892d23a98c69311d

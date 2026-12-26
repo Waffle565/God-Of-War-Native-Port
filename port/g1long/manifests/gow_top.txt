@@ -1,0 +1,3 @@
+# derived (fair-long 2026-12-26) from the protected manifests in D:\Claude Archive\GoW-Saves-Backup; relative path, size, mtime, md5
+play.mcd	8650752	20250124061021	794fd2cff024c28eeeccabd6479652a1
+env.txt	239	20250125052205	b9e9aa2a20c807a8dbfac93cf948fdb4

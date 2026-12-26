@@ -1,0 +1,138 @@
+#!/bin/bash
+# fair-long (2026-12-26): one GoW 1 long-run session on the INSTALLED update_dips40s (nothing installed, no env.txt
+# written), profile "claude", on claude's own card copy (switch/gow/users/<claude uid>/play.mcd). Rules:
+# docs/fair-readiness.md "Save safety". Steps:
+#  1. console lock (G2 port/hw/console_lock.sh); read-back BEFORE (g1_verify.sh: GoW 1 exefs + env.txt, the user
+#     cards of both games); any change: stop.
+#  2. claude's card: if claude's folder has no play.mcd, the copy of Waffle565's card from the protected backup
+#     (md5 a69bacfb) is put there and read back; else its md5 is recorded.
+#  3. nothing may run (an app running could be the user's game): else stop without a key. log.txt deleted, pad pro.
+#  4. launch: GoW 1's tile found and selected (tile_g1.py) before A; picker: the 5th card "Claude" (G2 shotcheck user)
+#     before its A; title id 0100D0D0600A0000; pad pro; GoW 1 title menu on screen (tools/switch_titlecheck.py, polled
+#     ~30 s; hbmenu named) before ANY game key, else HOME-close and stop.
+#  5. title -> Carica -> newest save of claude's card -> play: X / Y attacks, a right-stick roll now and then, A (death
+#     -> continue); a shot every ~30 s; the title is checked before every press; 3 identical shots in a row = hang.
+#     port/g1long/stop.req ends the stay early. The bot's left stick does not move Kratos (fair-readiness.md).
+#  6. close (HOME, X, A), pull log.txt, check "[switch] saves: .../users/<claude uid>/play.mcd" and the account line,
+#     claude's card md5 after, read-back AFTER (always, also after a failure), lock released, report (g1_report.py).
+# usage (from anywhere): STAY_SECS=1500 bash port/g1long/g1_sess.sh <run name>
+G1="/c/Users/lovas/Claude/God Of War"; G2="/c/Users/lovas/Claude/God Of War II"
+cd "$G1" || exit 1
+O="$G1/port/g1long"; R="$O/${1:?run name}"; mkdir -p "$R"
+exec > >(python -I -u "$G2/port/hw/redact_run.py" | tee -a "$R/sess.log") 2>&1
+RED="$G2/port/hw/redact_run.py"; SC="$G2/port/cpu2ab/shotcheck.py"
+TID=0100D0D0600A0000; CL=<uid>
+SRC_CARD="D:/Claude Archive/GoW-Saves-Backup/GoW1/2026-12-25_1259/users/<uid>/play.mcd"
+SRC_MD5=a69bacfbd86277ab500aebf0fec466c3
+sl() { python -c "import time,sys; time.sleep(float(sys.argv[1]))" "$1"; }
+B() { local k; for k in 1 2 3; do timeout 60 python -I "$RED" python -I tools/switch_bot.py "$@" 2>/dev/null && return 0; sl 3; done; return 1; }
+F() { local k; for k in 1 2 3 4; do timeout 600 python -I "$RED" python -I tools/switch_ftp.py "$@" && return 0; [ "$1" = rm ] && return 1; sl 5; done; return 1; }
+title() { B title | tr -d '\r\n '; }
+ts() { date '+%H:%M:%S'; }
+source "$G2/port/hw/console_lock.sh"; L="$G2/port/switch/console.lock"
+lock_take "$L" "fair-long $(date '+%Y-%m-%d %H:%M') (GoW 1 long run $1)" >/dev/null || { echo "$(ts) console lock held: not started"; exit 1; }
+STARTED=0
+finish() {
+  trap - EXIT INT TERM
+  if [ $STARTED = 1 ]; then
+    local t; t=$(title)
+    if [ "$t" = "$TID" ]; then echo "$(ts) closing GoW 1"; home_close; else echo "$(ts) GoW 1 not running at the end (title ${t:-none})"; B shot "$R/end_state.jpg" >/dev/null; fi
+    sl 3
+    F get switch/gow/log.txt "$R/log.txt" >/dev/null || echo "log not pulled"
+    if grep -aq "^\[switch\] saves: sdmc:/switch/gow/users/$CL/play.mcd" "$R/log.txt" 2>/dev/null && grep -aq "^\[switch\] account $CL 'Claude'" "$R/log.txt"; then
+      echo "profile check ok: account Claude, card users/<claude>/play.mcd"
+    else echo "PROFILE CHECK FAIL: log has no claude card line"; grep -a "^\[switch\] saves" "$R/log.txt" | head -2; fi
+    F get switch/gow/users/$CL/play.mcd "$R/claude_after.mcd" >/dev/null && echo "claude card after: $(md5sum "$R/claude_after.mcd" | cut -d' ' -f1)"
+  fi
+  echo "$(ts) read-back AFTER"
+  NOLOCK=1 bash "$O/g1_verify.sh" || touch "$O/stop.req"
+  F ls switch/gow > "$R/final_ls.txt" 2>&1; F ls switch/gow2 >> "$R/final_ls.txt" 2>&1
+  lock_release "$L"
+  [ -s "$R/log.txt" ] && python -I "$O/g1_report.py" "$R"
+  echo "$(ts) SESSION END"
+  exit 0
+}
+trap finish EXIT INT TERM
+home_close() {
+  local k; for k in 1 2 3 4; do B click HOME; sl 5; B shot "$R/h_$k.jpg" >/dev/null; [ "$(stat -c %s "$R/h_$k.jpg")" -gt 150000 ] && break; done
+  B click X; sl 2; B click A; sl 3
+}
+fail() { echo "LAUNCH CHECK FAIL: $1"; local t; t=$(title); [ "$t" = "$TID" ] && home_close; exit 1; }
+
+echo "$(ts) read-back BEFORE"
+NOLOCK=1 bash "$O/g1_verify.sh" || { touch "$O/stop.req"; echo "READ-BACK BEFORE NOT OK: stop"; exit 1; }
+# 2. claude's card
+F ls switch/gow/users/$CL > "$R/claude_ls.txt" 2>&1
+if grep -q " play.mcd" "$R/claude_ls.txt"; then
+  F get switch/gow/users/$CL/play.mcd "$R/claude_before.mcd" >/dev/null || { echo "claude card not read: stop"; exit 1; }
+  echo "claude card present, md5 $(md5sum "$R/claude_before.mcd" | cut -d' ' -f1)"
+else
+  mkdir -p "$R/card"; cp "$SRC_CARD" "$R/card/play.mcd"
+  [ "$(md5sum "$R/card/play.mcd" | cut -d' ' -f1)" = $SRC_MD5 ] || { echo "source card md5 wrong: stop"; exit 1; }
+  F put "$R/card/play.mcd" switch/gow/users/$CL >/dev/null || { echo "card put failed: stop"; exit 1; }
+  F get switch/gow/users/$CL/play.mcd "$R/claude_before.mcd" >/dev/null
+  m=$(md5sum "$R/claude_before.mcd" | cut -d' ' -f1); echo "claude card copied (Waffle565's backup copy), read back $m"
+  [ "$m" = $SRC_MD5 ] || { echo "claude card read-back wrong: stop"; exit 1; }
+fi
+# 3. nothing may run
+t=$(title); case "$t" in ""|0|0000000000000000) ;; *) echo "an app is running ($t): maybe the user's: stop, no key"; exit 1 ;; esac
+F rm switch/gow/log.txt >/dev/null 2>&1
+B pad pro >/dev/null
+# 4. launch
+B shot "$R/0_home.jpg" >/dev/null
+o=$(python "$O/tile_g1.py" "$R/0_home.jpg"); echo "$o"
+g=$(printf '%s' "$o" | sed -n 's/.*g1=\(-\?[0-9]\+\).*/\1/p'); s=$(printf '%s' "$o" | sed -n 's/.*sel=\(-\?[0-9]\+\).*/\1/p')
+[ "${g:--1}" -ge 0 ] && [ "${s:--1}" -ge 0 ] || { echo "LAUNCH CHECK FAIL: GoW 1 tile or the selection not found (no key)"; exit 1; }
+for k in $(seq $((g - s))); do B click DRIGHT; sl 0.8; done
+B shot "$R/0_tile.jpg" >/dev/null
+python "$O/tile_g1.py" "$R/0_tile.jpg" || { echo "LAUNCH CHECK FAIL: GoW 1 tile not selected (no A)"; exit 1; }
+STARTED=1
+B click A; sl 6
+t=$(title); case "$t" in ""|0|0000000000000000) ;; *) fail "title $t running before the picker" ;; esac
+for k in 1 2 3 4; do B click DRIGHT; sl 0.5; done
+sl 1; B shot "$R/0_user.jpg" >/dev/null
+if ! python "$SC" user "$R/0_user.jpg"; then B click B; sl 3; fail "picker card is not Claude (backed out)"; fi
+B click A; sl 8
+t=$(title); [ "$t" = "$TID" ] || { B shot "$R/fail.jpg" >/dev/null; fail "running title ${t:-none} is not GoW 1"; }
+B pad pro >/dev/null
+ok=0
+for k in $(seq 1 12); do
+  B shot "$R/0_game_$k.jpg" >/dev/null
+  if python tools/switch_titlecheck.py "$R/0_game_$k.jpg"; then ok=1; break; fi
+  python "$SC" hbmenu "$R/0_game_$k.jpg" >/dev/null && fail "the Homebrew menu is on screen under GoW 1's title id (no key)"
+  sl 2
+done
+[ $ok = 1 ] || fail "GoW 1 title menu not recognised within ~30 s (no game key)"
+echo "$(ts) launch check ok: tile GoW 1, picker Claude, title id, GoW 1 title menu (shot $k)"
+T0=$(date +%s)
+# 5. load the newest save
+B click DDOWN; sl 1.5; B shot "$R/1_carica.jpg" >/dev/null
+B click A; sl 4; B shot "$R/1_load.jpg" >/dev/null
+B click A; sl 4; B shot "$R/1_load2.jpg" >/dev/null
+B click A; sl 25; B shot "$R/1_ingame.jpg" >/dev/null
+echo "$(ts) load pressed ($(( $(date +%s) - T0 )) s after the title check)"
+prev=""; same=0; n=0; t1=$(date +%s); last=0
+while [ $(( $(date +%s) - t1 )) -lt "${STAY_SECS:-1500}" ]; do
+  [ -f "$O/stop.req" ] && { echo "$(ts) stop.req: stay ends"; break; }
+  t=$(title); [ "$t" = "$TID" ] || { echo "$(ts) GAME NOT RUNNING (title ${t:-none}) after $(( $(date +%s) - t1 )) s: crash?"; break; }
+  n=$((n + 1))
+  case $((n % 8)) in
+    3) d=$(( (n / 8) % 4 )); case $d in 0) x=0x7FFF y=0;; 1) x=-0x7FFF y=0;; 2) x=0 y=0x7FFF;; *) x=0 y=-0x7FFF;; esac
+       B cmd setStick RIGHT $x $y >/dev/null; sl 0.6; B cmd setStick RIGHT 0x0 0x0 >/dev/null ;;
+    7) B click A >/dev/null ;;
+    5) B click Y >/dev/null ;;
+    *) B click X >/dev/null ;;
+  esac
+  sl 1.2
+  if [ $(( $(date +%s) - last )) -ge 30 ]; then
+    last=$(date +%s); f="$R/stay_$(printf '%04d' $(( last - t1 ))).jpg"; B shot "$f" >/dev/null
+    if [ -n "$prev" ] && python -c "
+import sys
+from PIL import Image, ImageChops, ImageStat
+a, b = (Image.open(p).convert('L').resize((160, 90)) for p in sys.argv[1:3])
+sys.exit(0 if ImageStat.Stat(ImageChops.difference(a, b)).mean[0] < 1.0 else 1)" "$prev" "$f"; then same=$((same + 1)); else same=0; fi
+    prev=$f
+    [ $same -ge 3 ] && { echo "$(ts) HANG: 4 identical shots in a row ($f)"; touch "$O/stop.req"; break; }
+  fi
+done
+echo "$(ts) stay done: $(( $(date +%s) - t1 )) s, $n presses"
