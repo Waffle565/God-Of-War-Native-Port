@@ -133,8 +133,13 @@ for the fair".
   the GS texture count crept 1880 -> 1955 (+15-35 per quit + Load). fps in gameplay 54-58 from start to end; the
   ~30 fps windows are the known RHOD50 in-engine sequence (table 1 row 6), replayed after every Load. No errors, audio
   without gaps, picture correct. **Not covered: walking from one level into the next** (open, next item).
-- **Walking from one level into the next: NOT VERIFIED on the console, HIGH PRIORITY** (the first thing a visitor who
-  plays well meets). Console tries failed to reach an exit: the card copies start in unplayable spots (st_RHOD15
+- **Walking from one level into the next: verified in one direction, once, with a test build (console r40,
+  2026-12-26); the visitors' direction stays OPEN.** r40 (test package update_irxp1 with `GOW_PAD_P1_ONLY=1`, Rhodes
+  card copy + test warp to RHOD16): the bot walked Kratos off the RHOD16 platform into the water and RHOD15's swim
+  tutorial came up (CD burst at that moment), 56.8-58.8 fps, no errors; no way back found blind, and no more return
+  attempts (manager 2026-12-26). Not the default build, not from a New Game, not the visitors' direction (G2
+  docs/fullcheck.md "Console r38 / r39 / r40"). Earlier status (the first thing a visitor who
+  plays well meets): Console tries failed to reach an exit: the card copies start in unplayable spots (st_RHOD15
   underwater shaft, r27; st_PEGA42 Kratos takes no input, r28) and the bot cannot win the New Game opening fight by
   mashing. Findings (2026-12-25, PC only, G2 docs/fullcheck.md "Level-to-level walking probe"): **no game-made save
   past the opening exists** anywhere (repo, archive, user-save backup: all cards are the opening debug save or
