@@ -1,0 +1,9 @@
+card.ps2: 8650752 bytes md5 3d96674b58d633ffc181756a91069480
+  card.ps2.bak: 8650752 bytes md5 a69bacfbd86277ab500aebf0fec466c3
+  write recovery pending (backup-2 markers set): False
+  ECC errors in the save files: 0
+  slot 1: data0.bin play time 2177 s saved 2026-12-26 10:20:50
+  slot 2: data2.bin play time 4657 s saved 2025-01-26 08:29:00
+  slot 3: empty
+  slot 4: empty
+input md5 a69bacfbd86277ab500aebf0fec466c3

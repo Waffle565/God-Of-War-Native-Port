@@ -205,7 +205,7 @@ for the fair".
 |---|---|---|---|---|
 | 1 | no crash, hang or frozen picture in the last full sweep (108 zones, 53 movies, 9 boss zones) | all zones by warp | CONSOLE (update_dips32, 2026-11-01) | G1 docs/switch-sweep.md:185-197 |
 | 2 | low fps (mean < 50, min < 40) | ATHN06C 38.2 / 35.4, ATHN01D 43.4 / 38.0, PAND02B 46.5 / 38.6, fight on the ATHN01D deck 48.3 / 37.4 | CONSOLE | G1 docs/performance.md:1213-1228 |
-| 3 | KIexster fixes kx1 (incl. crash-safe card writes `.tmp` + `.bak`) built as update_dips41, **not installed** | saves | PC (unit check) | G1 docs/status.md:16-17, docs/performance.md:1739-1745, docs/saves.md:26-34 |
+| 3 | KIexster fixes kx1 (incl. crash-safe card writes `.tmp` + `.bak`) built as update_dips41 and in update_g1pb1, **not installed**; g1pb1 PC check 2026-12-26: cards compatible both ways with dips40s, a save killed in the middle is repaired by both (docs/frozen-source-audit.md last section) | saves | PC (unit check + card runs) | G1 docs/status.md:16-17, docs/performance.md:1739-1745, docs/saves.md:26-34 |
 | 4 | user-deferred / skipped: top row 0, occasional Kratos tint (mostly timing), Cliffs camera | gameplay | user decision | G1 docs/status.md:32, docs/history/status-2026-10.md:607, 774-780 |
 | 5 | movie dark last row: only at 2x render scale. The Switch renders at 1x | movies | not applicable on Switch | G1 docs/fmv.md:141-150, ext/PS2Recomp-g1pb ps2xRuntime/src/lib/ps2_switch_runtime.cpp:790 |
 | 6 | "Kratos died after the warp" (33 items), ATHN01B FAIL | sweep artifacts: warp point / square walk | test, not the port | G1 docs/switch-sweep.md:191-197 |
