@@ -235,6 +235,22 @@ for the fair".
 Median of the zone means is 59.7 (G1 docs/switch-sweep.md:195-196). A demo save near a candidate zone is still needed:
 the only saves are the user's own and the boss test cards (G1 docs/saves.md:56, docs/switch-sweep.md:68).
 
+### 4. GoW 1 long runs (console, handheld on the charger, 2026-12-26, agent fair-long)
+On the installed update_dips40s + FAILGT as it is (no exefs pushed, no env.txt written), profile "claude", on claude's
+own card: a copy of Waffle565's card from the protected backup (md5 a69bacfb), put in `users/<claude uid>/` (claude's
+folder had no card). Tooling `port/g1long/` (g1_sess.sh: lock, read-back before / after, tile / picker / title-id /
+title-menu launch checks before any game key, play loop, log check; g1_verify.sh; g1_report.py). dips40s has **no
+power / temperature meter** (nso_strings on the local package: no `switch-power`, `battery`, `SoC`, `pcb`; the meter
+build update_irxpwr2 of GoW II shows them), so sessions are 20-30 min with cooling in between. The bot's left stick
+cannot walk Kratos (section "Controller at the fair", stick masking), so the bot attacks and rolls (right stick) in place.
+
+| session | time | content | fps per minute (mean / 5-s min) | GPU image pool | errors / hangs | read-back |
+|---|---|---|---|---|---|---|
+| g1l_s1 | 02:38-03:03, 25 min | Load slot 1 (ATHN02A, at a save beam, no enemies), attacks + rolls | 53.4-56.6 / >= 49.6 after the load (43.6 in the load); no drift (min 0: 53.4, min 25: 56.6) | 21 MB at boot, 48.8 MB / 1634 slots after the level load, creep to 49.9 MB / 1768 at the end | 1 known `no deko3d build of this shader` line (t=20); no stall, no hang | exefs, env.txt, users' cards of both games UNCHANGED; claude's card unchanged (no save) |
+
+Not covered by s1: fights (no enemies at the load point), reloads, level transitions. pb1-defect signs (game heap
+corruption / exhaustion, stacks): dips40s has no diagnostics for them, so only a hang, crash or stall would show; none in s1.
+
 ---
 
 ## Dock mode (both games, code + docs, no console)
