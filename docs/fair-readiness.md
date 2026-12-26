@@ -409,6 +409,33 @@ kx1 / ntx (d0e99a9, 11e5db1) do not touch the code below. Files `ps2xRuntime/src
     highest `[rt-mem] invocation stack <n>` and no `[rt-mem] ERROR` / `exhausted` (limit 11; below 8 = fine). (4) One
     long g1pb1 session (>= 60 min, reloads + a fight + a save on claude's card, then a reload of that save). Restore
     the default and read back exefs / env.txt / cards after every run (console test hygiene).
+- **PC A/B without pb1 (agent g1-nopb, 2026-12-26, PC only, no console).** Exe `port/g1pb/bin_nopb` (md5 c516fea7,
+  not tracked; source record `port/g1pb/nopb/source.txt` + `source.diff`, build script `nopb/pcbuild_nopb.sh`) = bin's
+  tree (ext/PS2Recomp-g1pb 2d6a154, clean, no tracked file newer than bin's exe, rebuilt bin md5 = fb7f4891) with
+  `git revert --no-commit 7feaeaa 6b07b93` (not committed; the worktree was reset and bin's exe rebuilt after). One
+  conflict: 66f983a (`GOW_RTMEM_SCAN`, a diagnostic inside 7feaeaa's guard function) had to go with it, so
+  ps2_runtime.cpp = its 7feaeaa^ version + 2d6a154's change; the other 5 files = their pre-pb1 versions. Incremental
+  MSVC build, 2 min, free RAM 11 GB. Run `BIN=bin_nopb XENV=GOW_GS_HW_STATS=1 pc_reload.sh nopb1 6 150` (the same
+  card copy a69bacfb, Load slot 2 = ATHN03A, 6 reloads every 150 s, GOW_PERF_DIAG on, silent, hidden desktop,
+  `visible 0`; logs `port/g1long/pc/nopb1/`), against bin's d48 (same script, same card; the only env difference is
+  GOW_GS_HW_STATS, which only prints the `[gs-hw]` line).
+  - MEASURED: bin_nopb's `[stack] pilas de interrupciones por debajo de 0x1fe8000 (suelo 0x1f31000)` = the stacks
+    **inside the game heap** (bin: EE kernel area). Reload 1 went load screen -> save beam (shots
+    `pc/nopb1/reload1_loading.png`, `reload1_after60s.png`). Parked per 150 s (= per reload), bin_nopb / bin:
+    115 / 116 (first load), then **254 / 255 flat to the end** (20 min), 2.3 MB both, park_adds = park_hits in every
+    5-s window (~113-117 each), 0 drops, cumulative decodes 819 / 820 with **0 new decodes after t~450 s** in both,
+    live GS textures (`[gs-hw] textures=`, bin_nopb only) 240 flat from t~300 s. (The PC backend has no
+    `[gs-dk] slots=` line; textures= is its in-use count.) bin_nopb 59.9 flip/s mean. No hang, no error line.
+  - **Hypothesis not confirmed on the PC:** with the stacks and pools back in the game heap, the PC still re-parks the
+    same contents every reload; parked does not grow. **Not proven false on the console.**
+  - DEDUCED: so the game heap overlap alone does not make new texture bytes on the PC in this loop. Possible reasons
+    (none checked): the PC's interrupt stack use is shallower or lands on game data that never reaches the GS; the
+    console floor is 0x1f00000 (s4 log), the PC's 0x1f31000 (pools still at 0x1F00000-0x1F31000 here), so the console
+    layout differs; or the console's new contents come from another console-only cause (leads 2-4 above: VU1 HLE
+    defaults, IOP inline timing). Lead 1 drops to "possible, not shown"; the console A/B (g1base vs g1pb1, plan above)
+    is the only test left for it.
+  - NEVER SEEN: bin_nopb's heap corruption itself (no RAM dump in this run; `GOW_RAM_DUMP` would show whether
+    0x1F31000-0x1FE8000 changes), any console run of a no-pb1 vs pb1 pair, parked growth on any PC exe.
 
 ---
 

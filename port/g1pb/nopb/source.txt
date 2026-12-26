@@ -1,0 +1,9 @@
+bin_nopb source (agent g1-nopb, 2026-12-26): ext/PS2Recomp-g1pb worktree at HEAD 2d6a154 (= bin fb7f4891's source: no tracked file newer than its exe, tree clean before) with 'git revert --no-commit 7feaeaa 6b07b93' (index, not committed).
+Conflict in ps2_runtime.cpp: 66f983a (GOW_RTMEM_SCAN, a diagnostic inside 7feaeaa's guard function) removed with it; result: ps2_runtime.cpp = its 7feaeaa^ version + 2d6a154's change only; the other 5 files = their 6b07b93^ / 7feaeaa^ versions.
+0	5	ps2xRuntime/src/lib/Kernel/EeScheduler.cpp
+4	14	ps2xRuntime/src/lib/Kernel/Syscalls/Helpers/State.h
+0	7	ps2xRuntime/src/lib/Kernel/Syscalls/RPC.cpp
+0	22	ps2xRuntime/src/lib/ps2_iop_host.cpp
+22	184	ps2xRuntime/src/lib/ps2_runtime.cpp
+1	1	ps2xTest/src/ps2_gs_tests.cpp
+c516fea71c292a938a339d60d9589005 *port/g1pb/bin_nopb/ps2EntryRunner.exe
