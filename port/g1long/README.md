@@ -98,3 +98,11 @@ g1_sess's g1_verify calls see it), then apply the END rule above. Mistake to avo
   2026-12-26_1249_env_before_texpark (env.txt + md5.txt + readback_after.txt), put texpark/env.txt, read back 28923c91.
 - 12:49 g1l_t1 started (one process, the exact command of the handoff above; reload.seq = slot 2). Results below / in
   docs/fair-readiness.md. END rule: env.txt b9e9aa2a restored and read back BEFORE any decision; the manager decides.
+- 14:16 stay done (4901 s, 16 reloads, no hang / crash); 14:20 session end, read-back AFTER (texpark manifest) OK.
+- RESULT (details docs/fair-readiness.md "TEXPARK=20 console run g1l_t1"): trims came (first at t=750 s, 588 drops,
+  parked_mb <= 20.0) but in use kept growing ~+450 per reload: 9128 before reload 15, 10493 at the end -> criterion
+  "in use <= ~9000 after the first trim" FAILS. fps ATHN03A 59.7-59.9, ATHN02A (no fight) 53-58.7 / >= 49.8 = s3/s5;
+  picture correct; 1 known shader-fallback line. First load hit "Nuova partita" (new game, ship, ~4 min).
+- 14:21-14:23 env.txt b9e9aa2a RESTORED and read back (28923c91 backed up in GoW1\2026-12-26_1421_env_texpark_before_restore;
+  a stray switch/gow/default_env.txt from a misnamed put was deleted). Read-back after: g1_verify (gow_top.txt) OK,
+  G2 save_verify (2026-12-26_1149) OK, GoW II exefs main 61d8e6a8. Console idle, lock free. Awaiting the manager.

@@ -441,6 +441,29 @@ kx1 / ntx (d0e99a9, 11e5db1) do not touch the code below. Files `ps2xRuntime/src
     is the only test left for it.
   - NEVER SEEN: bin_nopb's heap corruption itself (no RAM dump in this run; `GOW_RAM_DUMP` would show whether
     0x1F31000-0x1FE8000 changes), any console run of a no-pb1 vs pb1 pair, parked growth on any PC exe.
+- **TEXPARK=20 console run g1l_t1 (2026-12-26 12:49-14:20, agent fair-texpark, MEASURED).** env.txt b9e9aa2a backed up
+  (D:\Claude Archive\GoW-Saves-Backup\GoW1\2026-12-26_1249_env_before_texpark), 28923c91 (= b9e9aa2a +
+  `GOW_GS_HW_TEXPARK_MB=20`) installed + read back; ONE process, 82 min of stay (4901 s): the first load became a new
+  game (ship, ~4 min: the title menu was still on "Nuova partita" when A was pressed), reloads 1-14 into slot 2
+  (ATHN03A), 15-16 into slot 1 (ATHN02A, at the save beam, **no fight appeared**). Log `port/g1long/g1l_t1/log.txt`.
+  - **The cap acts, but does not bound the count.** First `park_drops` at t=750 s (28 entries), then 49 at ~1900 s,
+    511 at ~3500 s (588 total); `parked_mb` max 20.0, after each trim 14-16. But `parked=` (entries) kept growing:
+    394 -> 1699 -> 3407 -> 4888 -> 6575 -> 6483 (after the 511-drop) -> 6937 -> 7352 -> 7762 at the end. Each trim
+    frees ~5 MiB in few entries (the first: 28 entries = ~180 KiB each), so the LRU drop takes the big textures and
+    the small new ones (~2-3 KiB) pile up as in s5. In use (slots - 1 - free) before each reload: 1681, 2459, 3268,
+    4290, 5121, 5612, 5924, 6639, 7134, 7771, 8341, **8251 (after the 511-drop)**, 8711, **9128** (before reload 15),
+    **10493 at the end** (ATHN02A, whose own live set is ~2700 vs ATHN03A's ~1770). Growth after the first trim
+    ~+450 per reload, the s5 pace (s5: 8211 at reload 12 vs t1 8341). Descriptor high-water 16384 reached,
+    `out of image descriptor slots` 0 times. **Criterion "in use <= ~9000 after the first trim": FAIL.**
+  - fps: ATHN03A 59.7-59.9 per minute (min 58.4) to the end, = s5; ATHN02A after the trims (min 75-82, no fight)
+    53.0-58.7 / >= 49.8, mean 56.8 (s5 same spot min 1-5: mean 55.3 / >= 50.0; s3 fight windows 51.6-59.8 /
+    >= 49.2): not lower. Picture correct in every montage (menus, loads, ATHN03A, ATHN02A, the new-game ship);
+    1 known shader-fallback line, no hang, no crash; claude's card unchanged (a69bacfb).
+  - End rule applied: a criterion failed, so env.txt **b9e9aa2a restored** and read back (the 28923c91 copy backed up in
+    `GoW1\2026-12-26_1421_env_texpark_before_restore`; a first put under the wrong name left a stray
+    switch/gow/default_env.txt, deleted). Read-back after: g1_verify (gow_top.txt b9e9aa2a) + G2 save_verify
+    (2026-12-26_1149) UNCHANGED. DEDUCED: a byte cap cannot bound this junk; fix (b) (a count cap in `park()`) is the
+    route, or a smaller byte cap would only slow it.
 
 ---
 
