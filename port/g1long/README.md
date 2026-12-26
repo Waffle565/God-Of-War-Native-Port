@@ -13,6 +13,14 @@ docs/fullcheck.md "Console stick probe r37".
   Env: `STAY_SECS` (default 1500), `RELOAD_EVERY` (s) + `reload.seq` (or `RELOAD_SEQ`), `CAL_SECS` (pause after the
   load; drive with `g1_drive.sh <tokens>`, end with `touch cal.done`). `stop.req` ends the stay early.
   Example (s5): `RELOAD_EVERY=240 STAY_SECS=3600 nohup bash port/g1long/g1_sess.sh g1l_s6 > port/g1long/g1l_s6.out 2>&1 &`
+- `menu_g1.py <shot> [carica|nuova]` (fair-series 2026-12-26, after g1l_t1 pressed A on "Nuova partita"): names the
+  entry the title menu shows (white-text mask vs ref/menu_carica.png / ref/menu_nuova.png). Calibrated on all 84
+  title-menu shots of g1l_s1-s5 / t1: 40 Carica (score >= 0.93, other <= 0.17), 44 Nuova partita (>= 0.94 / <= 0.17),
+  0 unknown. g1_sess.sh's first Load and the reload token `C` (reload.seq: `T C A`) press A only after it names
+  Carica (DDOWN on Nuova partita, DUP after two unclear shots, 7 tries, else no A).
+- `g1_env_restore.sh [src] [md5]` / `--check`: puts env.txt under the EXACT name (src copied to a temp dir as
+  env.txt; g1l_t1's put of default_env.txt left a stray switch/gow/default_env.txt), reads back the md5 and fails on
+  any name in switch/gow other than env.txt, lang, log.txt, play.mcd, users. g1_sess.sh's end runs `--check`.
 - `reload.seq`: pause (MINUS) -> Abbandona partita -> Si -> title (T = title-menu check) -> Carica -> slot 2 (ATHN03A).
 - `g1_verify.sh`: read-only md5 of GoW 1 exefs (a9bd347c / npdm a3143223), env.txt (b9e9aa2a), old play.mcd, the
   Waffle565 / piggy cards, GoW II user saves (manifests/ derived from D:\Claude Archive\GoW-Saves-Backup). Exit 3 = stop.

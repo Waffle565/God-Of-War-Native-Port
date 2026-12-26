@@ -10,7 +10,7 @@
 #  4. launch: GoW 1's tile found and selected (tile_g1.py) before A; picker: the 5th card "Claude" (G2 shotcheck user)
 #     before its A; title id 0100D0D0600A0000; pad pro; GoW 1 title menu on screen (tools/switch_titlecheck.py, polled
 #     ~30 s; hbmenu named) before ANY game key, else HOME-close and stop.
-#  5. title -> Carica -> newest save of claude's card -> play: X / Y attacks, a right-stick roll now and then, A (death
+#  5. title -> Carica (DDOWN until menu_g1.py names it, then A) -> newest save of claude's card -> play: X / Y attacks, a right-stick roll now and then, A (death
 #     -> continue); a shot every ~30 s; the title is checked before every press; 3 identical shots in a row = hang.
 #     port/g1long/stop.req ends the stay early. The bot's left stick does not move Kratos (fair-readiness.md).
 #  6. close (HOME, X, A), pull log.txt, check "[switch] saves: .../users/<claude uid>/play.mcd" and the account line,
@@ -49,6 +49,7 @@ finish() {
   fi
   echo "$(ts) read-back AFTER"
   NOLOCK=1 bash "$O/g1_verify.sh" || touch "$O/stop.req"
+  [ -z "${G1_TOP:-}" ] && { NOLOCK=1 bash "$O/g1_env_restore.sh" --check || touch "$O/stop.req"; } # env.txt b9e9aa2a + no extra name in switch/gow
   F ls switch/gow > "$R/final_ls.txt" 2>&1; F ls switch/gow2 >> "$R/final_ls.txt" 2>&1
   lock_release "$L"
   [ -s "$R/log.txt" ] && python -I "$O/g1_report.py" "$R"
@@ -111,8 +112,26 @@ done
 [ $ok = 1 ] || fail "GoW 1 title menu not recognised within ~30 s (no game key)"
 echo "$(ts) launch check ok: tile GoW 1, picker Claude, title id, GoW 1 title menu (shot $k)"
 T0=$(date +%s)
+pick_carica() { # <shot prefix>: positive check that the title menu shows "Carica" before any A (g1l_t1 pressed A on
+  # "Nuova partita": the menu had not reacted to the DDOWN yet). Each try: shot -> menu_g1.py; Carica = done; Nuova
+  # partita = DDOWN; anything else (another entry, a fade) = DUP after a second unclear shot. Exit 1 = not confirmed.
+  local k m u=0
+  for k in 1 2 3 4 5 6 7; do
+    [ "$(title)" = "$TID" ] || return 1
+    B shot "${1}_$k.jpg" >/dev/null
+    python tools/switch_titlecheck.py "${1}_$k.jpg" >/dev/null || { echo "$(ts) title menu not on screen at Carica try $k"; return 1; }
+    m=$(python "$O/menu_g1.py" "${1}_$k.jpg" carica); echo "$(ts) try $k $m"
+    case "$m" in
+      *"-> carica") return 0 ;;
+      *"-> nuova") B click DDOWN >/dev/null ;;
+      *) u=$((u + 1)); [ $((u % 2)) = 0 ] && B click DUP >/dev/null ;;
+    esac
+    sl 1.5
+  done
+  return 1
+}
 # 5. load the newest save
-B click DDOWN; sl 1.5; B shot "$R/1_carica.jpg" >/dev/null
+pick_carica "$R/1_carica" || fail "title menu: Carica not confirmed on screen (A not pressed)"
 B click A; sl 4; B shot "$R/1_load.jpg" >/dev/null
 B click A; sl 4; B shot "$R/1_load2.jpg" >/dev/null
 B click A; sl 25; B shot "$R/1_ingame.jpg" >/dev/null
@@ -122,7 +141,7 @@ if [ -n "${CAL_SECS:-}" ]; then # calibration: no keys from here; the operator d
   until [ -f "$O/cal.done" ] || [ $(( $(date +%s) - c0 )) -ge "$CAL_SECS" ] || [ -f "$O/stop.req" ]; do sl 5; done
   rm -f "$O/cal.done" "$O/cal.dir"; echo "$(ts) calibration end after $(( $(date +%s) - c0 )) s"
 fi
-reload() { # RELOAD_SEQ tokens: a click, wN = sleep, S = shot, T = shot + GoW 1 title-menu check (the rest dropped if not); the title is checked before every click
+reload() { # RELOAD_SEQ tokens: a click, wN = sleep, S = shot, T = shot + GoW 1 title-menu check (the rest dropped if not), C = DDOWN until the menu shows Carica (menu_g1.py; dropped if not); the title is checked before every click
   local tok k=0 seq=$RELOAD_SEQ; echo "$(ts) reload $1 start"
   [ -n "${RELOAD_SEQ2:-}" ] && [ "$1" -ge "${RELOAD_SEQ2_FROM:-999999}" ] && seq=$RELOAD_SEQ2 && echo "$(ts) reload $1 uses RELOAD_SEQ2"
   for tok in $seq; do
@@ -131,6 +150,7 @@ reload() { # RELOAD_SEQ tokens: a click, wN = sleep, S = shot, T = shot + GoW 1 
       S) k=$((k + 1)); B shot "$R/rl$1_$k.jpg" >/dev/null ;;
       T) k=$((k + 1)); B shot "$R/rl$1_$k.jpg" >/dev/null # the GoW 1 title menu must be on screen, else the rest is dropped
          python tools/switch_titlecheck.py "$R/rl$1_$k.jpg" >/dev/null || { echo "$(ts) reload $1: title menu not seen, sequence dropped"; return 0; } ;;
+      C) k=$((k + 1)); pick_carica "$R/rl$1_${k}c" || { echo "$(ts) reload $1: Carica not confirmed, sequence dropped"; return 0; } ;; # DDOWN until Carica
       *) [ "$(title)" = "$TID" ] || return 1; B click "$tok" >/dev/null; sl 0.6 ;;
     esac
   done
