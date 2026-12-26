@@ -315,6 +315,33 @@ kx1 / ntx (d0e99a9, 11e5db1) do not touch the code below. Files `ps2xRuntime/src
   -j14 OOM'd once), disk ~7 GB in WSL (tree 0.14 + build 4.7 + ELF ~1 GB + pregen; WSL root has 110 GB free; C: not
   returned until a VHDX compaction). The fixed build is then an incremental rebuild (minutes) + package; validation
   as above plus the dips40s console checks paired against the unfixed rebuild (not old numbers).
+- **Why the console makes new contents and the PC does not (agent g1-texwhy, 2026-12-26, code + logs, no run).** The
+  PC check above was **not the same runtime**: bin fb7f4891 is g1pb1-based, so it has **pb1** (runtime memory out of
+  the game heap); dips40s does not. Leads, most likely first:
+  1. **dips40s writes runtime data inside GoW 1's heap (0x35E3A8-0x1FF7FF8)**: interrupt / callback stacks below
+     0x1FE8000 down to 0x1F00000 and the RPC / TLS / boot pools at 0x1F00000-0x1F31000 (docs/frozen-source-audit.md
+     pb1 rows). Console s4 log line 35 `[stack] pilas de interrupciones por debajo de 0x1fe8000 (suelo 0x1f00000)`;
+     PC d48 log `[stack] ... EE kernel area 0x14000-0x30000 + 0x62000-0x74000`. If ATHN03A's data reaches that high
+     (ATHN02A's would not: s1 / s3 flat), every interrupt changes bytes the game later uploads, so the GS gets new
+     texture bytes per load **and in play**: s4 has decodes and adds > hits between loads (w96-w120: 210 decodes,
+     +169 parked), the PC has adds = hits and 0 decodes. If true it is the pb1 heap defect itself (wrong textures,
+     possible hang), not only a slot leak. **Check on the PC, no console:** `BIN=bin_kl port/g1long/pc_reload.sh kl48
+     6 150` (port/g1pb/bin_kl = gow-usa-kl, the dips40s-side PC exe; its log shows the same in-heap `[stack]` line,
+     port/g1pb/zones_kl/20261223_122529/zone_slot1/log.txt): growth = confirmed. Console: the s4 loop on
+     update_g1base (no pb1) against update_g1pb1 (both built, never run): g1pb1 flat = confirmed.
+  2. **Amplifier, both builds:** the content hash covers every whole 256-byte block from TBP0 to TBP0 + span (TBW wide
+     rows, neighbours included; gs_hw_backend.cpp e91084c hw:1502, 1531, 1627, 1669, 1809-1823), so a few changed bytes in a
+     shared page re-key every small texture over it. Console check: `GOW_GS_HW_XFERWATCH=<block>` (page hash after
+     each upload, hw:4445-4446, 4475-4483): the same upload with a different hash per load = source bytes differ (1).
+  3. Console-only VU1 defaults (`GOW_VU1_HLE=1`, `GOW_VU1N_TRACES/DIRECT=1`, ps2_switch_runtime.cpp:811-816; the PC run
+     sets none): matters only if VU1 output carries image transfers. Check: env.txt `GOW_VU1_HLE=0` in the s4 loop.
+  4. Timing (IOP inline on the console, :808; PC IOP thread): placement could change neighbours, but the PC re-parks
+     exactly over 6 reloads at varying speed, so unlikely. Check: `GOW_GS_HW_XFERRANGE=<lo>-<hi>` sequences per load.
+  - Ruled out by the code: CLUT / palette (index textures are keyed without it, hw:1613-1634; palettes are their own
+    cache), deko3d (hash and park read the CPU GS memory image; gs_dk.cpp never writes it), scale 1 vs 2, ntx,
+    `GOW_GS_HW_FAILGT` (depth test only, hw:4149), endianness (both little-endian).
+  - Fix lines (not made): (1) ship pb1 (update_g1pb1, after its console pairing); (2) hash only the texture's own
+    rectangle / blocks.
  (both games, code + docs, no console)
 | question | GoW II (irxfix tree `ext/PS2Recomp-irxfix`) | GoW 1 (dips40s tree, as carried in `ext/PS2Recomp-g1pb`) |
 |---|---|---|
