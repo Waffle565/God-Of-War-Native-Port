@@ -4,7 +4,9 @@ slots (1280x720 shot; slot k spans x 560+150k .. 709+150k, y 557..706) this prin
 icon (ref/icon_gow1.png, taken from GoW II run r37's tile shot) and the cyan-ness of the selection border, then:
   g1=<slot of GoW 1, or -1 if none matches> sel=<slot with the selection border, or -1 if unclear>
 Exit 0 when GoW 1's icon is found AND it is the selected slot, 1 otherwise, 2 unreadable.
-usage: python tile_g1.py <shot.jpg> [icon diff threshold, default 18]"""
+usage: python tile_g1.py <shot.jpg> [icon diff threshold, default 18]
+ICON=icon_gow2.png in the environment: GoW II's icon instead (fair-long2, ref taken from a home shot 2026-12-26;
+GoW II sessions when GoW 1 is the first tile)."""
 import os
 import sys
 
@@ -18,7 +20,7 @@ def main(argv):
     thr = float(argv[2]) if len(argv) > 2 else 18.0
     try:
         im = Image.open(argv[1]).convert('RGB').resize((1280, 720))
-        ref = Image.open(os.path.join(HERE, 'ref', 'icon_gow1.png')).convert('L').resize((48, 48))
+        ref = Image.open(os.path.join(HERE, 'ref', os.environ.get('ICON', 'icon_gow1.png'))).convert('L').resize((48, 48))
     except Exception as e:
         print(f'tile_g1: unreadable ({e})')
         return 2
