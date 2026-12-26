@@ -588,11 +588,14 @@ returns without a restart, still player 1 on the Controller screen (GoW II: `[pa
 off by holding its sync button, then on again; (5) sleep (console power button) for 1 min, wake with the Pro's HOME,
 resume: input, picture, audio, fps; (6) a paired Joy-Con pressed while the Pro is player 1: it must not take player 1;
 (7) Pro off for a moment while a Joy-Con is pressed: does the Joy-Con take player 1? (expected: yes, then the Pro is
-ignored until step 1 again).
+ignored until step 1 again); (8) **left stick walk, Joy-Cons detached**: the Pro as player 1 moves Kratos in all four
+directions (GoW II and GoW 1); (9) **the same with the Joy-Cons attached to the console in the dock**: the Pro's left
+stick must still move Kratos (in the dock the console has no handheld device, so the masking below should not apply;
+if (9) fails, Joy-Cons off the console is mandatory, not only advised).
 
 **Operator checklist (every morning and after any reboot).**
 1. usb-botbase off (sequence below), once before the fair.
-2. Joy-Cons detached from the console and away from the stand (a box at home, not in the bag at the stand): a press on
+2. **Joy-Cons detached from the console and put away**, away from the stand (a box at home, not in the bag at the stand): a press on
    any paired Joy-Con reconnects it, and it takes player 1 whenever player 1 is free. After the fair, attaching them
    to the console rails pairs them again. (System Settings > Controllers and Sensors > "Disconnect Controllers" only
    disconnects them, CHECK whether it also unpairs.)
@@ -637,7 +640,10 @@ press during remote tests, dock / handheld changes the handheld id. Cost: one ru
 check per game. For GoW 1 it changes the installed build (the user decides), and `/root/src-mlang` is dips40s +
 kx1 + ntx (G1 docs/status.md:18-19), so a change on top of exactly dips40s needs its own tree.
 
-**Bot left stick masked on the console (GoW II r37, 2026-12-26; explanation NOT VERIFIED).** In the GoW II New Game
+**Bot left stick masked on the console (GoW II r37, 2026-12-26; CONFIRMED by r38 / r39 the same day).** r38 (test
+package update_irxp1 with `GOW_PAD_P1_ONLY=1`: the pad reads only player 1, handheld ignored) walked Kratos with the
+bot's left stick in three directions; r39 (same package without the flag, handheld on) did not (G2 docs/fullcheck.md
+"Bot left stick"). So the handheld Joy-Cons mask player 1's left stick; the dock checks (8) / (9) above cover the fair. In the GoW II New Game
 arena the test bot's left stick (full deflection, 3-5 s holds) never moved Kratos, while its right stick (evade roll)
 moved him every time (G2 docs/fullcheck.md "Console stick probe r37"). Likely cause, from the code only: the pad
 (ps2_pad.cpp, both games) reads libnx `padGetStickPos` on handheld + player 1, and libnx `padUpdate` takes the

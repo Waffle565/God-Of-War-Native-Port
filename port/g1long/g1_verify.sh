@@ -30,7 +30,7 @@ one "$M/exefs.txt" atmosphere/contents/0100D0D0600A0000/exefs
 one "$M/gow_top.txt" switch/gow play.mcd,env.txt
 one "$M/user_<uid>.txt" switch/gow/users/<uid>
 one "$M/user_<uid>.txt" switch/gow/users/<uid>
-one "D:/Claude Archive/GoW-Saves-Backup/GoW2/2026-12-25_1223/manifest.txt" switch/gow2/users
+one "D:/Claude Archive/GoW-Saves-Backup/GoW2/2026-12-26_1149/manifest.txt" switch/gow2/users
 rm -rf "$T"
 if [ $rc = 0 ]; then echo "G1VERIFY OK"; else echo "G1VERIFY CHANGED or not read (exit $rc): STOP"; fi
 exit $rc
