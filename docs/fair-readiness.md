@@ -494,6 +494,14 @@ switch/gow).
   input to the last shot and closed normally. No temperature meter in the default build. Details G2 docs/fullcheck.md
   "Console random keys r44". Read-back after: all OK (post_check's one "EXTRA remoto" was an FTP retry message read as
   a name; listing re-read by hand = log / users / lang; parser fixed).
+- **3. GoW II save / quit / reopen / load, 3 times, on the INSTALLED default (r46, claude's own per-account store
+  users/<claude>/play.saves):** each cycle saved (Save complete), the game was closed and reopened, Load opened on the
+  new save and reached gameplay, and the slot read back with the exact bytes written (same fnv) in all 3 cycles. No
+  errors. The save menu was opened by the test hook `GOW_DEBUG_SAVE` (the same call a save altar makes; the bot cannot
+  walk to an altar on the default build). A first try (r45) pressed one slot too far in the Load menu (it opens on the
+  newest save): fixed, rerun. Afterwards claude's folder was emptied back to user.txt; the user's GoW II folder (no
+  saves, only user.txt) and both games' user saves read back UNCHANGED. Details G2 docs/fullcheck.md "Console save /
+  quit / reopen / load x3".
 
 ## Dock mode (both games, code + docs, no console)
 | question | GoW II (irxfix tree `ext/PS2Recomp-irxfix`) | GoW 1 (dips40s tree, as carried in `ext/PS2Recomp-g1pb`) |
