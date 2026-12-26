@@ -47,6 +47,12 @@ the growth is the park cache (the earlier "parked 0-1" here was a misread; docs/
   (its end calls tools/switch_default.sh, which pushes the exefs) and the title checks before any bot key. By the
   code both arms are identical there (fresh zones park <= 15.7 MiB < 20, no drop): `park_drops=0` in both arms is the
   check, the fps pairs only confirm it.
+- MANAGER DECISIONS (2026-12-26, via the coordinator): switch_sweep.py is NOT changed and never used for GoW 1; the
+  code argument for ATHN06C / ATHN01D is accepted (no zone pairs). Criterion "bounded" approved: in use <= ~9000 after
+  the first trim, park_drops > 0, parked <= 20 MiB, 85-90 min in ONE process. After the first trim also Load slot 1
+  (ATHN02A) with the fight (s3-style) and compare fps with s3 / s5 (ATHN03A sits at a fixed ~60 fps and hides small
+  drops). Any doubt about fps afterwards -> restore env.txt b9e9aa2a. Console order once the go comes: 1) GoW II
+  update_irxp1 stick test + RHOD16 -> RHOD15, 2) TEXPARK=20.
 - Any failure: put back env.txt md5 b9e9aa2a (read back); the user decides; operator reopens GoW 1 at every break, at least every 2 h.
 - No meter: cool ~15-20 min between sessions. Exefs and user cards untouched; profile Claude. User sleeps until 10.
 
