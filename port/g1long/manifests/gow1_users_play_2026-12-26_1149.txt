@@ -1,0 +1,9 @@
+# read-only copy of sdmc:/switch/gow (LIST / MDTM / RETR only), downloaded twice, md5 compared
+# relative path	size	remote mtime	md5
+play.mcd	8650752	20250124061021	794fd2cff024c28eeeccabd6479652a1
+users/<uid>/user.txt	7	20511227035832	c5f336a600638b5283db5e8ea876b1f8
+users/<uid>/play.mcd	8650752	20511227013745	a69bacfbd86277ab500aebf0fec466c3
+users/<uid>/play.mcd	8650752	20250125232901	a69bacfbd86277ab500aebf0fec466c3
+users/<uid>/user.txt	10	20250127021653	d8e89d9f85f9ee9d9951eddc0084e315
+users/<uid>/play.mcd	8650752	20250125042620	b27a38cd2c97ff372a490740da34457b
+users/<uid>/user.txt	6	20250125042936	bdcf79fcf3fcbd3d8351fa134090fafd

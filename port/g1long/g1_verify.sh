@@ -27,7 +27,7 @@ one() { # <manifest> <sd dir> [keep]
   pause
 }
 one "$M/exefs.txt" atmosphere/contents/0100D0D0600A0000/exefs
-one "$M/gow_top.txt" switch/gow play.mcd,env.txt
+one "${G1_TOP:-$M/gow_top.txt}" switch/gow play.mcd,env.txt  # G1_TOP=$M/gow_top_texpark.txt while the TEXPARK test env.txt is on
 one "$M/user_<uid>.txt" switch/gow/users/<uid>
 one "$M/user_<uid>.txt" switch/gow/users/<uid>
 one "D:/Claude Archive/GoW-Saves-Backup/GoW2/2026-12-26_1149/manifest.txt" switch/gow2/users

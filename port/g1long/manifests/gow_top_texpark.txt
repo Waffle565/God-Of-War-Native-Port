@@ -1,0 +1,3 @@
+# fair-long2 2026-12-26: switch/gow top during the TEXPARK=20 test (env.txt = b9e9aa2a + GOW_GS_HW_TEXPARK_MB=20)
+play.mcd	8650752	20250124061021	794fd2cff024c28eeeccabd6479652a1
+env.txt	263	0	28923c91fae2aebea866dbd472d5cd2f
