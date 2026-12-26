@@ -241,7 +241,7 @@ own card: a copy of Waffle565's card from the protected backup (md5 a69bacfb), p
 folder had no card). Tooling `port/g1long/` (g1_sess.sh: lock, read-back before / after, tile / picker / title-id /
 title-menu launch checks before any game key, play loop, log check; g1_verify.sh; g1_report.py). dips40s has **no
 power / temperature meter** (nso_strings on the local package: no `switch-power`, `battery`, `SoC`, `pcb`; the meter
-build update_irxpwr2 of GoW II shows them), so sessions are 20-30 min with cooling in between. The bot's left stick
+build update_irxpwr2 of GoW II shows them), so sessions are 20-30 min with cooling in between. **GoW 1 temperatures are NOT measured** (no meter in dips40s; no other source). Clocks from the session logs (`[switch] mode handheld; clocks`): CPU 1785, EMC 1331.2, GPU 307.2 MHz, below GoW II's cold hour r32 (1785 / 1600 / 460.8, board plateau max 46.8 C), so the heat should be no higher than r32's (ESTIMATE, not measured). The bot's left stick
 cannot walk Kratos (section "Controller at the fair", stick masking), so the bot attacks and rolls (right stick) in place.
 
 | session | time | content | fps per minute (mean / 5-s min) | GPU image pool | errors / hangs | read-back |
