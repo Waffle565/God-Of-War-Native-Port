@@ -53,6 +53,15 @@ the growth is the park cache (the earlier "parked 0-1" here was a misread; docs/
   (ATHN02A) with the fight (s3-style) and compare fps with s3 / s5 (ATHN03A sits at a fixed ~60 fps and hides small
   drops). Any doubt about fps afterwards -> restore env.txt b9e9aa2a. Console order once the go comes: 1) GoW II
   update_irxp1 stick test + RHOD16 -> RHOD15, 2) TEXPARK=20.
+- ATHN02A fight after the trim (coordinator 2026-12-26): reproduce s3's conditions = Load slot 1 (s3's slot-1
+  sequence, the old reload.seq line without `DRIGHT w1`: `MINUS w1.5 S DDOWN DDOWN DDOWN w0.5 A w1.5 DUP w0.5 A w10 T
+  DDOWN w1.5 S A w3 S A w6 S A w10 S`) as the first Load after the trim. g1_sess.sh now takes `RELOAD_SEQ2` +
+  `RELOAD_SEQ2_FROM=<n>` (reloads n and later use it). Planned run (one process, ~88 min): `RELOAD_EVERY=240
+  STAY_SECS=5100`, slot-2 loop (reload.seq) for reloads 1-14 (s5 pace ~5 min each: 19.9 MiB at reload 12, first trim
+  expected at reload 13-14), `RELOAD_SEQ2_FROM=15` = slot 1 for reloads 15-16 (~75 and ~80 min). If no fight appears,
+  note it and compare fps with s3 / s5 at the same spot (ATHN02A save beam, s5 min 0-5: 53-57) without a fight; s3's
+  fight windows are the fight reference. If the first trim has not come by reload 14 (log shows parked_mb < 20 at the
+  end), the ATHN02A part does not count as "after the trim": note it.
 - Any failure: put back env.txt md5 b9e9aa2a (read back); the user decides; operator reopens GoW 1 at every break, at least every 2 h.
 - No meter: cool ~15-20 min between sessions. Exefs and user cards untouched; profile Claude. User sleeps until 10.
 

@@ -16,6 +16,7 @@
 #  6. close (HOME, X, A), pull log.txt, check "[switch] saves: .../users/<claude uid>/play.mcd" and the account line,
 #     claude's card md5 after, read-back AFTER (always, also after a failure), lock released, report (g1_report.py).
 #  CAL_SECS=<s>: after the load, no keys until port/g1long/cal.done (the operator drives with g1_drive.sh);
+#  RELOAD_SEQ2="<tokens>" RELOAD_SEQ2_FROM=<n>: reloads n and later use RELOAD_SEQ2 instead (e.g. slot 1 after slot 2).
 #  RELOAD_SEQ="<tokens>" (or the file port/g1long/reload.seq, read once when it appears) RELOAD_EVERY=<s>: a menu reload (e.g. pause -> quit -> title -> load) every <s> s of the stay.
 # usage (from anywhere): [CAL_SECS=600] [RELOAD_SEQ=...] STAY_SECS=1500 bash port/g1long/g1_sess.sh <run name>
 G1="/c/Users/lovas/Claude/God Of War"; G2="/c/Users/lovas/Claude/God Of War II"
@@ -122,8 +123,9 @@ if [ -n "${CAL_SECS:-}" ]; then # calibration: no keys from here; the operator d
   rm -f "$O/cal.done" "$O/cal.dir"; echo "$(ts) calibration end after $(( $(date +%s) - c0 )) s"
 fi
 reload() { # RELOAD_SEQ tokens: a click, wN = sleep, S = shot, T = shot + GoW 1 title-menu check (the rest dropped if not); the title is checked before every click
-  local tok k=0; echo "$(ts) reload $1 start"
-  for tok in $RELOAD_SEQ; do
+  local tok k=0 seq=$RELOAD_SEQ; echo "$(ts) reload $1 start"
+  [ -n "${RELOAD_SEQ2:-}" ] && [ "$1" -ge "${RELOAD_SEQ2_FROM:-999999}" ] && seq=$RELOAD_SEQ2 && echo "$(ts) reload $1 uses RELOAD_SEQ2"
+  for tok in $seq; do
     case $tok in
       w*) sl "${tok#w}" ;;
       S) k=$((k + 1)); B shot "$R/rl$1_$k.jpg" >/dev/null ;;
