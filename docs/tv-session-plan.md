@@ -33,8 +33,9 @@ i "da provare" provati) e in fair-readiness.md ("Aperto").
 - **Claude legge:** schermate durante la prova; poi log di GoW II: `[switch] mode docked`, clock (atteso GPU 768),
   `[pad-sw] p1_style` del Pro, `p1_active=1`, `handheld=0`; log di GoW 1: `mode docked`, fps.
 - **Successo:** in entrambi i giochi Kratos cammina col Pro in tutte e quattro le direzioni e i menu rispondono, con
-  i Joy-Con attaccati. **Se Kratos non cammina:** Joy-Con staccati diventano obbligatori alla fiera (non solo
-  consigliati) e la correzione del codice passa davanti (decisione del manager, fair-readiness.md).
+  i Joy-Con attaccati. **Se Kratos non cammina:** staccare i Joy-Con non diventa la regola. Si fa **una sola
+  prova** con i Joy-Con staccati per trovare la causa, poi si riattaccano. La strada preferita è la correzione nel
+  gioco (leggere solo il primo controller, come fa update_irxp1 con `GOW_PAD_P1_ONLY=1`). Decide l'utente.
 
 ## (b) I primi minuti giocati dall'utente, fino al primo cambio di zona (25 min)
 - **Utente:** gioca GoW II da Nuova partita come un visitatore, fino al primo cambio di zona (il primo caricamento
@@ -49,7 +50,8 @@ i "da provare" provati) e in fair-readiness.md ("Aperto").
 ## (c) Prova di calore nel dock (25 min)
 - **Utente:** lascia la console nel dock com'è alla fiera (stesso spazio intorno), gioca o lascia andare un
   combattimento di GoW II per ~20 min (Ricomincia dall'ultimo checkpoint quando muore); dice se la ventola è forte.
-- **Claude:** mette update_irxpwr2 come exefs temporaneo di GoW II, env.txt con solo `GOW_PWR_LOG=1` (lo stop resta
+- **Claude:** solo con l'utente presente e d'accordo, in questa sessione, mette update_irxpwr2 come exefs temporaneo
+  di GoW II, env.txt con solo `GOW_PWR_LOG=1` (lo stop resta
   a 48 C), legge dal log SoC / PCB / batteria e clock ogni 5 s; alla fine rimette il default (61d8e6a8, md5 riletto),
   toglie env.txt. GoW 1: nessuna lettura di temperatura possibile (solo fps).
 - **Successo:** nessun blocco, clock fermi (1785 / 768 / 1600), temperatura che si stabilizza. Se lo stop a 48 C

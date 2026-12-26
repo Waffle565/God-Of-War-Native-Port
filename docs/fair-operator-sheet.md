@@ -8,8 +8,9 @@ ogni prova è stata fatta in modalità portatile: **tutto ciò che riguarda il d
 ## Ogni mattina (e dopo ogni riavvio)
 1. Console nel dock, TV accesa sull'ingresso HDMI giusto. Il Pro Controller è legato al tavolo e collegato col cavo
    USB-C (che porti dati) alla porta USB del dock.
-2. **Joy-Con staccati dalla console e messi via**, lontano dallo stand (a casa, non nella borsa allo stand): se
-   qualcuno preme un Joy-Con abbinato, questo si riconnette e può prendersi il giocatore 1.
+2. **Joy-Con attaccati alla console** (così restano carichi e non si perdono), con console e dock fuori dalla portata
+   dei visitatori. *Da provare*: che il Pro comandi Kratos con i Joy-Con attaccati lo conferma il punto (a) della
+   sessione con la TV.
 3. Impostazioni di sistema > Controller e sensori > "Comunicazione via cavo del Pro Controller" = Sì. Impostazioni >
    Modalità riposo > riposo automatico "durante la riproduzione su TV" = Mai (*da provare*: il nome del menu su
    questo firmware).
@@ -20,8 +21,8 @@ ogni prova è stata fatta in modalità portatile: **tutto ciò che riguarda il d
 
 ## Avviare un gioco
 - Dalla schermata HOME, col Pro: scegliere l'icona del gioco e premere A **senza tenere premuto nessun altro tasto**
-  (soprattutto R). Poi scegliere il profilo **"Fiera"** (*da preparare*: il profilo e i suoi salvataggi non esistono
-  ancora). Il menu del titolo arriva dopo ~10 s (misurato per GoW II).
+  (soprattutto R). Poi scegliere il profilo **"Fiera"** (*da preparare, aspetta la decisione dell'utente*: il
+  profilo e i suoi salvataggi non esistono ancora). Il menu del titolo arriva dopo ~10 s (misurato per GoW II).
 - **Se compare il "Homebrew menu"** (una lista di programmi, non il gioco): **non premere A** (avvierebbe uno di quei
   programmi). Premere HOME, sull'icona del gioco premere X > Chiudi, poi riavviarlo senza tenere premuto nulla.
 - Nel menu del titolo di GoW 1 si vede una voce per volta: con la croce su / giù si passa da "Carica" a "Nuova
@@ -45,7 +46,7 @@ ogni prova è stata fatta in modalità portatile: **tutto ciò che riguarda il d
 | la console va in riposo da sola | Premere HOME sul Pro per svegliarla, tornare al gioco (*da provare*: ripresa dal riposo). Controllare il punto 3 della mattina. |
 
 ## Ripartire dal profilo della fiera
-- I visitatori usano solo il profilo **"Fiera"** (*da preparare*): i suoi salvataggi sono separati da quelli
+- I visitatori usano solo il profilo **"Fiera"** (*da preparare, aspetta la decisione dell'utente*): i suoi salvataggi sono separati da quelli
   dell'utente, che prima della fiera vengono copiati sul PC e tolti dalla scheda SD.
 - Per ripartire da capo: menu del titolo > "Nuova partita". Per ripartire da un punto preparato: "Carica" e lo slot
   preparato (in GoW II il menu di caricamento si apre sul salvataggio più recente).

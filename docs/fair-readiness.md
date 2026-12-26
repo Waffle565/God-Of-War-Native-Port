@@ -688,14 +688,14 @@ resume: input, picture, audio, fps; (6) a paired Joy-Con pressed while the Pro i
 ignored until step 1 again); (8) **left stick walk, Joy-Cons detached**: the Pro as player 1 moves Kratos in all four
 directions (GoW II and GoW 1); (9) **the same with the Joy-Cons attached to the console in the dock**: the Pro's left
 stick must still move Kratos (in the dock the console has no handheld device, so the masking below should not apply;
-if (9) fails, Joy-Cons off the console is mandatory, not only advised).
+if (9) fails, see operator item 2 below: one diagnostic try detached, then the in-game fix, the user decides).
 
 **Operator checklist (every morning and after any reboot).**
 1. usb-botbase off (sequence below), once before the fair.
-2. **Joy-Cons detached from the console and put away**, away from the stand (a box at home, not in the bag at the stand): a press on
-   any paired Joy-Con reconnects it, and it takes player 1 whenever player 1 is free. After the fair, attaching them
-   to the console rails pairs them again. (System Settings > Controllers and Sensors > "Disconnect Controllers" only
-   disconnects them, CHECK whether it also unpairs.)
+2. **Joy-Cons attached to the console** (user 2026-12-26: detached ones would be forgotten and go flat), pending
+   check (9) / point (a) of docs/tv-session-plan.md. If the Pro is masked with them attached: one try with them
+   detached to find the cause, then back on; the preferred route is the in-game fix (first controller only, as
+   update_irxp1's `GOW_PAD_P1_ONLY=1`); the user decides.
 3. Console in the dock, TV on. System Settings > Controllers and Sensors > "Pro Controller Wired Communication" = On.
    System Settings > Sleep Mode > Auto-Sleep "while playing on TV" = Never (CHECK the menu wording on this firmware).
 4. Pro Controller on the dock's USB port with a data-capable USB-C cable.
@@ -748,7 +748,7 @@ handheld stick first and uses player 1's only when the handheld stick reads exac
 Joy-Con masks any other controller's left stick (GoW 1's old note "usb-botbase setStick does not reach the game",
 docs/switch-sweep.md:92, fits). **First check of the dock session: move Kratos with the Pro Controller.** If confirmed:
 in handheld a drifting Joy-Con does not bother its owner, but a second controller would be masked; at the fair the
-console stays docked with the Joy-Cons detached. A code fix only after the fair, unless the Pro Controller turns out
+console stays docked with the Joy-Cons attached (operator item 2). A code fix only after the fair, unless the Pro Controller turns out
 masked in the dock session (manager's decision 2026-12-26).
 
 ## HOME button: can the games keep a visitor in? (evaluation, no change)
