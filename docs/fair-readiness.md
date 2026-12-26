@@ -247,8 +247,10 @@ cannot walk Kratos (section "Controller at the fair", stick masking), so the bot
 | session | time | content | fps per minute (mean / 5-s min) | GPU image pool | errors / hangs | read-back |
 |---|---|---|---|---|---|---|
 | g1l_s1 | 02:38-03:03, 25 min | Load slot 1 (ATHN02A, at a save beam, no enemies), attacks + rolls | 53.4-56.6 / >= 49.6 after the load (43.6 in the load); no drift (min 0: 53.4, min 25: 56.6) | 21 MB at boot, 48.8 MB / 1634 slots after the level load, creep to 49.9 MB / 1768 at the end | 1 known `no deko3d build of this shader` line (t=20); no stall, no hang | exefs, env.txt, users' cards of both games UNCHANGED; claude's card unchanged (no save) |
+| g1l_s2 | 03:14 | stopped by its own tile check before any key (selection border detection too strict; fixed) | - | - | - | UNCHANGED |
+| g1l_s3 | 03:22-03:48, 26 min | ~4 min calibration by hand, then attacks + rolls with 4 reloads (pause MINUS -> Abbandona partita -> Si -> title -> Carica -> slot 1, every 4 min, `port/g1long/reload.seq`); the first load put Kratos into an enemy fight | 51.6-59.8 / >= 49.2 after the first load (0 only in the boot / first load, t=30-75 s); no drift (min 26: 56.1) | grew in the first ~6 min (menus, loads, fight) to 104 MB / 3497 slots, then flat through the 4 reloads (+0.6 MB / +200 slots in the last 20 min) | 1 known shader-fallback line; no stall, no hang; reloads: ~56 s of key sequence each, the load itself a few seconds | UNCHANGED; claude's card unchanged |
 
-Not covered by s1: fights (no enemies at the load point), reloads, level transitions. pb1-defect signs (game heap
+Not covered: level transitions (the bot cannot walk); s1 had no fights, s3 had a fight and reloads. pb1-defect signs (game heap
 corruption / exhaustion, stacks): dips40s has no diagnostics for them, so only a hang, crash or stall would show; none in s1.
 
 ---
