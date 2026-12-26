@@ -62,6 +62,12 @@ the growth is the park cache (the earlier "parked 0-1" here was a misread; docs/
   note it and compare fps with s3 / s5 at the same spot (ATHN02A save beam, s5 min 0-5: 53-57) without a fight; s3's
   fight windows are the fight reference. If the first trim has not come by reload 14 (log shows parked_mb < 20 at the
   end), the ATHN02A part does not count as "after the trim": note it.
+- END OF THE TEXPARK RUN (coordinator 2026-12-26, user's approval): if ALL criteria pass (bounded: in use <= ~9000
+  after the first trim, park_drops > 0, parked <= 20 MiB; fps in ATHN02A / ATHN03A not lower than s3 / s5 beyond
+  noise; picture correct; no errors), KEEP env.txt = 28923c91 (read back) and make it the reference: gow_top.txt gets
+  the texpark env.txt line (old one kept as gow_top_b9e9aa2a.txt). If ANY criterion fails or is doubtful: restore
+  b9e9aa2a (tools/switch/default_env.txt) and read it back. Both versions backed up on D: either way; report which
+  one is installed.
 - Any failure: put back env.txt md5 b9e9aa2a (read back); the user decides; operator reopens GoW 1 at every break, at least every 2 h.
 - No meter: cool ~15-20 min between sessions. Exefs and user cards untouched; profile Claude. User sleeps until 10.
 
