@@ -467,6 +467,23 @@ kx1 / ntx (d0e99a9, 11e5db1) do not touch the code below. Files `ps2xRuntime/src
 
 ---
 
+## Fair console series (2026-12-26 afternoon, agent fair-series)
+Short sessions (<= 20-30 min, console cooled between them), handheld on the charger, profile "claude" only. After
+every session: GoW II default update_irxfix read back 61d8e6a8, no env.txt in switch/gow2, G2 save_verify + G1
+g1_verify against the 2026-12-26_1149 manifests, G1 `g1_env_restore.sh --check` (env.txt b9e9aa2a, no extra name in
+switch/gow).
+- **Step 0, tooling (desk).** GoW 1 session script: the title menu shows one entry at a time; `port/g1long/menu_g1.py`
+  names it (Carica / Nuova partita, 84 calibration shots, no overlap) and g1_sess.sh / reload.seq (`C` token) press A
+  only after it names Carica (g1l_t1 had pressed A on Nuova partita). `port/g1long/g1_env_restore.sh` puts env.txt
+  under the exact name and fails on any extra name in switch/gow (g1l_t1 had left default_env.txt). Details
+  port/g1long/README.md.
+- **1. GoW II audio levels (test package update_irxp1 as the session's temporary exefs, Rhodes card copy in claude's
+  folder + `GOW_WARP`):** PEGA30 (r41) and SPIR37 (r42) ran ~4 min each with left-stick walking and attacks: no hang,
+  no crash, IRX errors 0, audio missing 0 / dropped 0 after the boot window, PEGA30 `native error paths: 2 reports`
+  (the expected native path) with the same 989 lines as on PC; fps PEGA30 56-58, SPIR37 53 dropping to ~44 (min 38.8)
+  in a long crowd fight, clocks steady. SPIR38 deferred to a run of its own: the board reached 47.6 C (stop at 48).
+  Details G2 docs/fullcheck.md "Console audio levels r41 / r42". Read-back after: all OK.
+
 ## Dock mode (both games, code + docs, no console)
 | question | GoW II (irxfix tree `ext/PS2Recomp-irxfix`) | GoW 1 (dips40s tree, as carried in `ext/PS2Recomp-g1pb`) |
 |---|---|---|
