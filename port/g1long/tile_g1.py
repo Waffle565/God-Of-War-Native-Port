@@ -29,10 +29,10 @@ def main(argv):
         icon = im.crop((x0 + 12, 569, x0 + 138, 695)).convert('L').resize((48, 48))
         diffs.append(ImageStat.Stat(ImageChops.difference(icon, ref)).mean[0])
         cols = np.concatenate([a[580:680, x0:x0 + 2], a[580:680, x0 + 148:x0 + 150]], axis=1).reshape(-1, 3)
-        cyan.append(float(np.mean((cols[:, 2] > 180) & (cols[:, 1] > 150) & (cols[:, 0] < 120))))
+        cyan.append(float(np.mean((cols[:, 1] > 180) & (cols[:, 1] - cols[:, 0] > 70) & (cols[:, 2] - cols[:, 0] > 70))))
     g1 = int(np.argmin(diffs)) if min(diffs) <= thr else -1
     order = sorted(range(4), key=lambda k: -cyan[k])
-    sel = order[0] if cyan[order[0]] >= 0.6 and cyan[order[1]] <= 0.3 else -1
+    sel = order[0] if cyan[order[0]] >= 0.45 and cyan[order[1]] <= 0.15 else -1  # the border pulses: the caller retries
     print('tile_g1: icon diff ' + ' '.join(f'{d:.1f}' for d in diffs) + ' | border ' +
           ' '.join(f'{c:.2f}' for c in cyan) + f' | g1={g1} sel={sel}')
     return 0 if g1 >= 0 and g1 == sel else 1

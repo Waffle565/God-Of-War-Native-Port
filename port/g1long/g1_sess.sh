@@ -81,13 +81,16 @@ t=$(title); case "$t" in ""|0|0000000000000000) ;; *) echo "an app is running ($
 F rm switch/gow/log.txt >/dev/null 2>&1
 B pad pro >/dev/null
 # 4. launch
-B shot "$R/0_home.jpg" >/dev/null
-o=$(python "$O/tile_g1.py" "$R/0_home.jpg"); echo "$o"
-g=$(printf '%s' "$o" | sed -n 's/.*g1=\(-\?[0-9]\+\).*/\1/p'); s=$(printf '%s' "$o" | sed -n 's/.*sel=\(-\?[0-9]\+\).*/\1/p')
+for k in 1 2 3 4 5 6; do # (the selection border pulses: retry until it is clear)
+  B shot "$R/0_home.jpg" >/dev/null
+  o=$(python "$O/tile_g1.py" "$R/0_home.jpg"); echo "$o"
+  g=$(printf '%s' "$o" | sed -n 's/.*g1=\(-\?[0-9]\+\).*/\1/p'); s=$(printf '%s' "$o" | sed -n 's/.*sel=\(-\?[0-9]\+\).*/\1/p')
+  [ "${g:--1}" -ge 0 ] && [ "${s:--1}" -ge 0 ] && break; sl 0.7
+done
 [ "${g:--1}" -ge 0 ] && [ "${s:--1}" -ge 0 ] || { echo "LAUNCH CHECK FAIL: GoW 1 tile or the selection not found (no key)"; exit 1; }
 for k in $(seq $((g - s))); do B click DRIGHT; sl 0.8; done
-B shot "$R/0_tile.jpg" >/dev/null
-python "$O/tile_g1.py" "$R/0_tile.jpg" || { echo "LAUNCH CHECK FAIL: GoW 1 tile not selected (no A)"; exit 1; }
+ok=0; for k in 1 2 3 4 5 6; do B shot "$R/0_tile.jpg" >/dev/null; python "$O/tile_g1.py" "$R/0_tile.jpg" && { ok=1; break; }; sl 0.7; done
+[ $ok = 1 ] || { echo "LAUNCH CHECK FAIL: GoW 1 tile not selected (no A)"; exit 1; }
 STARTED=1
 B click A; sl 6
 t=$(title); case "$t" in ""|0|0000000000000000) ;; *) fail "title $t running before the picker" ;; esac
