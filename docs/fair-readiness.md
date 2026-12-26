@@ -433,6 +433,17 @@ press during remote tests, dock / handheld changes the handheld id. Cost: one ru
 check per game. For GoW 1 it changes the installed build (the user decides), and `/root/src-mlang` is dips40s +
 kx1 + ntx (G1 docs/status.md:18-19), so a change on top of exactly dips40s needs its own tree.
 
+**Bot left stick masked on the console (GoW II r37, 2026-12-26; explanation NOT VERIFIED).** In the GoW II New Game
+arena the test bot's left stick (full deflection, 3-5 s holds) never moved Kratos, while its right stick (evade roll)
+moved him every time (G2 docs/fullcheck.md "Console stick probe r37"). Likely cause, from the code only: the pad
+(ps2_pad.cpp, both games) reads libnx `padGetStickPos` on handheld + player 1, and libnx `padUpdate` takes the
+handheld stick first and uses player 1's only when the handheld stick reads exactly 0. So a slightly drifting left
+Joy-Con masks any other controller's left stick (GoW 1's old note "usb-botbase setStick does not reach the game",
+docs/switch-sweep.md:92, fits). **First check of the dock session: move Kratos with the Pro Controller.** If confirmed:
+in handheld a drifting Joy-Con does not bother its owner, but a second controller would be masked; at the fair the
+console stays docked with the Joy-Cons detached. A code fix only after the fair, unless the Pro Controller turns out
+masked in the dock session (manager's decision 2026-12-26).
+
 ## HOME button: can the games keep a visitor in? (evaluation, no change)
 **What can be done in code (libnx 4.12, installed in WSL).**
 - `appletBeginBlockingHomeButton(s64)` blocks the short press (the home menu);
