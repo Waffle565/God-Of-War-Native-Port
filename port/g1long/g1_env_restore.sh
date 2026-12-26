@@ -30,7 +30,7 @@ F get switch/gow/env.txt "$T/back.txt" >/dev/null || { echo "ENVRESTORE: env.txt
 m=$(md5sum "$T/back.txt" | cut -d' ' -f1)
 [ "$m" = "$WANT" ] || { echo "ENVRESTORE: env.txt read back $m, expected $WANT"; exit 3; }
 sl 2
-F ls switch/gow > "$T/ls.txt" 2>&1 || { echo "ENVRESTORE: switch/gow not listed"; exit 3; }
+F ls switch/gow 2>/dev/null | grep -E '^[-d]' > "$T/ls.txt" || { echo "ENVRESTORE: switch/gow not listed"; exit 3; } # (listing lines only)
 extra=$(awk '{print $NF}' "$T/ls.txt" | tr -d '\r' | while read -r n; do case " $ALLOWED " in *" $n "*) ;; *) echo "$n";; esac; done)
 [ -z "$extra" ] || { echo "ENVRESTORE: EXTRA name(s) in switch/gow: $extra"; exit 3; }
 echo "ENVRESTORE OK: switch/gow/env.txt = $m, switch/gow holds only: $(awk '{print $NF}' "$T/ls.txt" | tr -d '\r' | tr '\n' ' ')"

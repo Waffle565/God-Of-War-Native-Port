@@ -15,7 +15,7 @@ F() { local k; for k in 1 2 3 4; do timeout 600 python -I "$RED" python -I tools
 WANT=$(grep '^CURRENT_DEFAULT:' "$G2/docs/status.md" | head -1 | sed 's/.*main_md5=//; s/ .*//')
 F get atmosphere/contents/0100D0D0600C0000/exefs/main "$T/main" >/dev/null || rc=3
 m=$(md5sum "$T/main" 2>/dev/null | cut -d' ' -f1); echo "GoW II exefs main $m (default $WANT)"; [ "$m" = "$WANT" ] || rc=3
-F ls switch/gow2 > "$T/ls2.txt" 2>&1 || rc=3
+F ls switch/gow2 2>/dev/null | grep -E '^[-d]' > "$T/ls2.txt" || rc=3 # (only listing lines: a retry message once read as a name)
 x=$(awk '{print $NF}' "$T/ls2.txt" | tr -d '\r' | grep -vxE 'log.txt|users|lang'); echo "switch/gow2: $(awk '{print $NF}' "$T/ls2.txt" | tr -d '\r' | tr '\n' ' ')"
 [ -z "$x" ] || { echo "EXTRA in switch/gow2: $x"; rc=3; }
 NOLOCK=1 bash port/g1long/g1_verify.sh 2>&1 | grep -E "G1VERIFY|CHANGED|exefs" | grep -v "^  .*UNCHANGED" ; [ "${PIPESTATUS[0]}" = 0 ] || rc=3

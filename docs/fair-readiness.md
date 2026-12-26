@@ -486,6 +486,14 @@ switch/gow).
   the crowd fight, pcb max 46.6 C. **All four audio items have now run on the console without a hang or an audio
   error** (the PEGA30 boss fight itself not reached: the warp lands at the level's warp point). Details G2
   docs/fullcheck.md "Console audio levels r41 / r42". Read-back after each session: all OK (port/g1long/post_check.sh).
+- **2. GoW II random visitor keys on the INSTALLED default (r44, 18 min, profile Claude):** 319 random actions
+  (menus, title / Load / New Game twice, pause and Power Up menus, fights, mash bursts; never HOME / Capture). No hang,
+  no crash, no error line, audio missing / dropped 0 after the boot window, fps 52-58 in gameplay (~31 in the opening's
+  in-engine sequences, known). One quit to the title through the pause menu worked; one quit try and the end check did
+  not reach the menu's last row (the bot's masked left stick; the tool now also uses the d-pad), but the game reacted to
+  input to the last shot and closed normally. No temperature meter in the default build. Details G2 docs/fullcheck.md
+  "Console random keys r44". Read-back after: all OK (post_check's one "EXTRA remoto" was an FTP retry message read as
+  a name; listing re-read by hand = log / users / lang; parser fixed).
 
 ## Dock mode (both games, code + docs, no console)
 | question | GoW II (irxfix tree `ext/PS2Recomp-irxfix`) | GoW 1 (dips40s tree, as carried in `ext/PS2Recomp-g1pb`) |
