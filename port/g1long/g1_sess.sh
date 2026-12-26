@@ -15,7 +15,9 @@
 #     port/g1long/stop.req ends the stay early. The bot's left stick does not move Kratos (fair-readiness.md).
 #  6. close (HOME, X, A), pull log.txt, check "[switch] saves: .../users/<claude uid>/play.mcd" and the account line,
 #     claude's card md5 after, read-back AFTER (always, also after a failure), lock released, report (g1_report.py).
-# usage (from anywhere): STAY_SECS=1500 bash port/g1long/g1_sess.sh <run name>
+#  CAL_SECS=<s>: after the load, no keys until port/g1long/cal.done (the operator drives with g1_drive.sh);
+#  RELOAD_SEQ="<tokens>" RELOAD_EVERY=<s>: a menu reload (e.g. pause -> quit -> title -> load) every <s> s of the stay.
+# usage (from anywhere): [CAL_SECS=600] [RELOAD_SEQ=...] STAY_SECS=1500 bash port/g1long/g1_sess.sh <run name>
 G1="/c/Users/lovas/Claude/God Of War"; G2="/c/Users/lovas/Claude/God Of War II"
 cd "$G1" || exit 1
 O="$G1/port/g1long"; R="$O/${1:?run name}"; mkdir -p "$R"
@@ -111,10 +113,29 @@ B click A; sl 4; B shot "$R/1_load.jpg" >/dev/null
 B click A; sl 4; B shot "$R/1_load2.jpg" >/dev/null
 B click A; sl 25; B shot "$R/1_ingame.jpg" >/dev/null
 echo "$(ts) load pressed ($(( $(date +%s) - T0 )) s after the title check)"
-prev=""; same=0; n=0; t1=$(date +%s); last=0
+if [ -n "${CAL_SECS:-}" ]; then # calibration: no keys from here; the operator drives with g1_drive.sh until cal.done
+  echo "$R" > "$O/cal.dir"; c0=$(date +%s); echo "$(ts) calibration pause (up to $CAL_SECS s, g1_drive.sh, then touch cal.done)"
+  until [ -f "$O/cal.done" ] || [ $(( $(date +%s) - c0 )) -ge "$CAL_SECS" ] || [ -f "$O/stop.req" ]; do sl 5; done
+  rm -f "$O/cal.done" "$O/cal.dir"; echo "$(ts) calibration end after $(( $(date +%s) - c0 )) s"
+fi
+reload() { # RELOAD_SEQ tokens: a click, wN = sleep, S = shot; the title is checked before every click
+  local tok k=0; echo "$(ts) reload $1 start"
+  for tok in $RELOAD_SEQ; do
+    case $tok in
+      w*) sl "${tok#w}" ;;
+      S) k=$((k + 1)); B shot "$R/rl$1_$k.jpg" >/dev/null ;;
+      *) [ "$(title)" = "$TID" ] || return 1; B click "$tok" >/dev/null; sl 0.6 ;;
+    esac
+  done
+  echo "$(ts) reload $1 sequence done"
+}
+prev=""; same=0; n=0; t1=$(date +%s); last=0; lastrl=$(date +%s); nrl=0
 while [ $(( $(date +%s) - t1 )) -lt "${STAY_SECS:-1500}" ]; do
   [ -f "$O/stop.req" ] && { echo "$(ts) stop.req: stay ends"; break; }
   t=$(title); [ "$t" = "$TID" ] || { echo "$(ts) GAME NOT RUNNING (title ${t:-none}) after $(( $(date +%s) - t1 )) s: crash?"; break; }
+  if [ -n "${RELOAD_SEQ:-}" ] && [ $(( $(date +%s) - lastrl )) -ge "${RELOAD_EVERY:-300}" ]; then
+    nrl=$((nrl + 1)); reload $nrl || { echo "$(ts) GAME NOT RUNNING during reload $nrl"; break; }; lastrl=$(date +%s); continue
+  fi
   n=$((n + 1))
   case $((n % 8)) in
     3) d=$(( (n / 8) % 4 )); case $d in 0) x=0x7FFF y=0;; 1) x=-0x7FFF y=0;; 2) x=0 y=0x7FFF;; *) x=0 y=-0x7FFF;; esac
