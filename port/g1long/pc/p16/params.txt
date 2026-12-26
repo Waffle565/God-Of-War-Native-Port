@@ -1,0 +1,1 @@
+park_mb=16 reloads=6 period=150 secs=1220

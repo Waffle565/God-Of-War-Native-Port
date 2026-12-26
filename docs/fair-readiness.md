@@ -193,10 +193,16 @@ for the fair".
   descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
   render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds
   itself: above 6000 entries it evicts the ones unused for 3000 uses (each keeps up to 3 older contents), palettes are
-  cleared above 4096, parked textures are capped at 48 MB. In part 2 about 1955 slots were live after 1 h. If all
-  16384 were ever live, `takeSlot` first waits for the GPU and retires released slots; if none comes free it logs
-  `[gs-dk] out of image descriptor slots` and returns slot 0: the new texture draws as the dummy (**wrong textures,
-  no hang or crash**). Not expected within a fair day at the measured creep, but a restart clears it (operator list).
+  cleared above 4096, parked textures are capped at 48 MB (bytes only, no count cap). In use = `slots` - 1 -
+  `free_slots` of `[gs-dk-img]` (`slots` is the never-used high-water mark; freed slots are reused only once it
+  reaches 16384): r18 (G2 port/cpu2ab/r18_r17_A/run3/log.txt) hit the 16384 high-water at ~20 min and kept going on
+  reused slots, in use 1280 (t=465 s) -> 1880 (t=1395) -> 1955 (t=3720); r32 (r32_h_T/run1) 1917 -> 2106 -> 2267 over
+  the same hour: slow growth in both. If all 16384 were ever in use, `takeSlot` first waits for the GPU and retires
+  released slots; if none comes free it logs `[gs-dk] out of image descriptor slots` and returns 0, and
+  `writeDescriptor` then **overwrites slot 0's descriptor** (the 1x1 dummy) with the new image: every slot-less
+  texture and every unbound sampler shows that image, and after it is freed, recycled image memory (**garbage
+  textures until a restart**: slot 0 is never rewritten; no hang or crash; gow2-switch gs_dk.cpp:763-767). Not
+  expected within a fair day at the measured creep, but a restart clears it (operator list).
 
 ## GoW 1 (G1), default update_dips40s + FAILGT
 
@@ -274,23 +280,42 @@ kx1 / ntx (d0e99a9, 11e5db1) do not touch the code below. Files `ps2xRuntime/src
   hang or crash, but `writeDescriptor` then **overwrites slot 0's descriptor** (the 1x1 dummy) with the new image, so
   every slot-less texture and every unbound sampler shows the last such image, and after it is freed, recycled image
   memory: **wrong / garbage textures until a restart** (slot 0 is never rewritten). GoW II is the same (gow2-switch
-  gs_dk.cpp:763-767; the GoW II item above says "dummy": not quite).
+  gs_dk.cpp:763-767; GoW II item above corrected).
 - **Reach (ESTIMATE):** s4 rate 3.3 live/s (t=255-1550) leaves 10450 slots = ~52 min more, i.e. ~75-80 min from boot in
   an s4-like pattern; the 48 MB byte cap would only engage after ~20 k more 1.7 KB entries, too late. Unknown for
   other levels; a restart clears it (operator list).
-- **Fixes:** (a) no build: one line `GOW_GS_HW_TEXPARK_MB=16` in `switch/gow/env.txt` (read at start,
-  ps2_switch_runtime.cpp:765-766). Bounds the entries only statistically (16 MB / 1.7 KB = ~9.5 k at worst seen,
-  ~4.5 k at s4's mix); risk: more decodes in streaming zones (the park saves 2-3 k decodes / 5 s there). Cost: one
-  console run. (b) build: a count cap in `park()` (drop LRU also when `parked.size() > 3000`, ~5 lines) + skip the
-  descriptor write when `takeSlot` returns 0 (1 line). Low patch risk, but a build from today's src-mlang carries
-  kx1 + ntx + pb1 (= a g1pb1-class build, needs its whole check). Porting GoW II brings nothing (same code).
-  Validation: PC oracle (same gs_hw_backend) repeats the s4 loop with `GOW_PERF_DIAG`, `parked=` must plateau; then
-  one console s4 repeat (parked plateau, live < ~8 k, fps >= s4's) + the low-fps zones ATHN06C / ATHN01D for decode
-  cost.
-
----
-
-## Dock mode (both games, code + docs, no console)
+- **Fixes:** (a) n- **PC check of fix (a)** (`port/g1long/pc_reload.sh`, exe port/g1pb/bin fb7f4891 = g1pb1 PC, park code equal to
+  e91084c's; hidden desktop, every run `visible 0`, silent; logs `port/g1long/pc/<run>/log.txt.gz`): user's card copy,
+  Load slot 2 at the same save beam, 6 reloads every 150 s (pause -> Quit -> Yes -> title -> Load -> slot 2; shots
+  `pc/d48/reload1_montage.jpg`). **The PC does not reproduce the console growth**: default (d48) and 16 MB (p16)
+  both stay at 255 parked / 2.3 MB for 19 min, every reload re-parks the same contents (park_adds = park_hits,
+  ~0 decodes after each load; d48 319 / p16 325 decodes, 0 drops, both 57.6 flip/s on a shared PC). So the console's
+  new contents per load are console-side (cause unknown: GS memory bytes differ per load there). The variable is
+  read: 1 MB (p1) dropped 148 entries and held parked <= 0.8 MB with no extra decodes (303 vs 316 in cal1).
+  The cap's cost cannot be measured on the PC (it never engages); from the console logs: normal zones park at most
+  **15.7 MB** (boss_hydra1, port/switch/sweep/d17b_boss10), PAND02B 14.2 MB, s3 11 MB, all with <= 150 entries.
+- **Recommendation for the console try: `GOW_GS_HW_TEXPARK_MB=20`.** Above every normal zone's peak, so no extra
+  decodes in ordinary play (16 would trim in the boss zone / PAND02B at 14-16 MB: re-decodes of big textures, fps
+  risk in the GS-thread-bound zones); low enough that s4-type junk stops at ~(20 - 2.4) MB / 1.7 KB = ~10.6 k entries
+  + ~2.3 k other images = ~13 k in use, under 16384 (24 MB would allow ~15 k: too close). Bounded only by bytes: if
+  the console's junk is smaller than 1.7 KB per entry it can still pass 16384, so the console run must watch it.
+  Console check (s5): the s4 loop with the env line, read in use = slots - 1 - free_slots and `parked=` /
+  `park_drops=`; pass = parked bytes flat at <= 20 MB with drops > 0, in use flat below ~13 k, fps as in s4; then
+  ATHN06C / ATHN01D / PAND02B and a boss card for fps (drops there should stay 0). Restore env.txt as before.
+- **Fix (b), build (not compiled; cost only):** the ~6 lines apply to e91084c as they are (`park()` hw:1855-1896, plus
+  `if (t.slot)` before `dkImageDescriptorInitialize` in dk:639-645). e91084c alone **cannot be built**: the mirror
+  holds 4 of the 6424 generated runner files (2.8 of 95 MB). Route: copy `/root/src-mlang` (137 MB; its 416 mirrored
+  files equal 11e5db1 apart from line ends and two PC-only settings_menu files it lacks, checked 2026-12-26) and
+  reverse `git diff e91084c 11e5db1` (10 files, kx1 + ntx; none in the generated runner) = dips40s, no pb1.
+  **Reproducing a9bd347c is not assured:** the VU1 pregen set of dips40s is not recorded (10 sets in the D: archive
+  `root-gow1-20261121.tar.gz`; t4 the likely one), and the build folder `/root/gow-switch-mlang` is gone, so it is a
+  cold build. An equal exefs md5 with t4 would prove the source; a different one proves nothing (try t2 next, only
+  the VU1 part rebuilds). Cost (ESTIMATE from docs/switch.md:25-27, switch-env-setup.md:72-74; no timing recorded
+  for these builds): cold build ~40 min at -j14, **~2-2.5 h at the -j2 rule**, WSL RAM peak ~4-6 GB at -j2 (15 GB VM;
+  -j14 OOM'd once), disk ~7 GB in WSL (tree 0.14 + build 4.7 + ELF ~1 GB + pregen; WSL root has 110 GB free; C: not
+  returned until a VHDX compaction). The fixed build is then an incremental rebuild (minutes) + package; validation
+  as above plus the dips40s console checks paired against the unfixed rebuild (not old numbers).
+ (both games, code + docs, no console)
 | question | GoW II (irxfix tree `ext/PS2Recomp-irxfix`) | GoW 1 (dips40s tree, as carried in `ext/PS2Recomp-g1pb`) |
 |---|---|---|
 | tested docked on the console? | **NO**, handheld only by rule (G2 docs/switch.md:199-201) | **NO** (G1 docs/status.md:13) |
@@ -456,7 +481,9 @@ ignored until step 1 again).
 7. Repeat 5-6 after every reboot, after the Pro was off, or whenever input stops.
 8. **Close and reopen the game at every break, and at least every 3-4 h** (HOME > close, start it again, pick the
    profile): it clears the GPU image slots and the texture cache that grow slowly with every level load (section
-   "GoW II long runs and heat"), and lets the console cool for a moment.
+   "GoW II long runs and heat"), and lets the console cool for a moment. **GoW 1: reopen it every ~45 min** for now
+   (its texture slots can run out in ~75-80 min of some play, section "GoW 1 long runs" s4 item; to be updated after
+   the console s5 run with `GOW_GS_HW_TEXPARK_MB`).
 
 **Turning the test bot off (usb-botbase, sysmodule `atmosphere/contents/430000000000000B/`, G1 docs/switch.md:230-240).**
 Do it last, after the console tests (the test tools need the bot):

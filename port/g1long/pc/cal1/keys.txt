@@ -1,0 +1,1 @@
+5:start,16:abajo,24:x,85:derecha*0.3,89:x,95:x,g60:select*0.3,g62:abajo*0.3,g63:abajo*0.3,g64:abajo*0.3,g65:x*0.3,g67:arriba*0.3,g68:x*0.3,g80:abajo*0.3,g82:x*0.3,g86:derecha*0.3,g88:x*0.3,g91:x*0.3,g94:x*0.3
