@@ -81,3 +81,14 @@ checkpoint restart); a clean test spot = right-stick roll away from the mob firs
 RHOD16 (`GOW_WARP=RHOD16 GOW_WARP_STAY=600`, Rhodes card, group w) and walk RHOD16 -> RHOD15 and back 3-4 times, max
 20 min, `GOW_THERM_STOP_C=48` (48/48/38). Restore update_irxfix 61d8e6a8 after every session, env.txt removed,
 switch/gow2 = log/users/lang, both games' user saves read back (G2 port/cpu2ab/save_verify.sh).
+
+## Handoff (fair-long2, 2026-12-26 ~12:50)
+Done: GoW II stick test r38 / r39 / r40 (G2 docs/fullcheck.md), new reference backup + manifests 2026-12-26_1149
+(G2 save_verify.sh defaults to them; a missing manifest blocks). Console idle at HOME, lock free, GoW II default
+61d8e6a8, GoW 1 env.txt b9e9aa2a, all saves read back unchanged. NOT started: TEXPARK=20 (awaits the coordinator's go).
+Run it as: back up switch/gow/env.txt to a new D:\Claude Archive\GoW-Saves-Backup\GoW1-env\<date>_before folder (double
+md5), put port/g1long/texpark/env.txt (28923c91) and read it back, then
+`G1_TOP=$PWD/port/g1long/manifests/gow_top_texpark.txt RELOAD_EVERY=240 STAY_SECS=4900 RELOAD_SEQ2="<slot-1 line above>"
+RELOAD_SEQ2_FROM=15 nohup bash port/g1long/g1_sess.sh g1l_t1 > port/g1long/g1l_t1.out 2>&1 &` (export G1_TOP so
+g1_sess's g1_verify calls see it), then apply the END rule above. Mistake to avoid: pass the exact backup timestamp
+(bk folder names), never a guessed one.
