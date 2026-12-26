@@ -24,7 +24,8 @@ docs/fullcheck.md "Console stick probe r37".
 fps 59.7-60.0 in ATHN03A to the end; loads ~30 s; no errors beyond 1 shader-fallback line. In-use slots
 (slots - 1 - free_slots) per reload: 1617, 2660, 3281, 3764, 4222, 4663, 5195, 5952, 6386, 6636, 7030, 7673, 8211,
 8361 at the end: no plateau. High-water `slots=` reached 16384 at t~3200 s (free list reused after, 0 "out of image
-descriptor slots"). parked 0-1, park_drops 0.
+descriptor slots"). `parked=` 51 -> 6022 (19.9 MiB), park_drops 0 in every window; in use minus parked flat at ~2300:
+the growth is the park cache (the earlier "parked 0-1" here was a misread; docs/fair-readiness.md "s5 check").
 
 ## Queued 1: GOW_GS_HW_TEXPARK_MB=20 in GoW 1's switch/gow/env.txt (user approved via the manager)
 - Add ONLY the line `GOW_GS_HW_TEXPARK_MB=20` to the existing env.txt (rest byte-identical; current md5 b9e9aa2a,
@@ -38,7 +39,15 @@ descriptor slots"). parked 0-1, park_drops 0.
   (iii) fps not lower beyond noise in ATHN06C and ATHN01D, >= 2 alternating with / without pairs (these zones need cards
   / warps not in this tooling: see docs/switch-sweep.md; claude's card only holds ATHN02A / ATHN03A);
   (iv) picture correct; (v) 60 min continuous without errors.
-- Any failure: put back env.txt md5 b9e9aa2a (read back); the user decides; operator reopens GoW 1 every ~45 min.
+- Plan update (fair-long2, from the s5 log): with 20 MiB the cap first acts at ~65 min of the s5 loop (s5 ended at
+  19.9 MiB), so the loop session must last ~85-90 min (hold <= 1.5 h) and "plateau" means bounded: in use <= ~9 k after
+  the first trim, park_drops > 0, parked_mb <= 20. ATHN06C / ATHN01D route (proposal, not run): tools/switch_sweep.py
+  `--levels --only ATHN06C,ATHN01D` (new game as claude + GOW_WARP, no card write, no GOW_MC0) with and without
+  `--env GOW_GS_HW_TEXPARK_MB=20`, alternated, tools/switch_ab.py on the dirs; it needs a no-exefs-push restore
+  (its end calls tools/switch_default.sh, which pushes the exefs) and the title checks before any bot key. By the
+  code both arms are identical there (fresh zones park <= 15.7 MiB < 20, no drop): `park_drops=0` in both arms is the
+  check, the fps pairs only confirm it.
+- Any failure: put back env.txt md5 b9e9aa2a (read back); the user decides; operator reopens GoW 1 at every break, at least every 2 h.
 - No meter: cool ~15-20 min between sessions. Exefs and user cards untouched; profile Claude. User sleeps until 10.
 
 ## Queued 2: GoW II stick test on TEST package update_irxp1 (coordinator's brief)

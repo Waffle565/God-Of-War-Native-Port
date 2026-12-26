@@ -256,7 +256,7 @@ cannot walk Kratos (section "Controller at the fair", stick masking), so the bot
 | g1l_s2 | 03:14 | stopped by its own tile check before any key (selection border detection too strict; fixed) | - | - | - | UNCHANGED |
 | g1l_s3 | 03:22-03:48, 26 min | ~4 min calibration by hand, then attacks + rolls with 4 reloads (pause MINUS -> Abbandona partita -> Si -> title -> Carica -> slot 1, every 4 min, `port/g1long/reload.seq`); the first load put Kratos into an enemy fight | 51.6-59.8 / >= 49.2 after the first load (0 only in the boot / first load, t=30-75 s); no drift (min 26: 56.1) | grew in the first ~6 min (menus, loads, fight) to 104 MB / 3497 slots, then flat through the 4 reloads (+0.6 MB / +200 slots in the last 20 min) | 1 known shader-fallback line; no stall, no hang; reloads: ~56 s of key sequence each, the load itself a few seconds | UNCHANGED; claude's card unchanged |
 | g1l_s4 | 04:07-04:32, 25 min | Load slot 1 (ATHN02A), then 5 reloads into slot 2 (ATHN03A, at a save beam, no enemies seen), every 4 min | 53.4-59.9 in play / >= 50 (59-60 in ATHN03A); no drift (min 25: 59.7) | used memory flat at ~102-104 MB after the 3rd reload; **live GS textures grow**: 1613 (t=255) -> ~2150 -> 3270 -> 4210 -> 5020 -> 5930 at the end (+~900 per reload into ATHN03A, slowly in between); descriptor slots 9566 high-water | each ATHN03A load: one ~30 s window at 0 fps (load screen, no flips); 1 known shader-fallback line; no stall in play, no hang | UNCHANGED; claude's card unchanged |
-| g1l_s5 | 04:58-05:59, **61 min in one process** (from a cooled console) | Load slot 1, then **12 reloads** into slot 2 (ATHN03A) every ~5 min, attacks + rolls; a shot after every reload | 59.7-60.0 in ATHN03A to the end, 53-57 in ATHN02A; no drift (min 61: 59.7) | used memory ~105-110 MB from the 4th reload on. **Live GS textures** (slots - 1 - free): 1617 -> 2660 (reload 1) -> 3281 -> 3764 -> 4222 -> 4663 -> 5195 -> 5952 -> 6386 -> 6636 -> 7030 -> 7673 -> 8211 -> 8361 at the end: **no plateau at 6000**, growth slowing from ~+600 to ~+150-500 per reload. The descriptor high-water mark reached **16384 (the limit) at t~3200 s**; from then on freed slots were reused (free list 8022-8172), `out of image descriptor slots` 0 times | each load ~30 s at 0 fps (load screen); 1 known shader-fallback line; no stall in play, no hang, no crash; picture correct after all 12 reloads | UNCHANGED; claude's card unchanged |
+| g1l_s5 | 04:58-05:59, **61 min in one process** (from a cooled console) | Load slot 1, then **12 reloads** into slot 2 (ATHN03A) every ~5 min, attacks + rolls; a shot after every reload | 59.7-60.0 in ATHN03A to the end, 53-57 in ATHN02A; no drift (min 61: 59.7) | used memory ~105-110 MB from the 4th reload on. **Live GS textures** (slots - 1 - free): 1617 -> 2660 (reload 1) -> 3281 -> 3764 -> 4222 -> 4663 -> 5195 -> 5952 -> 6386 -> 6636 -> 7030 -> 7673 -> 8211 -> 8361 at the end: **no plateau at 6000**, growth slowing from ~+600 to ~+150-500 per reload; `parked=` 51 -> 6022 (19.9 MiB, 0 drops), the rest flat at ~2300 ("s5 check" below). The descriptor high-water mark reached **16384 (the limit) at t~3200 s**; from then on freed slots were reused (free list 8022-8172), `out of image descriptor slots` 0 times | each load ~30 s at 0 fps (load screen); 1 known shader-fallback line; no stall in play, no hang, no crash; picture correct after all 12 reloads | UNCHANGED; claude's card unchanged |
 
 **Summary of the GoW 1 long runs (2026-12-26, ~2 h 17 min of play in 4 valid sessions, the longest 61 min continuous):** no crash, no hang, no stall in play, no fps drift (ATHN03A 59.7-60, ATHN02A 53-57 at the start and at the end of every session), 21 quit + Load reloads all fine (~30 s load screen each into ATHN03A), no save written, all user saves and the installed build read back unchanged after every session. **Open: the live GS texture count does not level off** (8361 after 61 min and 12 reloads, still growing ~150-500 per reload). At that rate it would reach the 16384-slot limit after roughly 25-50 more reloads (ESTIMATE, a few hours of this loop); at the limit new textures draw as a dummy (wrong textures, no crash, G2 section 4 above). A restart of the game clears it. Candidate mitigation under test: `GOW_GS_HW_TEXPARK_MB` in env.txt.
 No pb1-defect sign (game heap / stack corruption) in any session; dips40s has no diagnostics for them.
@@ -285,9 +285,32 @@ kx1 / ntx (d0e99a9, 11e5db1) do not touch the code below. Files `ps2xRuntime/src
   every slot-less texture and every unbound sampler shows the last such image, and after it is freed, recycled image
   memory: **wrong / garbage textures until a restart** (slot 0 is never rewritten). GoW II is the same (gow2-switch
   gs_dk.cpp:763-767; GoW II item above corrected).
-- **Reach (ESTIMATE):** s4 rate 3.3 live/s (t=255-1550) leaves 10450 slots = ~52 min more, i.e. ~75-80 min from boot in
-  an s4-like pattern; the 48 MB byte cap would only engage after ~20 k more 1.7 KB entries, too late. Unknown for
-  other levels; a restart clears it (operator list).
+- **Reach (ESTIMATE):** the s4-rate figure written here first (~75-80 min from boot) is **wrong**: the growth slows.
+  s5 (same loop, 61 min, 12 reloads) ended at 8361 in use, +150-500 per reload at the end (+~600 early). At ~300 per
+  5-min reload the 8000 slots left last ~25 more reloads, **roughly 3 h from boot in this loop** (ESTIMATE); the
+  48 MB byte cap would engage only at ~14 k more ~2 KB entries, after the slots run out. Unknown for other levels; a
+  restart clears it (operator list: at every break, at least every 2 h).
+- **s5 check: the growth IS the park cache (desk, logs only, agent fair-long2).** The handoff line "parked 0-1" in
+  port/g1long/README.md was a misread (likely the `garbage=` field of `[gs-dk-img]`, 0-2 in s5). The s5 log
+  (port/g1long/g1l_s5/log.txt, one `[gs-hw-cpu]` and one `[gs-dk-img]` line per 5-s window) says: `parked=` 51 (line
+  2987) -> 651 (5397) -> 1192 (7394) -> 2125 (11423) -> 3644 (15461) -> 4522 (19488) -> 5874 (23514) -> **6022 /
+  19.9 MiB** (last line 26030); `park_drops=0` in all 735 lines (the hits / adds / drops fields are per window,
+  reset after each print, hw:1088-1090; `parked=` / `parked_mb=` are the live map size / bytes, hw:1089). In use
+  (`[gs-dk] textures=`, = slots - 1 - free_slots, dk:1057-1060; e.g. line 25487 `textures=8361`) minus parked is
+  **flat at ~2300**: 1627 / 2025 / 2148 / 2221 / 2297 / 2309 / 2336 / **2339** at the same windows. s4 the same:
+  1588 -> 2268 while parked 52 -> 3668. So the 6000-entry texture map (hw:1540, 1680) is not what grows: its trim
+  (`evictOld`, hw:1730-1744) **moves** entries unused for 3000 uses into the park cache (`park()`, hw:1855-1896),
+  each keeping its GL texture = deko3d image + descriptor slot; the park cache is bounded only by bytes (48 MiB
+  default, hw:1846-1850), and s5's 6022 entries are 19.9 MiB, so nothing was dropped. Who keeps the 8361 alive:
+  ~6020 parked + ~2340 others (live texture map, palettes, render targets). **So TEXPARK applies.**
+- **What `GOW_GS_HW_TEXPARK_MB=20` does to the s5 pattern (from the code + s5, ESTIMATE):** the cap acts only when
+  parked bytes pass 20 MiB (hw:1878), then drops LRU entries down to 15 MiB in one go. s5 reached 19.9 MiB at 61 min,
+  so **in the first ~60-65 min it changes nothing** (s5 is already the "with 20" baseline up to there); after that the
+  in-use count saws between ~6 k (after a trim) and ~8.5 k (2340 + ~6100 parked at 20 MiB with ~2 KB entries), far
+  under 16384 and the 14 000 criterion. A console check therefore needs a session of ~85-90 min (the first trim
+  at ~65 min, then one regrowth) and a criterion "bounded" (in use <= ~9 k after the first trim, `park_drops` > 0,
+  `parked_mb` <= 20) rather than "flat". In normal zones nothing changes either: fresh-boot zones park <= 15.7 MiB
+  (sweep logs above), under the cap, so the code path is the same as without the line.
 - **Fixes:** (a) no build: one line `GOW_GS_HW_TEXPARK_MB=<MB>` in `switch/gow/env.txt` (read at start,
   ps2_switch_runtime.cpp:765-766), bounds the park cache by bytes; the value is the recommendation below (20).
   (b) build: a count cap in `park()` + skip the descriptor write when `takeSlot` returns 0 ("Fix (b)" below).
@@ -555,9 +578,9 @@ ignored until step 1 again).
 7. Repeat 5-6 after every reboot, after the Pro was off, or whenever input stops.
 8. **Close and reopen the game at every break, and at least every 3-4 h** (HOME > close, start it again, pick the
    profile): it clears the GPU image slots and the texture cache that grow slowly with every level load (section
-   "GoW II long runs and heat"), and lets the console cool for a moment. **GoW 1: reopen it every ~45 min** for now
-   (its texture slots can run out in ~75-80 min of some play, section "GoW 1 long runs" s4 item; to be updated after
-   the console s5 run with `GOW_GS_HW_TEXPARK_MB`).
+   "GoW II long runs and heat"), and lets the console cool for a moment. **GoW 1: reopen it at every break, at least
+   every 2 h** (its parked textures hold GPU image slots; s5 reached 8361 of 16384 in use after 61 min and 12 reloads,
+   growth slowing; section "GoW 1 long runs", "s5 check").
 
 **Turning the test bot off (usb-botbase, sysmodule `atmosphere/contents/430000000000000B/`, G1 docs/switch.md:230-240).**
 Do it last, after the console tests (the test tools need the bot):
