@@ -481,8 +481,11 @@ switch/gow).
   folder + `GOW_WARP`):** PEGA30 (r41) and SPIR37 (r42) ran ~4 min each with left-stick walking and attacks: no hang,
   no crash, IRX errors 0, audio missing 0 / dropped 0 after the boot window, PEGA30 `native error paths: 2 reports`
   (the expected native path) with the same 989 lines as on PC; fps PEGA30 56-58, SPIR37 53 dropping to ~44 (min 38.8)
-  in a long crowd fight, clocks steady. SPIR38 deferred to a run of its own: the board reached 47.6 C (stop at 48).
-  Details G2 docs/fullcheck.md "Console audio levels r41 / r42". Read-back after: all OK.
+  in a long crowd fight, clocks steady. SPIR38 (r43) then ran alone after cooling (the board had reached 47.6 C in
+  r42, stop at 48): 5 min, no hang, native error paths 4, IRX 0, audio missing / dropped 0, fps 53 -> 43 (min 36.2) in
+  the crowd fight, pcb max 46.6 C. **All four audio items have now run on the console without a hang or an audio
+  error** (the PEGA30 boss fight itself not reached: the warp lands at the level's warp point). Details G2
+  docs/fullcheck.md "Console audio levels r41 / r42". Read-back after each session: all OK (port/g1long/post_check.sh).
 
 ## Dock mode (both games, code + docs, no console)
 | question | GoW II (irxfix tree `ext/PS2Recomp-irxfix`) | GoW 1 (dips40s tree, as carried in `ext/PS2Recomp-g1pb`) |
