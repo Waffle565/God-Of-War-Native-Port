@@ -36,8 +36,9 @@ Installed defaults:
    (section "GoW II long runs and heat").
 4. **The HOME button lets a visitor leave the game** and reach the profiles, System Settings and the home menu. The
    games could block it (libnx calls exist, not used); non-code measures first (section "HOME button").
-5. **GoW II: 4 of the 5 natively fixed audio items never ran on the console**: PEGA30, the PEGA30 boss item, SPIR37,
-   SPIR38. The fifth (the RHOD50 boss item) did (GoW II table 1, row 3).
+5. ~~**GoW II: 4 of the 5 natively fixed audio items never ran on the console**~~ **Done 2026-12-26 (fair series):**
+   PEGA30, SPIR37, SPIR38 ran on the console (test package, warps) with no hang and no audio error; the PEGA30 boss
+   fight itself not reached (section "Fair console series").
 - GoW 1 console tests run on the installed update_dips40s as it is (user decision 2026-12-25), on the test profile
   "claude" with a copy of the user's save; rules in section "Save safety". The separate test copy of the first pass
   is obsolete.
@@ -502,6 +503,22 @@ switch/gow).
   newest save): fixed, rerun. Afterwards claude's folder was emptied back to user.txt; the user's GoW II folder (no
   saves, only user.txt) and both games' user saves read back UNCHANGED. Details G2 docs/fullcheck.md "Console save /
   quit / reopen / load x3".
+- **4. GoW 1 combat with deaths and restarts (g1f_d1, 17:43-18:14, installed dips40s + env.txt b9e9aa2a as they are,
+  profile Claude, claude's card a69bacfb):** `NEWGAME=1 PASSIVE_EVERY=180 PASSIVE_SECS=75 STAY_SECS=1320
+  RELOAD_SEQ=w1 RELOAD_EVERY=999999 bash port/g1long/g1_sess.sh g1f_d1`: "Nuova partita" confirmed on screen before A
+  (menu_g1.py), default difficulty, then 22 min on the opening ship: attacks + rolls with 5 windows of 75 s without
+  attacks. **16 deaths, each answered on the death screen with A = restart from the last checkpoint; every restart
+  worked** (death_g1.py, shots death_k.jpg). No hang, no crash, 0 error-keyword lines; fps per minute 50-60 in the
+  fights (worst 5-s window 44.4), 0 only in the boot / intro; GPU image pool 98.6 MB / 2332 slots at the end; picture
+  correct in the shots. The random right-stick rolls sometimes moved the death-screen cursor to "Abbandona partita"
+  (the confirm dialog then opened on "No"; A = No, back to the death screen): harmless here, but a visitor's stick can do
+  the same. No save written (claude's card a69bacfb before and after); profile check ok. Read-back after: g1_verify
+  OK, env.txt b9e9aa2a with no extra name, GoW II default 61d8e6a8 (post_check). GoW 1 temperatures not measured (no
+  meter in dips40s). Not covered: deaths in later levels, the bot cannot walk.
+- **State at the end of the series (18:20):** console idle at HOME, lock free; GoW II default 61d8e6a8, no env.txt in
+  switch/gow2; GoW 1 exefs a9bd347c + env.txt b9e9aa2a untouched; all user saves of both games UNCHANGED against the
+  2026-12-26_1149 manifests. Still open from this list: none of items 0-4; sleep / resume and HOME suspend tests and
+  the dock items remain as before.
 
 ## Dock mode (both games, code + docs, no console)
 | question | GoW II (irxfix tree `ext/PS2Recomp-irxfix`) | GoW 1 (dips40s tree, as carried in `ext/PS2Recomp-g1pb`) |
