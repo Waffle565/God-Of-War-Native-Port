@@ -763,3 +763,5 @@ install) is **obsolete** and will not be built. Rules for every GoW 1 session:
 | total console without the user | **~6 h** | **~5.5 h** |
 | with the user: dock, TV, controllers, operator checklist, bot off | ~1.5 h for both games together | |
 Both games can share the long sessions (alternate them, as at the fair).
+
+**Handoff (2026-12-26, fair-long):** tools, s5 baseline numbers and the queued TEXPARK=20 and GoW II update_irxp1 stick plans are in `port/g1long/README.md`.

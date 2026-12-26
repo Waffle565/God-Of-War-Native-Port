@@ -1,0 +1,53 @@
+# port/g1long: GoW 1 console long runs (installed dips40s) + handoff
+
+Agent fair-long, 2026-12-26. Results: docs/fair-readiness.md "4. GoW 1 long runs". GoW II stick probe: G2
+docs/fullcheck.md "Console stick probe r37".
+
+## Tools (run from anywhere; console tools go through G2 port/hw/redact_run.py; lock = G2 port/switch/console.lock)
+- `g1_sess.sh <run>`: one session on the INSTALLED build (no exefs push, no env.txt write). Lock -> `g1_verify.sh`
+  before -> claude's card (copy of Waffle565's backup card a69bacfb if claude's folder has none) -> refuses if any app
+  runs -> deletes switch/gow/log.txt -> GoW 1 tile (`tile_g1.py`, retried: the selection border pulses) -> picker card 5
+  = Claude (G2 shotcheck user) -> title id -> GoW 1 title menu (tools/switch_titlecheck.py) before any game key ->
+  Carica + slot 1 -> stay (X/Y attacks, right-stick rolls, A; shot every 30 s; 4 identical shots = HANG) -> close ->
+  log check (account Claude + claude's card path) -> `g1_verify.sh` after (always) -> lock released -> `g1_report.py`.
+  Env: `STAY_SECS` (default 1500), `RELOAD_EVERY` (s) + `reload.seq` (or `RELOAD_SEQ`), `CAL_SECS` (pause after the
+  load; drive with `g1_drive.sh <tokens>`, end with `touch cal.done`). `stop.req` ends the stay early.
+  Example (s5): `RELOAD_EVERY=240 STAY_SECS=3600 nohup bash port/g1long/g1_sess.sh g1l_s6 > port/g1long/g1l_s6.out 2>&1 &`
+- `reload.seq`: pause (MINUS) -> Abbandona partita -> Si -> title (T = title-menu check) -> Carica -> slot 2 (ATHN03A).
+- `g1_verify.sh`: read-only md5 of GoW 1 exefs (a9bd347c / npdm a3143223), env.txt (b9e9aa2a), old play.mcd, the
+  Waffle565 / piggy cards, GoW II user saves (manifests/ derived from D:\Claude Archive\GoW-Saves-Backup). Exit 3 = stop.
+- `g1_report.py <run dir>`: fps per minute, <20 fps windows, GPU image pool, error lines.
+- Never edit g1_sess.sh while a session runs (bash reads it incrementally); keep the scripts LF.
+- The bot's LEFT stick does not move Kratos on the console (handheld-first masking, NOT VERIFIED): no walking.
+
+## s5 baseline (no TEXPARK; 61 min, 12 reloads into ATHN03A, run g1l_s5)
+fps 59.7-60.0 in ATHN03A to the end; loads ~30 s; no errors beyond 1 shader-fallback line. In-use slots
+(slots - 1 - free_slots) per reload: 1617, 2660, 3281, 3764, 4222, 4663, 5195, 5952, 6386, 6636, 7030, 7673, 8211,
+8361 at the end: no plateau. High-water `slots=` reached 16384 at t~3200 s (free list reused after, 0 "out of image
+descriptor slots"). parked 0-1, park_drops 0.
+
+## Queued 1: GOW_GS_HW_TEXPARK_MB=20 in GoW 1's switch/gow/env.txt (user approved via the manager)
+- Add ONLY the line `GOW_GS_HW_TEXPARK_MB=20` to the existing env.txt (rest byte-identical; current md5 b9e9aa2a,
+  content `GOW_GS_HW_FAILGT=1` + comments). Back up before and after into a NEW dated folder under
+  D:\Claude Archive\GoW-Saves-Backup (never touch the existing ones), md5s recorded. g1_verify.sh's manifests/gow_top.txt
+  then needs a variant with the new env.txt md5 for the test sessions (keep the old one for the restore check).
+- Criteria (all must hold to leave it on): (i) value 20 (from console logs: normal zones peak 15.7 MB / 14.2 MB with
+  <= 150 entries; GoW1 commit 453d945); (ii) s4/s5 reload loop into ATHN03A: in-use slots reach a plateau flat for
+  >= 20 min, below 14000; track `parked=` and `park_drops=` ([gs-hw-cpu] lines); if entries are smaller than expected
+  and the estimated plateau exceeds 14000, use 16 MB and also measure fps in PAND02B and the first boss zone;
+  (iii) fps not lower beyond noise in ATHN06C and ATHN01D, >= 2 alternating with / without pairs (these zones need cards
+  / warps not in this tooling: see docs/switch-sweep.md; claude's card only holds ATHN02A / ATHN03A);
+  (iv) picture correct; (v) 60 min continuous without errors.
+- Any failure: put back env.txt md5 b9e9aa2a (read back); the user decides; operator reopens GoW 1 every ~45 min.
+- No meter: cool ~15-20 min between sessions. Exefs and user cards untouched; profile Claude. User sleeps until 10.
+
+## Queued 2: GoW II stick test on TEST package update_irxp1 (coordinator's brief)
+G2 port/switch/out/update_irxp1, main md5 be76f513bd719bd89e521861a915f824 (ext gow2-irxwarp-p1 ef35a63 = irxwarp1 +
+`GOW_PAD_P1_ONLY=1`: reads only pad No1, log `[pad-sw] GOW_PAD_P1_ONLY=1: P1 (No1) only, handheld ignored`). Plan (G2
+docs/fullcheck.md "Bot left stick"): r37's probe in the New Game arena WITH the flag, then WITHOUT. Route: G2
+port/cpu2ab/sess_walk.sh group wn with a new arm for update_irxp1 (+ XENV GOW_PAD_P1_ONLY=1), STAY walk_stay.sh; drive
+with G2 port/cpu2ab/stickprobe.py (python-timed holds, shots during) and r37_wn_A/run1/restart_probe.sh (pause ->
+checkpoint restart); a clean test spot = right-stick roll away from the mob first (probe8). If Kratos walks: warp
+RHOD16 (`GOW_WARP=RHOD16 GOW_WARP_STAY=600`, Rhodes card, group w) and walk RHOD16 -> RHOD15 and back 3-4 times, max
+20 min, `GOW_THERM_STOP_C=48` (48/48/38). Restore update_irxfix 61d8e6a8 after every session, env.txt removed,
+switch/gow2 = log/users/lang, both games' user saves read back (G2 port/cpu2ab/save_verify.sh).
