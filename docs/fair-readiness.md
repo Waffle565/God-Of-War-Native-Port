@@ -183,6 +183,9 @@ for the fair".
   battery 33.7 C**, computed skin 40-43 C (fan at its lowest step), full clocks, fps mean 53 (5-s min 38), no stop,
   no hang. The earlier "rising toward 48 C" worry came from a warm start; from cold it stays ~1 C under 48. This
   console only, handheld on the charger; docked (less airflow) still unmeasured.
+  **Console warp try (r33 / r34, 2026-12-26):** the test warp `GOW_WARP` used for the PC level-walk probe does nothing
+  on the Switch builds (update_irxfix and update_irxpwr2: no warp, no `[gow2-warp]` log line), so the RHOD16 -> RHOD15
+  walk could not be repeated on the console (G2 docs/fullcheck.md "Level-to-level walking probe"). Saves unchanged.
 - **GS texture slots (from the code, G2 ext gs_dk.cpp / gs_hw_backend.cpp):** the deko3d backend has **16384 image
   descriptor slots** (`kImageSlots`, slot 0 = a dummy texture), one per live GPU image (game textures, palettes,
   render targets). Released slots are reused once the GPU has finished with them. The GS texture cache bounds
