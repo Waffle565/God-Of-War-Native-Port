@@ -75,6 +75,22 @@ Installed defaults:
 - GoW 1: ~6 h (no install step: tests run on the installed dips40s).
 - The user must be there for the dock, TV and controller items (~1.5 h of the total).
 
+## Aperto (2026-12-26)
+Foglio per lo stand: [fair-operator-sheet.md](fair-operator-sheet.md). Sessione con la TV e l'utente (~1,5 h):
+[tv-session-plan.md](tv-session-plan.md).
+- **Calore nel dock non misurato sul default.** Nessuna delle due build installate ha un misuratore; finora solo
+  modalità portatile sul caricatore (GoW II ora fredda r32: PCB max 46.8 C). Nel dock (GPU 768, meno aria) atteso
+  più caldo. GoW II si misura col pacchetto update_irxpwr2 (stesso codice + misuratore, punto (c) di
+  tv-session-plan.md); GoW 1 non ha nessuna build con misuratore.
+- **Lo scontro principale di PEGA30 non è stato raggiunto** sulla console: r41 è arrivato al punto di warp del
+  livello, senza blocchi né errori audio (sezione "Fair console series").
+- **La camminata nella direzione dei visitatori** (da Nuova partita al primo cambio di zona, in avanti) non è mai
+  stata fatta sulla console: l'unico passaggio camminato è RHOD16 -> RHOD15 all'indietro, con una build di prova
+  (r40). Lo gioca l'utente nel punto (b) della sessione con la TV.
+- **Calo a ~43 fps nei combattimenti affollati dei livelli avanzati** (SPIR37: 53 -> ~44, min 38.8; SPIR38:
+  53 -> 43, min 36.2; portatile). I visitatori partono dall'inizio e difficilmente ci arrivano; nel dock (GPU 768)
+  la stima è migliore, non misurata.
+
 ---
 
 ## GoW II (G2), default update_irxfix
