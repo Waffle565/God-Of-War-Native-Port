@@ -1,0 +1,18 @@
+pc_window_env: no DISPLAY2, old runner: window hidden (DISPLAY2 not found)
+pc_window_setup: desktop gow_hidden window env GOW_WINDOW_DISPLAY2=1
+WATCH_END 05:59:27.608 samples 13229 visible 0
+WATCH visible 0
+[rt-mem] invocation stack 1: 0x2c000-0x30000 (kernel area)
+[rt-mem] invocation stack 2: 0x28000-0x2c000 (kernel area)
+[gow-pad2:test] gameplay start at 97.01 s
+w12 dec=0 parked=0 mb=0.0
+w24 dec=0 parked=114 mb=0.3
+w36 dec=0 parked=116 mb=0.4
+w48 dec=0 parked=116 mb=0.4
+w60 dec=1 parked=255 mb=2.3
+w72 dec=0 parked=255 mb=2.3
+w84 dec=0 parked=255 mb=2.3
+w96 dec=0 parked=255 mb=2.3
+w108 dec=0 parked=255 mb=2.3
+w120 dec=0 parked=255 mb=2.3
+PCRELOAD_DONE

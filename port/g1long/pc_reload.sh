@@ -4,6 +4,7 @@
 # Exe port/g1pb/bin (g1pb1 PC, md5 fb7f4891): its park / evict code equals dips40s' (e91084c gs_hw_backend.cpp).
 # Hidden desktop (gowdesk) + outside watcher ("visible 0"), silent, GoW II's PC lock, free RAM >= 6 GB checked.
 # env BIN=<dir under port/g1pb> (default bin; a copy such as bin_t2 lets two runs go at once: own captures, own kill)
+# env XENV="K=V ..." adds diagnostic env to the run (no spaces inside values)
 # usage: pc_reload.sh <out dir under port/g1long/pc> <reloads> <period s> [park MB, empty = default 48]
 #   The card is a COPY of the user's card (read-only source, md5 a69bacfb); the copy is deleted at the end.
 #   Load of slot 2 from the title, then every <period> s of gameplay: select -> quit -> yes -> title -> Load -> slot 2.
@@ -33,7 +34,7 @@ pc_window_watch_start "$O/watch.log" $((S + 120))
 cd "$X"; rm -f gow_pad_test_*.ppm
 PARK=; [ -n "$MB" ] && PARK="GOW_GS_HW_TEXPARK_MB=$MB"
 env GOW_AUDIO_OUT=0 GOW_AUDIO=0 GOW_PC_NOPAD=1 PS2X_GS_WORKER=1 GOW_GS_FINISH_ASINCRONO=1 GOW_SKIP_FMV=1 GOW_PAD_TEST=1 \
-  GOW_PERF_DIAG=1 GOW_PERF_FRAME_PC=0x001837B8 GOW_FAST_BOOT=1 $PARK $WENV \
+  GOW_PERF_DIAG=1 GOW_PERF_FRAME_PC=0x001837B8 GOW_FAST_BOOT=1 $PARK $WENV ${XENV:-} \
   GOW_MC0="$(cygpath -w "$O/card.ps2")" GOW_PAD_GUION_FILE="$(cygpath -w "$O/keys.txt")" GOW_PAD_CAPTURAS="$CAPS" \
   "$GOWDESK" run "$PC_DESKTOP" "$(cygpath -w "$X/ps2EntryRunner.exe")" "$(cygpath -w "$ROOT/disc-usa/SCUS_973.99")" \
   > "$O/log.txt" 2>&1 &

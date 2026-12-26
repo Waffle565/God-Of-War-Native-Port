@@ -15,6 +15,8 @@ in `God Of War II/docs/frozen-source-audit.md`. This file answers the same quest
   set are gone (docs/gow2-port-back.md section 7).
 - The PC oracle (ext `gow-usa-kl` 66cb66c) differs from the Switch tree only by the PC ntx (docs/gow2-port-back.md
   section 1). There is no GoW 1 PC full check, so nothing was validated on code the console lacks in that sense.
+  Correction (agent g1-texwhy, 2026-12-26): not for the GS backend: ext/PS2Recomp-kl 66cb66c `gs_hw_backend.cpp` has no
+  park cache (no `parkKey`, no `[gs-hw-cpu]` line; port/g1pb/bin_kl the same), which e91084c has (docs/fair-readiness.md section 4).
 - The repo copy `port/overrides-usa/gow_overrides.cpp` (bf28691, 2026-11-02) is ahead of the Switch tree's
   `runner/gow_overrides.cpp` by test options only (CR/LF-normalised diff, 175 vs 11 lines): GOW_TELEPORT (476e174 /
   946fabc), GOW_PAD_LIVE (15aa273), boss items (26d0cb4), GOW_GOD_MODE at the right offsets +0x190 / +0x194 (eebba78 /

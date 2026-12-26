@@ -284,7 +284,10 @@ kx1 / ntx (d0e99a9, 11e5db1) do not touch the code below. Files `ps2xRuntime/src
 - **Reach (ESTIMATE):** s4 rate 3.3 live/s (t=255-1550) leaves 10450 slots = ~52 min more, i.e. ~75-80 min from boot in
   an s4-like pattern; the 48 MB byte cap would only engage after ~20 k more 1.7 KB entries, too late. Unknown for
   other levels; a restart clears it (operator list).
-- **Fixes:** (a) n- **PC check of fix (a)** (`port/g1long/pc_reload.sh`, exe port/g1pb/bin fb7f4891 = g1pb1 PC, park code equal to
+- **Fixes:** (a) no build: one line `GOW_GS_HW_TEXPARK_MB=<MB>` in `switch/gow/env.txt` (read at start,
+  ps2_switch_runtime.cpp:765-766), bounds the park cache by bytes; the value is the recommendation below (20).
+  (b) build: a count cap in `park()` + skip the descriptor write when `takeSlot` returns 0 ("Fix (b)" below).
+- **PC check of fix (a)** (`port/g1long/pc_reload.sh`, exe port/g1pb/bin fb7f4891 = g1pb1 PC, park code equal to
   e91084c's; hidden desktop, every run `visible 0`, silent; logs `port/g1long/pc/<run>/log.txt.gz`): user's card copy,
   Load slot 2 at the same save beam, 6 reloads every 150 s (pause -> Quit -> Yes -> title -> Load -> slot 2; shots
   `pc/d48/reload1_montage.jpg`). **The PC does not reproduce the console growth**: default (d48) and 16 MB (p16)
@@ -342,7 +345,47 @@ kx1 / ntx (d0e99a9, 11e5db1) do not touch the code below. Files `ps2xRuntime/src
     `GOW_GS_HW_FAILGT` (depth test only, hw:4149), endianness (both little-endian).
   - Fix lines (not made): (1) ship pb1 (update_g1pb1, after its console pairing); (2) hash only the texture's own
     rectangle / blocks.
- (both games, code + docs, no console)
+- **PC runs for lead 1 (agent g1-texwhy, 2026-12-26, hidden desktop, `visible 0` both, silent; the s4-type loop
+  `port/g1long/pc_reload.sh <run> 2 150` + `XENV="GOW_RAM_DUMP=g60;g140;g215;g290;g365;g440:<file>"`, logs
+  `port/g1long/pc/kl_ram/`, `pc/pb_ram/`).**
+  - **The bin_kl vs bin A/B is not possible:** port/g1pb/bin_kl (gow-usa-kl) has **no park cache and no
+    `[gs-hw-cpu]` line** (the frozen-source audit's "differs only by ntx" does not hold for the GS backend), and it
+    does not reach the Load on the PC: this run went into the title's attract play (`gameplay start at 21.06 s`,
+    capture pc/kl_ram/gow_pad_test_8.png), as zones_kl failed before ("never reached gameplay", 0.5x speed). A valid
+    PC A/B needs a **new PC build**: the bin tree (ext/PS2Recomp-g1pb 2d6a154) with pb1's two commits reverted
+    (6b07b93 pools, 7feaeaa stacks). Not done (no build approved). bin (pb1) repeated d48: parked flat at 255 / 2.3 MB.
+  - **The overlap is real (pb1 RAM dumps in ATHN03A, where the runtime does not touch 0x1F00000-0x1FF8000):** the game
+    itself fills **all 232 pages of 0x1F00000-0x1FE8000** and up to the main stack 0x1FF8000 in all 6 dumps, with live
+    pointers to it from the game's data (6302 pointer-like words into 0x1F00000-0x1F31000, 1273 into
+    0x1FDC000-0x1FE8000, e.g. from 0x29E83C). What is there: **0x1F00000-0x1F31000 (dips40s' RPC / TLS / boot pools)
+    = the game's menu UI script data** (strings `CheckForButtonPress`, `_level0/:SaveGameMenu_State`,
+    `/SaveGameMenu/SaveQuestion`, `_level0/:MemoryCard_SelectState`, `LoadFailsafeYes` at 0x1F14711-0x1F165A8), the
+    same in every dump; **0x1FDC000-0x1FE8000 (dips40s' first interrupt stacks, top 0x1FE8000)** = pixel-like data
+    (repeated index bytes), and parts of 0x1F60000-0x1F98000 / 0x1FD8000 change across reloads (level data). So on
+    dips40s each interrupt writes its stack frames into that game data, and each runtime RPC / TLS use writes into
+    the menu data (or the game's data overwrites the runtime's packets). Assumes the console's heap layout equals the
+    PC's (same game code, same heap bounds): not measured on the console. That these bytes reach the GS textures is
+    still a deduction (lead 1); parked growth itself was not reproduced on the PC.
+  - **Saves (the user's dips40s playthrough):** the save contents do **not** come from the overlap. The card's data
+    pages (the loaded copy g1l_s4/claude_before.mcd) are found in RAM only at 0x2F0000-0x338000 (game .data / .bss)
+    and 0x694000 (low heap), not above 0x1F00000. The risk is indirect: the overlap holds the **save / memory card menu
+    script** and the runtime's RPC packets, so a corruption there could misbehave in the save menu or in an RPC call
+    (worst case a hang or a failed save; a silently wrong save would need the game state itself, which lives
+    elsewhere). Not seen: the user's dips40s saves load, ECC clean, card checks passed (section "Save safety"). The
+    protected backup of the user's card stays the safety net; update_g1pb1 also adds the crash-safe card write (kx1).
+  - **Console plan (needs the user's approval for any exefs change; no console action now):** (1) g1base (0cf08238,
+    no pb1) and g1pb1 (f4ceb459) in pairs, same session order alternated, on claude's card copy: the s4 loop (5
+    reloads into ATHN03A, 25 min each) reading `parked=` / `park_adds` vs `park_hits` / `tex_decodes` per reload and
+    in use = slots - 1 - free_slots; pass for lead 1 = g1pb1 flat (adds = hits after the 1st load) while g1base grows
+    like dips40s. (2) fps: the same loop + one fight zone (ATHN06C or ATHN01D) per build, paired means; GoW II saw
+    lower fight fps with its gow2-ram (46 vs 51), so pb1 must show no fps loss beyond noise. (3) g1pb1 stacks: the
+    highest `[rt-mem] invocation stack <n>` and no `[rt-mem] ERROR` / `exhausted` (limit 11; below 8 = fine). (4) One
+    long g1pb1 session (>= 60 min, reloads + a fight + a save on claude's card, then a reload of that save). Restore
+    the default and read back exefs / env.txt / cards after every run (console test hygiene).
+
+---
+
+## Dock mode (both games, code + docs, no console)
 | question | GoW II (irxfix tree `ext/PS2Recomp-irxfix`) | GoW 1 (dips40s tree, as carried in `ext/PS2Recomp-g1pb`) |
 |---|---|---|
 | tested docked on the console? | **NO**, handheld only by rule (G2 docs/switch.md:199-201) | **NO** (G1 docs/status.md:13) |
@@ -620,6 +663,9 @@ GoW 1 fight handheld, G1 docs/performance.md:1026-1034; less docked at GPU 768, 
 so remove it afterwards.
 
 ## Save safety (GoW 1 user's playthrough)
+dips40s keeps runtime stacks / pools inside the game heap over the game's save-menu script data; the save contents
+themselves come from elsewhere (section 4, "PC runs for lead 1", agent g1-texwhy 2026-12-26).
+
 The game itself writes only the picked account's card. The env.txt route (`GOW_MC0`) bypasses that
 (G1 ps2_switch_runtime.cpp:670-672 in g1pb). Everything else under `sdmc:/switch/gow/` and the installed exefs is
 shared by every profile.

@@ -3,7 +3,7 @@
 # Loads save slot 1 of a COPY of a card, optionally saves at the altar it starts on, optionally kills the run in the
 # middle of the card write. Hidden desktop (gowdesk) + outside watcher ("visible 0"), silent, under GoW II's PC lock.
 # usage: cardrun.sh <bin dir under port/g1pb> <out dir under port/g1pb, e.g. card/<name>> <card file> <secs> <mode>
-#   (env SKIP_FMV=0 plays the movies, CAPS=<capture list> overrides the shots)
+#   (env SKIP_FMV=0 plays the movies, CAPS=<capture list> overrides the shots, XENV="K=V ..." adds diagnostic env)
 #   mode: load  = title -> Load -> slot 1, no save
 #         save  = load + savetest.py's save keys (R2 at the altar, X through the menus)
 #         kill<ms> = save, and kill the run <ms> ms after the card file first changes (crash / power cut in the write)
@@ -24,7 +24,7 @@ pc_window_setup "$X" || exit 1
 pc_window_watch_start "$O/watch.log" $((S + 120))
 cd "$X"
 env GOW_AUDIO_OUT=0 GOW_AUDIO=0 GOW_PC_NOPAD=1 PS2X_GS_WORKER=1 GOW_GS_FINISH_ASINCRONO=1 GOW_SKIP_FMV=${SKIP_FMV:-1} GOW_PAD_TEST=1 \
-  GOW_PERF_DIAG=1 GOW_PERF_FRAME_PC=0x001837B8 GOW_FAST_BOOT=1 GOW_DELTA_DIAG=1 $WENV \
+  GOW_PERF_DIAG=1 GOW_PERF_FRAME_PC=0x001837B8 GOW_FAST_BOOT=1 GOW_DELTA_DIAG=1 $WENV ${XENV:-} \
   GOW_MC0="$(cygpath -w "$O/card.ps2")" GOW_PAD_GUION="$KEYS" GOW_PAD_CAPTURAS="${CAPS:-g2,g6,g10,g14,g18,g22,g26,g30}" \
   "$GOWDESK" run "$PC_DESKTOP" "$(cygpath -w "$X/ps2EntryRunner.exe")" "$(cygpath -w "$ROOT/disc-usa/SCUS_973.99")" \
   > "$O/log.txt" 2>&1 &
