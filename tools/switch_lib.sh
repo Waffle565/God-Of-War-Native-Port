@@ -42,6 +42,8 @@ sw_ready() {
   if [ -n "$t" ] && [ "$t" != 0 ] && [ "$t" != 0000000000000000 ]; then
     sw_home_close "$S"; SW_CLOSED=$t
   fi
+  # 2026-12-27: no button may stay held into a launch (a held L skips Atmosphere's exefs override: base build runs)
+  B release >/dev/null || echo "WARNING: bot release of every button failed"
 }
 sw_push_update() {
   local E=$1/atmosphere/contents/$GAME_TID/exefs

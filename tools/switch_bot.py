@@ -10,6 +10,7 @@ usage: python -I tools/switch_bot.py find                      scan the PC's /24
        python -I tools/switch_bot.py shot <out.jpg>            screenshot
        python -I tools/switch_bot.py click <button...>         e.g. click HOME A (0.6 s apart)
        python -I tools/switch_bot.py title                     title id of the running program (0 = none)
+       python -I tools/switch_bot.py release                  release every button, centre both sticks
        python -I tools/switch_bot.py pad [pro|<n>]            re-attach the bot's virtual pad as HidDeviceType n
                                                                (pro = 3, FullKey3 = Pro Controller); once per boot
 Address: --ip <a.b.c.d> or SWITCH_IP, else the one `find` stored in port/switch/bot_ip.txt.
@@ -89,7 +90,21 @@ class Bot:
         self.send(f'configure controllerType {int(n)}')
         time.sleep(0.5)
         self.send('setStick LEFT 0x0 0x0')
+        self.release_all()
         return int(n)
+
+    # 2026-12-27 (perf-comb11): a held button outlives the script that pressed it (a PC crash killed bench_stay.sh with L
+    # held; Atmosphere's default override key !L then skipped the exefs override at the next launch). Every launch path
+    # releases every button and centres both sticks first (sw_ready in tools/switch_lib.sh and `pad` call this).
+    BUTTONS = ('A', 'B', 'X', 'Y', 'L', 'R', 'ZL', 'ZR', 'PLUS', 'MINUS', 'DLEFT', 'DRIGHT', 'DUP', 'DDOWN',
+               'LSTICK', 'RSTICK', 'HOME', 'CAPTURE')
+
+    def release_all(self):
+        for b in self.BUTTONS:
+            self.send(f'release {b}')
+        self.send('setStick LEFT 0x0 0x0')
+        self.send('setStick RIGHT 0x0 0x0')
+        return len(self.BUTTONS)
 
     def click(self, *buttons, gap=0.6):
         for b in buttons:
@@ -127,6 +142,8 @@ def main(argv):
         bot.click(*argv[2:])
     elif argv[1] == 'pad':
         print(f'controllerType {bot.pad(argv[2] if len(argv) > 2 else "pro")}')
+    elif argv[1] == 'release':
+        print(f'released {bot.release_all()} buttons, sticks centred')
     elif argv[1] == 'title':
         print(bot.send('getTitleID'))
     else:
