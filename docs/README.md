@@ -45,6 +45,7 @@ The user wants the game **totally playable**; work continues until then. Game da
 | [sound.md](sound.md) | Native sound engine: the LIBSD API boundary, SoundEngine, what is mixed. |
 | [iop-thread.md](iop-thread.md) | The IOP on its own host thread (`IopRun`): batch queue, sync points with take-back, deferred IOP effects on EE state, bounded lead, env switches, PC results and what to watch on the console. |
 | [memory-card.md](memory-card.md) | PS2 memory card format and how the game reaches the card (for the native card service). |
+| [publishing.md](publishing.md) | The public GitHub repos (GoW1: Waffle565/God-Of-War-Native-Port main = local master; GoW II: its own repo): what is kept out and why (console login, LAN addresses, account ids as `<uid>`, game data, packages, captures), the known leftover in the public history, the pre-push audit. |
 | [saves.md](saves.md) | Switch saves: one memory card per Switch account (users/<uid>/play.mcd), how the account is chosen, the save slots inside the card, the one-time split of the old shared card (tools/mcd_slots.py). |
 | [settings.md](settings.md) | Player settings: text/voice language from the European disc via disc overlays, the save wording (menu text format), Switch button icons (Flash sprites, _nx overlays), no subtitles in the game data, movies in other languages (dub files decoded by disc_source, the intro's text card re-encoded). |
 | [status-map/](status-map/detail.md) | Status map shown on the GitHub page: edit `data.toml`, run `python tools/status_map.py`. Keep it in step with status.md. |

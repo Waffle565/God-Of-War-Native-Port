@@ -59,3 +59,8 @@ port/g1pb/diag*/
 port/g1pb/zones*/
 port/g1pb/pc_build.log
 port/g1pb/pc_cfg.log
+
+# Publishing (docs/publishing.md): captures and run save stores stay local
+*.gswb
+port/**/store/
+port/**/store_after/
