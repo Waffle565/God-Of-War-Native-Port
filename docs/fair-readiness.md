@@ -16,7 +16,9 @@ Evidence classes, kept strictly apart:
 - **USER**: the user's own statement, relayed by the coordinator.
 
 Installed defaults:
-- GoW II: `update_irxfix`, main md5 61d8e6a8 (G2 docs/status.md:4).
+- GoW II: `update_comb11d`, main md5 b6136cfe (G2 docs/status.md:4; since 2026-12-28, agent c11d: update_comb11 with its four
+  perf flags on by default; G2 docs/performance.md "comb11d"). Fallback: `update_irxfix` 61d8e6a8 (rollback tested
+  2026-12-28). Not tested on comb11d: docked / TV. Most GoW II findings below were made on update_irxfix.
 - GoW 1: `update_dips40s` + FAILGT, exefs md5 a9bd347c (G1 docs/status.md:9-11).
 
 ## Summary (no spoilers: level codes only)
@@ -93,7 +95,7 @@ Foglio per lo stand: [fair-operator-sheet.md](fair-operator-sheet.md). Sessione 
 
 ---
 
-## GoW II (G2), default update_irxfix
+## GoW II (G2), default update_comb11d since 2026-12-28 (update_irxfix before; the findings below are from irxfix unless dated later)
 
 ### 1. Open hangs, crashes, visible defects
 | # | what | where / route | class | source |
