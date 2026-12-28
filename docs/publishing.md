@@ -52,9 +52,15 @@ Rebuild them from the protected backups `D:\Claude Archive\GoW-Saves-Backup\GoW1
 env.txt; never modify the backups) or from the bundles in `D:\Claude Archive\GoW-Archive\git-bundles\`. Tracked
 files, logs and docs write `<uid>`; the console tools' output goes through GoW II's `port/hw/redact_run.py`.
 
-Open (2026-12-28): two of the per-account manifests were committed in 35fa383 (2026-12-26) under file names that
-contain the account ids, and are in public `main`; the files are untracked since, but removing the names from the
-public history needs one more rewrite + force push (waiting for the user's decision).
+Two per-account manifests had been committed in 35fa383 (2026-12-26) under file names holding account ids and
+were public; on the user's decision both paths were dropped from the whole history (git filter-repo
+`--path-glob 'port/g1long/manifests/user_*' --invert-paths`) and `main` force-pushed with a lease again:
+5ab0160 -> d1d5242 (35fa383 and every later commit got new ids). The re-scan of every GitHub ref (contents,
+commit messages and file names) found no account id, console address or FTP login.
+
+GitHub still serves the replaced commits by SHA until its garbage collection: old tips d795e34, 47741c4,
+db548db, 16e1d4f, 5ab0160 and the commits only they reach (141 in all). Removing them for good takes a GitHub
+Support sensitive-data request listing them; the decision is the user's.
 
 ## Audit before a push
 
