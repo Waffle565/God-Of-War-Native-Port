@@ -6,9 +6,10 @@ stand è [fair-operator-sheet.md](fair-operator-sheet.md): ciò che questa sessi
 i "da provare" provati) e in fair-readiness.md ("Aperto").
 
 ## Cosa c'è da leggere (e cosa no)
-- **Build installate:** GoW II update_comb11d (b6136cfe, dal 2026-12-28; riserva update_irxfix 61d8e6a8), GoW 1
-  update_dips40s + env.txt FAILGT (a9bd347c / b9e9aa2a). update_comb11d non è mai stata provata docked / sulla TV.
-  **Senza env.txt nessuna delle due scrive le temperature** (update_comb11d ha il misuratore, ma solo con `GOW_PWR_LOG=1`). Il loro log.txt (scaricato con sys-ftpd dopo la chiusura del
+- **Build installate:** GoW II update_comb12 (a1b7785a, dalla sera del 2026-12-28; riserva update_comb11d b6136cfe,
+  riserva più vecchia update_irxfix 61d8e6a8), GoW 1 update_dips40s + env.txt FAILGT (a9bd347c / b9e9aa2a).
+  update_comb12 (come update_comb11d) non è mai stata provata docked / sulla TV.
+  **Senza env.txt nessuna delle due scrive le temperature** (update_comb12 ha il misuratore, ma solo con `GOW_PWR_LOG=1`). Il loro log.txt (scaricato con sys-ftpd dopo la chiusura del
   gioco) ha: la riga `[switch] mode docked|handheld; clocks ...`, gli fps ogni 5 s (`[gow-perf] ... guest_flip_hz=`,
   riassunto da `port/g1long/g1_report.py`), la memoria delle immagini (`[gs-dk-img]`), le righe d'errore; solo GoW II
   scrive anche il controller (`[pad-sw] p1_style=... p1_active=... handheld=...`), GoW 1 nulla sul controller.
@@ -53,7 +54,7 @@ i "da provare" provati) e in fair-readiness.md ("Aperto").
   combattimento di GoW II per ~20 min (Ricomincia dall'ultimo checkpoint quando muore); dice se la ventola è forte.
 - **Claude:** solo con l'utente presente e d'accordo, in questa sessione, mette update_irxpwr2 come exefs temporaneo
   di GoW II, env.txt con solo `GOW_PWR_LOG=1` (lo stop resta
-  a 48 C), legge dal log SoC / PCB / batteria e clock ogni 5 s; alla fine rimette il default (quello di G2 docs/status.md CURRENT_DEFAULT, oggi b6136cfe; md5 riletto),
+  a 48 C), legge dal log SoC / PCB / batteria e clock ogni 5 s; alla fine rimette il default (quello di G2 docs/status.md CURRENT_DEFAULT, oggi a1b7785a; md5 riletto),
   toglie env.txt. GoW 1: nessuna lettura di temperatura possibile (solo fps).
 - **Successo:** nessun blocco, clock fermi (1785 / 768 / 1600), temperatura che si stabilizza. Se lo stop a 48 C
   scatta prima dei 20 min: il dock è più caldo della modalità portatile (atteso) e la soglia per la fiera si decide

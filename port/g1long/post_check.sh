@@ -1,6 +1,6 @@
 #!/bin/bash
 # fair-series (2026-12-26): read-back after every console session (manager's list), read-only, one lock: waits up to
-# 15 min for the console lock, then: GoW II exefs main md5 = CURRENT_DEFAULT (read from G2 docs/status.md; update_comb11d b6136cfe since 2026-12-28, fallback update_irxfix 61d8e6a8), switch/gow2 holds only log.txt /
+# 15 min for the console lock, then: GoW II exefs main md5 = CURRENT_DEFAULT (read from G2 docs/status.md; update_comb12 a1b7785a since 2026-12-28 evening, fallback update_comb11d b6136cfe, older fallback update_irxfix 61d8e6a8), switch/gow2 holds only log.txt /
 # users / lang (no env.txt, no test card), g1_verify.sh (GoW 1 exefs + env.txt + user cards, GoW II user saves vs
 # 2026-12-26_1149), g1_env_restore.sh --check (env.txt b9e9aa2a, no extra name in switch/gow). G2 save_verify.sh is run
 # by the G2 session scripts themselves (sess_walk_w.sh EXIT trap). Prints POSTCHECK OK / POSTCHECK FAIL; exit 3 = stop.

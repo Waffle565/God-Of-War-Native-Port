@@ -92,7 +92,7 @@ port/cpu2ab/sess_walk.sh group wn with a new arm for update_irxp1 (+ XENV GOW_PA
 with G2 port/cpu2ab/stickprobe.py (python-timed holds, shots during) and r37_wn_A/run1/restart_probe.sh (pause ->
 checkpoint restart); a clean test spot = right-stick roll away from the mob first (probe8). If Kratos walks: warp
 RHOD16 (`GOW_WARP=RHOD16 GOW_WARP_STAY=600`, Rhodes card, group w) and walk RHOD16 -> RHOD15 and back 3-4 times, max
-20 min, `GOW_THERM_STOP_C=48` (48/48/38). Restore the G2 CURRENT_DEFAULT (update_comb11d b6136cfe since 2026-12-28; fallback update_irxfix 61d8e6a8) after every session, env.txt removed,
+20 min, `GOW_THERM_STOP_C=48` (48/48/38). Restore the G2 CURRENT_DEFAULT (update_comb12 a1b7785a since 2026-12-28 evening; fallback update_comb11d b6136cfe, older fallback update_irxfix 61d8e6a8) after every session, env.txt removed,
 switch/gow2 = log/users/lang, both games' user saves read back (G2 port/cpu2ab/save_verify.sh).
 
 ## Handoff (fair-long2, 2026-12-26 ~12:50)
