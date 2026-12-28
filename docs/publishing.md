@@ -39,6 +39,23 @@ GitHub Support request (sensitive data removal); the decision is the user's.
 The WSL virtual network gateway address in `docs/switch.md` (not a LAN address) stays in the old public
 history; newer versions write `<wsl-gateway-ip>`.
 
+## Real ids live in gitignored local files
+
+Tools that need the real account folder ids read them from local files that git ignores (`*.local.sh`,
+`*.local.txt`, `manifests.local/`), never from tracked files:
+- `port/g1long/ids.local.sh`: `G1_CL` (the test account of g1_sess.sh), `G1_SRC_UID` (the account whose backup card
+  g1_sess.sh copies), `G1_VERIFY_UIDS` (the accounts g1_verify.sh reads back); sourced by g1_sess.sh / g1_verify.sh,
+  which stop when it is missing.
+- `port/g1long/manifests.local/`: the per-account manifests `user_<id>.txt` and `gow1_users_play_2026-12-26_1149.txt`
+  (read by g1_verify.sh and by GoW II's `port/cpu2ab/save_verify.sh`).
+Rebuild them from the protected backups `D:\Claude Archive\GoW-Saves-Backup\GoW1\<date>\manifest.txt` (without
+env.txt; never modify the backups) or from the bundles in `D:\Claude Archive\GoW-Archive\git-bundles\`. Tracked
+files, logs and docs write `<uid>`; the console tools' output goes through GoW II's `port/hw/redact_run.py`.
+
+Open (2026-12-28): two of the per-account manifests were committed in 35fa383 (2026-12-26) under file names that
+contain the account ids, and are in public `main`; the files are untracked since, but removing the names from the
+public history needs one more rewrite + force push (waiting for the user's decision).
+
 ## Audit before a push
 
 Scan every blob and commit message to be pushed (`git rev-list --objects native/main..master`, gzip logs

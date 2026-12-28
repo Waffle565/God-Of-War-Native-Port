@@ -64,3 +64,8 @@ port/g1pb/pc_cfg.log
 *.gswb
 port/**/store/
 port/**/store_after/
+# Real Switch account ids: local only, never in git (docs/publishing.md)
+port/g1long/manifests.local/
+*.local.sh
+*.local.txt
+manifests.local/

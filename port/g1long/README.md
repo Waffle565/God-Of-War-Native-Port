@@ -28,7 +28,8 @@ docs/fullcheck.md "Console stick probe r37".
   last checkpoint), logged `DEATH k`, shot death_k.jpg; the 30-s stay shots are checked too.
 - `reload.seq`: pause (MINUS) -> Abbandona partita -> Si -> title (T = title-menu check) -> Carica -> slot 2 (ATHN03A).
 - `g1_verify.sh`: read-only md5 of GoW 1 exefs (a9bd347c / npdm a3143223), env.txt (b9e9aa2a), old play.mcd, the
-  Waffle565 / piggy cards, GoW II user saves (manifests/ derived from D:\Claude Archive\GoW-Saves-Backup). Exit 3 = stop.
+  Waffle565 / piggy cards, GoW II user saves (manifests/ derived from D:\Claude Archive\GoW-Saves-Backup; the per-account manifests and the real
+  account ids live in the gitignored manifests.local/ and ids.local.sh, docs/publishing.md). Exit 3 = stop.
 - `g1_report.py <run dir>`: fps per minute, <20 fps windows, GPU image pool, error lines.
 - Never edit g1_sess.sh while a session runs (bash reads it incrementally); keep the scripts LF.
 - The bot's LEFT stick does not move Kratos on the console (handheld-first masking, NOT VERIFIED): no walking.

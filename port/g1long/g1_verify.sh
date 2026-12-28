@@ -5,11 +5,12 @@
 #   - GoW 1's old shared play.mcd and the user cards of Waffle565 and piggy (each folder on its own, so claude's own
 #     card copy does not count as a change);
 #   - GoW II's user saves (switch/gow2/users) against its protected manifest.
-# Manifests: port/g1long/manifests/ (derived from D:\Claude Archive\GoW-Saves-Backup, which is only read).
+# Manifests: port/g1long/manifests/ (no account ids) and port/g1long/manifests.local/ (the per-account ones, real ids:
+# local, gitignored, docs/publishing.md); ids from port/g1long/ids.local.sh. All derived from D:\Claude Archive\GoW-Saves-Backup (only read).
 # Prints G1VERIFY OK / G1VERIFY CHANGED; exit 3 on any change or failed read (the caller stops at once).
 # NOLOCK=1: the caller already holds the console lock.
 G1="/c/Users/lovas/Claude/God Of War"; G2="/c/Users/lovas/Claude/God Of War II"
-M="$G1/port/g1long/manifests"; SO="$G2/port/cpu2ab/save_one.py"; RED="$G2/port/hw/redact_run.py"
+M="$G1/port/g1long/manifests"; ML="$G1/port/g1long/manifests.local"; SO="$G2/port/cpu2ab/save_one.py"; RED="$G2/port/hw/redact_run.py"
 T="$G1/port/g1long/.verify_tmp"
 cd "$G1" || exit 1
 if [ -z "${NOLOCK:-}" ]; then
@@ -28,8 +29,9 @@ one() { # <manifest> <sd dir> [keep]
 }
 one "$M/exefs.txt" atmosphere/contents/0100D0D0600A0000/exefs
 one "${G1_TOP:-$M/gow_top.txt}" switch/gow play.mcd,env.txt  # G1_TOP=$M/gow_top_texpark.txt while the TEXPARK test env.txt is on
-one "$M/user_<uid>.txt" switch/gow/users/<uid>
-one "$M/user_<uid>.txt" switch/gow/users/<uid>
+[ -f "$G1/port/g1long/ids.local.sh" ] || { echo "port/g1long/ids.local.sh missing (real account ids, local only)"; rc=3; }
+[ -f "$G1/port/g1long/ids.local.sh" ] && source "$G1/port/g1long/ids.local.sh"
+for u in ${G1_VERIFY_UIDS:-}; do one "$ML/user_$u.txt" "switch/gow/users/$u"; done
 one "D:/Claude Archive/GoW-Saves-Backup/GoW2/2026-12-26_1149/manifest.txt" switch/gow2/users
 rm -rf "$T"
 if [ $rc = 0 ]; then echo "G1VERIFY OK"; else echo "G1VERIFY CHANGED or not read (exit $rc): STOP"; fi

@@ -26,8 +26,11 @@ cd "$G1" || exit 1
 O="$G1/port/g1long"; R="$O/${1:?run name}"; mkdir -p "$R"
 exec > >(python -I -u "$G2/port/hw/redact_run.py" | tee -a "$R/sess.log") 2>&1
 RED="$G2/port/hw/redact_run.py"; SC="$G2/port/cpu2ab/shotcheck.py"
-TID=0100D0D0600A0000; CL=<uid>
-SRC_CARD="D:/Claude Archive/GoW-Saves-Backup/GoW1/2026-12-25_1259/users/<uid>/play.mcd"
+# Real account folder ids: local, gitignored port/g1long/ids.local.sh (docs/publishing.md), never in git.
+[ -f "$O/ids.local.sh" ] || { echo "$(date '+%H:%M:%S') port/g1long/ids.local.sh missing (real account ids, local only): not started"; exit 1; }
+source "$O/ids.local.sh"
+TID=0100D0D0600A0000; CL=$G1_CL
+SRC_CARD="D:/Claude Archive/GoW-Saves-Backup/GoW1/2026-12-25_1259/users/$G1_SRC_UID/play.mcd"
 SRC_MD5=a69bacfbd86277ab500aebf0fec466c3
 sl() { python -c "import time,sys; time.sleep(float(sys.argv[1]))" "$1"; }
 B() { local k; for k in 1 2 3; do timeout 60 python -I "$RED" python -I tools/switch_bot.py "$@" 2>/dev/null && return 0; sl 3; done; return 1; }
